@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class PatchPublicAccountUserPreferenceRequest {
-  /** */
+  /**
+   * Identifies the user preference to update. The request body's `name` and `user_id` are ignored;
+   * the path parameters select the preference.
+   */
   @JsonIgnore private String name;
 
   /** */

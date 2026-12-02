@@ -38,9 +38,9 @@ public class UpdateModelServiceRequest {
   @JsonIgnore private String name;
 
   /**
-   * Fields to update. Use `config` for a broad configuration replacement. The replacement must
-   * include every required field; optional fields in its replacement scope are cleared when
-   * omitted. To preserve sibling fields, use one or more granular paths: `comment`,
+   * Fields to update. Use `config` to replace the configuration's supported fields. The replacement
+   * must include every required field. Omitted optional fields in the published schema are cleared.
+   * To preserve sibling fields, use one or more granular paths: `comment`,
    * `config.routing.destinations`, `config.routing.fallback.destinations`, `config.rate_limits`, or
    * `config.inference_table`. Intermediate paths such as `config.routing` and
    * `config.routing.fallback` are not supported.

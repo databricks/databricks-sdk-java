@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GetPublicAccountUserPreferenceRequest {
-  /** User Setting name. */
+  /** Identifies the user preference to retrieve. */
   @JsonIgnore private String name;
 
   /** User ID of the user whose setting is being retrieved. */

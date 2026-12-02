@@ -14,13 +14,16 @@ import java.util.Objects;
  */
 @Generated
 public class DefaultWarehouseOverride {
-  /** The ID component of the resource name (user ID). */
+  /**
+   * The numeric ID of the user that the override applies to. It is the last component of `name`.
+   */
   @JsonProperty("default_warehouse_override_id")
   private String defaultWarehouseOverrideId;
 
   /**
    * The resource name of the default warehouse override. Format:
-   * default-warehouse-overrides/{default_warehouse_override_id}
+   * default-warehouse-overrides/{default_warehouse_override_id} Responses always contain the
+   * numeric user ID, even when the request used `me`.
    */
   @JsonProperty("name")
   private String name;
@@ -29,7 +32,11 @@ public class DefaultWarehouseOverride {
   @JsonProperty("type")
   private DefaultWarehouseOverrideType typeValue;
 
-  /** The specific warehouse ID when type is CUSTOM. Not set for LAST_SELECTED type. */
+  /**
+   * The ID of the SQL warehouse to preselect when `type` is `CUSTOM`. It is required for `CUSTOM`
+   * and must be a valid warehouse ID. It is ignored for `LAST_SELECTED` and is not returned for
+   * that type.
+   */
   @JsonProperty("warehouse_id")
   private String warehouseId;
 

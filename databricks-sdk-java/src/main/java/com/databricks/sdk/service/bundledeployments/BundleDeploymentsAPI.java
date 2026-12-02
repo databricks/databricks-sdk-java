@@ -6,6 +6,7 @@ import com.databricks.sdk.core.logging.Logger;
 import com.databricks.sdk.core.logging.LoggerFactory;
 import com.databricks.sdk.support.Generated;
 import com.databricks.sdk.support.Paginator;
+import java.util.Collection;
 
 /** Service for managing bundle deployment metadata. */
 @Generated
@@ -22,6 +23,30 @@ public class BundleDeploymentsAPI {
   /** Constructor for mocks */
   public BundleDeploymentsAPI(BundleDeploymentsService mock) {
     impl = mock;
+  }
+
+  /**
+   * Updates between 1 and 20 operations belonging to the same in-progress version atomically.
+   *
+   * <p>Each request follows the update mask and sequence_id rules of UpdateOperation. Every
+   * operation must be distinct and belong to parent. If any update fails, none of the operations or
+   * their resources are changed. Updated operations are returned in the same order as the requests.
+   * Clients should keep the total serialized request below 1 MiB.
+   */
+  public BatchUpdateOperationsResponse batchUpdateOperations(BatchUpdateOperationsRequest request) {
+    return impl.batchUpdateOperations(request);
+  }
+
+  public CheckEnrollmentsResponse checkEnrollments(Collection<String> features) {
+    return checkEnrollments(new CheckEnrollmentsRequest().setFeatures(features));
+  }
+
+  /**
+   * Reports which of the requested features the calling workspace is enrolled in. If the call fails
+   * or the method is not available, treat the workspace as not enrolled in any feature.
+   */
+  public CheckEnrollmentsResponse checkEnrollments(CheckEnrollmentsRequest request) {
+    return impl.checkEnrollments(request);
   }
 
   /**

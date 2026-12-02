@@ -10,6 +10,10 @@ import java.util.Objects;
 /** Returns the first N values, ordered by the feature's timeseries column. */
 @Generated
 public class FirstNFunction {
+  /** When true, rows whose input is NULL are skipped. */
+  @JsonProperty("ignore_nulls")
+  private Boolean ignoreNulls;
+
   /** The input column from which the first N values are returned. */
   @JsonProperty("input")
   private String input;
@@ -17,6 +21,15 @@ public class FirstNFunction {
   /** The number of values to return. */
   @JsonProperty("n")
   private Long n;
+
+  public FirstNFunction setIgnoreNulls(Boolean ignoreNulls) {
+    this.ignoreNulls = ignoreNulls;
+    return this;
+  }
+
+  public Boolean getIgnoreNulls() {
+    return ignoreNulls;
+  }
 
   public FirstNFunction setInput(String input) {
     this.input = input;
@@ -41,16 +54,22 @@ public class FirstNFunction {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     FirstNFunction that = (FirstNFunction) o;
-    return Objects.equals(input, that.input) && Objects.equals(n, that.n);
+    return Objects.equals(ignoreNulls, that.ignoreNulls)
+        && Objects.equals(input, that.input)
+        && Objects.equals(n, that.n);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(input, n);
+    return Objects.hash(ignoreNulls, input, n);
   }
 
   @Override
   public String toString() {
-    return new ToStringer(FirstNFunction.class).add("input", input).add("n", n).toString();
+    return new ToStringer(FirstNFunction.class)
+        .add("ignoreNulls", ignoreNulls)
+        .add("input", input)
+        .add("n", n)
+        .toString();
   }
 }

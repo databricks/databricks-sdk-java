@@ -18,7 +18,10 @@ public class ListRestrictedSharingGroupsResponse {
   @JsonProperty("next_page_token")
   private String nextPageToken;
 
-  /** The restricted sharing groups in the workspace. */
+  /**
+   * The restricted sharing groups in the workspace. Only groups that still belong to the caller's
+   * account are returned.
+   */
   @JsonProperty("restricted_sharing_groups")
   private Collection<RestrictedSharingGroup> restrictedSharingGroups;
 

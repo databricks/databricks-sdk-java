@@ -21,6 +21,10 @@ public class SandboxSpec {
   @JsonProperty("network")
   private NetworkSpec network;
 
+  /** Persistence configuration requested for the sandbox at creation time. */
+  @JsonProperty("storage")
+  private StorageSpec storage;
+
   public SandboxSpec setCompute(ComputeSpec compute) {
     this.compute = compute;
     return this;
@@ -48,6 +52,15 @@ public class SandboxSpec {
     return network;
   }
 
+  public SandboxSpec setStorage(StorageSpec storage) {
+    this.storage = storage;
+    return this;
+  }
+
+  public StorageSpec getStorage() {
+    return storage;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -55,12 +68,13 @@ public class SandboxSpec {
     SandboxSpec that = (SandboxSpec) o;
     return Objects.equals(compute, that.compute)
         && Objects.equals(environment, that.environment)
-        && Objects.equals(network, that.network);
+        && Objects.equals(network, that.network)
+        && Objects.equals(storage, that.storage);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(compute, environment, network);
+    return Objects.hash(compute, environment, network, storage);
   }
 
   @Override
@@ -69,6 +83,7 @@ public class SandboxSpec {
         .add("compute", compute)
         .add("environment", environment)
         .add("network", network)
+        .add("storage", storage)
         .toString();
   }
 }

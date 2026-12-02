@@ -30,7 +30,7 @@ public class CreateOboTokenRequest {
   @JsonProperty("lifetime_seconds")
   private Long lifetimeSeconds;
 
-  /** */
+  /** Optional scopes of the token. */
   @JsonProperty("scopes")
   private Collection<String> scopes;
 

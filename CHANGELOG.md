@@ -1,5 +1,29 @@
 # Version changelog
 
+## Release v0.187.0 (2026-12-02)
+
+### API Changes
+* Add `batchUpdateOperations()` and `checkEnrollments()` methods for `workspaceClient.bundleDeployments()` service.
+* Add `sharingPolicy` and `spaceType` fields for `com.databricks.sdk.service.apps.Space`.
+* Add `disabled` field for `com.databricks.sdk.service.catalog.InferenceTableConfig`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.FirstDistinctFunction`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.FirstFunction`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.FirstNFunction`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.LastDistinctFunction`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.LastFunction`.
+* Add `ignoreNulls` field for `com.databricks.sdk.service.ml.LastNFunction`.
+* Add `cpu` and `memoryMib` fields for `com.databricks.sdk.service.sandbox.ComputeSpec`.
+* Add `storage` field for `com.databricks.sdk.service.sandbox.SandboxSpec`.
+* Add `asana` and `serviceNow` fields for `com.databricks.sdk.service.settings.Config`.
+* Add `effectiveRepoAllowlistPermission` and `repoAllowlistPermission` fields for `com.databricks.sdk.service.settingsv2.Setting`.
+* Add `CAN_BUILD` enum value for `com.databricks.sdk.service.apps.AppPermissionLevel`.
+* Add `CAN_BUILD` enum value for `com.databricks.sdk.service.iam.PermissionLevel`.
+* Add `ASANA` and `SERVICE_NOW` enum values for `com.databricks.sdk.service.settings.DestinationType`.
+* [Breaking] Remove `finalAttemptOnly` field for `com.databricks.sdk.service.ml.MaterializationFailureNotification`.
+* [Breaking] Remove `DESTINATION_KIND_DESIGNER_FILE` enum value for `com.databricks.sdk.service.geniemigrate.DestinationKind`.
+* [Breaking] Remove `SOURCE_DIALECT_INFORMATICA`, `SOURCE_DIALECT_SSIS` and `SOURCE_DIALECT_ALTERYX` enum values for `com.databricks.sdk.service.geniemigrate.SourceDialect`.
+* [Breaking] Remove `TARGET_FRAMEWORK_SPARK_DECLARATIVE_PIPELINES` and `TARGET_FRAMEWORK_DESIGNER` enum values for `com.databricks.sdk.service.geniemigrate.TargetFramework`.
+
 ## Release v0.186.0 (2026-11-25)
 
 ### API Changes
