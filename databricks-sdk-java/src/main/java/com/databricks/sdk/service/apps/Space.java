@@ -75,6 +75,19 @@ public class Space {
   @JsonProperty("service_principal_name")
   private String servicePrincipalName;
 
+  /**
+   * Decides what the creator of an app in this space is granted on it. Set only at space creation.
+   */
+  @JsonProperty("sharing_policy")
+  private SpaceSharingPolicy sharingPolicy;
+
+  /**
+   * The kind of app space. A default space is available to every workspace user and can't be
+   * updated or deleted.
+   */
+  @JsonProperty("space_type")
+  private SpaceType spaceType;
+
   /** The status of the app space. */
   @JsonProperty("status")
   private SpaceStatus status;
@@ -206,6 +219,24 @@ public class Space {
     return servicePrincipalName;
   }
 
+  public Space setSharingPolicy(SpaceSharingPolicy sharingPolicy) {
+    this.sharingPolicy = sharingPolicy;
+    return this;
+  }
+
+  public SpaceSharingPolicy getSharingPolicy() {
+    return sharingPolicy;
+  }
+
+  public Space setSpaceType(SpaceType spaceType) {
+    this.spaceType = spaceType;
+    return this;
+  }
+
+  public SpaceType getSpaceType() {
+    return spaceType;
+  }
+
   public Space setStatus(SpaceStatus status) {
     this.status = status;
     return this;
@@ -268,6 +299,8 @@ public class Space {
         && Objects.equals(servicePrincipalClientId, that.servicePrincipalClientId)
         && Objects.equals(servicePrincipalId, that.servicePrincipalId)
         && Objects.equals(servicePrincipalName, that.servicePrincipalName)
+        && Objects.equals(sharingPolicy, that.sharingPolicy)
+        && Objects.equals(spaceType, that.spaceType)
         && Objects.equals(status, that.status)
         && Objects.equals(updateTime, that.updateTime)
         && Objects.equals(updater, that.updater)
@@ -290,6 +323,8 @@ public class Space {
         servicePrincipalClientId,
         servicePrincipalId,
         servicePrincipalName,
+        sharingPolicy,
+        spaceType,
         status,
         updateTime,
         updater,
@@ -312,6 +347,8 @@ public class Space {
         .add("servicePrincipalClientId", servicePrincipalClientId)
         .add("servicePrincipalId", servicePrincipalId)
         .add("servicePrincipalName", servicePrincipalName)
+        .add("sharingPolicy", sharingPolicy)
+        .add("spaceType", spaceType)
         .add("status", status)
         .add("updateTime", updateTime)
         .add("updater", updater)

@@ -25,10 +25,8 @@ public class ListSkillsRequest {
 
   /**
    * Name of the parent schema. Format: `schemas/{catalog}.{schema}`. Each `{...}` component is
-   * capped at 255 characters individually.
-   *
-   * <p>Required: skill listing is schema-scoped, so `parent` must be set; an unset or empty
-   * `parent` is rejected with INVALID_PARAMETER_VALUE.
+   * capped at 255 characters individually. Required: skill listing is schema-scoped, so `parent`
+   * must be set; an unset or empty `parent` is rejected with INVALID_PARAMETER_VALUE.
    */
   @JsonIgnore
   @QueryParam("parent")

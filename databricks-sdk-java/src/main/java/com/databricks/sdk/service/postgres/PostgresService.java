@@ -149,7 +149,13 @@ public interface PostgresService {
    */
   Operation deleteSyncedTable(DeleteSyncedTableRequest deleteSyncedTableRequest);
 
-  /** Generate OAuth credentials for a Postgres database. */
+  /**
+   * Generates a short-lived OAuth token for connecting to a Postgres endpoint. Use the token as the
+   * password and the caller's Databricks identity as the user name. The identity must have a
+   * corresponding Postgres role. When the request sets no expiration, the token expires after one
+   * hour. For connection steps, see
+   * https://docs.databricks.com/aws/en/oltp/projects/authentication.
+   */
   DatabaseCredential generateDatabaseCredential(
       GenerateDatabaseCredentialRequest generateDatabaseCredentialRequest);
 
@@ -192,7 +198,13 @@ public interface PostgresService {
   /** Gets a migration. */
   Migration getMigration(GetMigrationRequest getMigrationRequest);
 
-  /** Retrieves the status of a long-running operation. */
+  /**
+   * Retrieves the status of a long-running operation. Methods that create, update or delete
+   * Postgres resources, such as projects, branches and endpoints, return an operation. Pass the
+   * full operation name that such a call returned. While the operation runs, done is false. When it
+   * finishes, done is true and either response holds the result of the method or error explains why
+   * the operation failed or was cancelled.
+   */
   Operation getOperation(GetOperationRequest getOperationRequest);
 
   /** Retrieves information about the specified database project. */

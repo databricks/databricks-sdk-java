@@ -13,8 +13,9 @@ import java.util.Objects;
 @Generated
 public class UpdateDefaultWarehouseOverrideRequest {
   /**
-   * If set to true, and the override is not found, a new override will be created. In this
-   * situation, `update_mask` is ignored and all fields are applied. Defaults to false.
+   * If set to true, and the override is not found, a new override will be created. Whenever
+   * `allow_missing` is true, `update_mask` is ignored and all fields are applied, whether or not
+   * the override already exists. Defaults to false.
    */
   @JsonIgnore
   @QueryParam("allow_missing")
@@ -30,7 +31,8 @@ public class UpdateDefaultWarehouseOverrideRequest {
 
   /**
    * The resource name of the default warehouse override. Format:
-   * default-warehouse-overrides/{default_warehouse_override_id}
+   * default-warehouse-overrides/{default_warehouse_override_id} Responses always contain the
+   * numeric user ID, even when the request used `me`.
    */
   @JsonIgnore private String name;
 

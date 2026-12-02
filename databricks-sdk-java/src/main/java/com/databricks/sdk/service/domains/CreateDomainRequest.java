@@ -11,7 +11,9 @@ import java.util.Objects;
 
 @Generated
 public class CreateDomainRequest {
-  /** */
+  /**
+   * The domain to create. `tag_key` must be set; it binds the domain to an existing tag policy key.
+   */
   @JsonProperty("domain")
   private Domain domain;
 

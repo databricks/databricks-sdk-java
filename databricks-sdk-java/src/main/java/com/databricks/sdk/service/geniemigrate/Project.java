@@ -25,10 +25,7 @@ public class Project {
   @JsonProperty("create_time")
   private Timestamp createTime;
 
-  /**
-   * The display name of the project. Required on create, and can't be blank. Changing it renames
-   * the project.
-   */
+  /** The display name of the project. Required on create, and can't be blank. */
   @JsonProperty("display_name")
   private String displayName;
 

@@ -12,7 +12,10 @@ import java.util.Objects;
 
 @Generated
 public class UpdateDomainRequest {
-  /** */
+  /**
+   * The domain to update. Its `name` field (`domains/{domain_id}`) identifies the domain; masked
+   * fields are replaced with the values supplied here.
+   */
   @JsonProperty("domain")
   private Domain domain;
 
@@ -24,15 +27,8 @@ public class UpdateDomainRequest {
   @JsonIgnore private String name;
 
   /**
-   * The field mask must be a single string, with multiple fields separated by commas (no spaces).
-   * The field path is relative to the resource object, using a dot (`.`) to navigate sub-fields
-   * (e.g., `author.given_name`). Specification of elements in sequence or map fields is not
-   * allowed, as only the entire collection field can be specified. Field names must exactly match
-   * the resource field names.
-   *
-   * <p>A field mask of `*` indicates full replacement. It’s recommended to always explicitly list
-   * the fields being updated and avoid using `*` wildcards, as it can lead to unintended results if
-   * the API changes in the future.
+   * The field mask specifying which fields of the domain to update. Must be non-empty. Fields not
+   * in the mask keep their existing values.
    */
   @JsonIgnore
   @QueryParam("update_mask")

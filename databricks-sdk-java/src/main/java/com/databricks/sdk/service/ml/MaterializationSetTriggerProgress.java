@@ -9,8 +9,9 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * Progress and outcomes of the runs requested by `TriggerMaterializationSet`. Entries remain
- * available after the operation finishes.
+ * Progress and outcomes of the runs requested by `TriggerMaterializationSet`. Run outcomes are read
+ * from Jobs, including after the operation finishes. If Jobs no longer provides a run's status,
+ * reading the operation returns a status-read error.
  *
  * <p>Once all requested runs have finished, the operation fails if any run failed. Otherwise, it is
  * cancelled if any run was cancelled, and succeeds if all runs succeeded.

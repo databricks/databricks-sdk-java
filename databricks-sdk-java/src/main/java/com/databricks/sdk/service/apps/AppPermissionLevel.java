@@ -7,6 +7,7 @@ import com.databricks.sdk.support.Generated;
 /** Permission level */
 @Generated
 public enum AppPermissionLevel {
+  CAN_BUILD,
   CAN_MANAGE,
   CAN_USE,
 }

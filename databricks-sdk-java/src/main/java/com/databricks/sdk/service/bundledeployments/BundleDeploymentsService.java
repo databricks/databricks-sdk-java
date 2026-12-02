@@ -13,6 +13,23 @@ import com.databricks.sdk.support.Generated;
 @Generated
 public interface BundleDeploymentsService {
   /**
+   * Updates between 1 and 20 operations belonging to the same in-progress version atomically.
+   *
+   * <p>Each request follows the update mask and sequence_id rules of UpdateOperation. Every
+   * operation must be distinct and belong to parent. If any update fails, none of the operations or
+   * their resources are changed. Updated operations are returned in the same order as the requests.
+   * Clients should keep the total serialized request below 1 MiB.
+   */
+  BatchUpdateOperationsResponse batchUpdateOperations(
+      BatchUpdateOperationsRequest batchUpdateOperationsRequest);
+
+  /**
+   * Reports which of the requested features the calling workspace is enrolled in. If the call fails
+   * or the method is not available, treat the workspace as not enrolled in any feature.
+   */
+  CheckEnrollmentsResponse checkEnrollments(CheckEnrollmentsRequest checkEnrollmentsRequest);
+
+  /**
    * Marks a version as complete and releases the deployment lock.
    *
    * <p>The server atomically: 1. Sets the version status to the provided terminal status. 2. Sets
