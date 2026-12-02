@@ -19,8 +19,8 @@ public class CreateRestrictedSharingGroupRequest {
   private RestrictedSharingGroup restrictedSharingGroup;
 
   /**
-   * The id of the workspace group to restrict: the numeric id of an existing and non-system
-   * workspace group.
+   * The numeric id of the group to restrict. The group must belong to the caller's account and
+   * can't be a system group.
    */
   @JsonIgnore
   @QueryParam("restricted_sharing_group_id")

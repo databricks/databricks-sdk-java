@@ -11,8 +11,8 @@ import java.util.Objects;
 @Generated
 public class TelemetryConfig {
   /**
-   * The telemetry signals to enable for this endpoint. If empty or omitted, all signals are
-   * enabled; otherwise only the listed signals are enabled.
+   * The telemetry signals to enable for this endpoint. If empty or omitted, all signals except
+   * opt-in ones are enabled; otherwise only the listed signals are enabled.
    */
   @JsonProperty("enabled_telemetry_features")
   private Collection<TelemetryFeature> enabledTelemetryFeatures;

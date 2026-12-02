@@ -10,6 +10,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.protobuf.FieldMask;
 import java.util.Objects;
 
+/**
+ * A request to update an Operation. Only `state`, `error_message`, `resource_id`, `status`, and
+ * `dashboard_metadata` may be updated.
+ */
 @Generated
 public class UpdateOperationRequest {
   /**
@@ -30,8 +34,18 @@ public class UpdateOperationRequest {
    * The set of fields to update. Required; supported paths are `state`, `error_message`,
    * `resource_id`, `status`, and `dashboard_metadata`. An empty mask or any other path is rejected
    * with INVALID_PARAMETER_VALUE.
+   *
+   * <p>The field mask must be a single string, with multiple fields separated by commas (no
+   * spaces). The field path is relative to the resource object, using a dot (`.`) to navigate
+   * sub-fields (e.g., `author.given_name`). Specification of elements in sequence or map fields is
+   * not allowed, as only the entire collection field can be specified. Field names must exactly
+   * match the resource field names.
+   *
+   * <p>A field mask of `*` indicates full replacement. It’s recommended to always explicitly list
+   * the fields being updated and avoid using `*` wildcards, as it can lead to unintended results if
+   * the API changes in the future.
    */
-  @JsonIgnore
+  @JsonProperty("update_mask")
   @QueryParam("update_mask")
   private FieldMask updateMask;
 

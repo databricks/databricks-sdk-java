@@ -8,13 +8,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * A RestrictedSharingGroup is a workspace group whose members cannot grant or revoke permissions on
- * workspace assets while they have assumed the group or one of its child groups. Users acting as
- * themselves are not affected.
+ * A RestrictedSharingGroup is a group on the workspace's restrict sharing list. The group must
+ * belong to the caller's account. A user or service principal acting as the group, or as a group
+ * nested under it, can't share workspace assets owned by that group. Users and service principals
+ * acting as their own identities aren't affected.
  */
 @Generated
 public class RestrictedSharingGroup {
-  /** The display name of the restricted workspace group. */
+  /** The display name of the restricted group. */
   @JsonProperty("group_display_name")
   private String groupDisplayName;
 
@@ -27,8 +28,8 @@ public class RestrictedSharingGroup {
   private String name;
 
   /**
-   * The id of the restricted workspace group: the numeric id of an existing and non-system
-   * workspace group.
+   * The numeric id of the restricted group. The group must belong to the caller's account and can't
+   * be a system group.
    */
   @JsonProperty("restricted_sharing_group_id")
   private String restrictedSharingGroupId;

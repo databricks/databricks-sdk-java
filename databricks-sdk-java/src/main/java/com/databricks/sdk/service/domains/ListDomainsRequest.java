@@ -10,12 +10,15 @@ import java.util.Objects;
 
 @Generated
 public class ListDomainsRequest {
-  /** */
+  /**
+   * Maximum number of domains to return in a single page. Must be positive and at most 1000;
+   * defaults to 1000 when omitted.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** */
+  /** Pagination token from a previous ListDomainsResponse. Returns the first page when absent. */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

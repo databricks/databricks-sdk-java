@@ -38,7 +38,10 @@ public class ResourceStatus {
   @JsonProperty("last_complete_time")
   private Timestamp lastCompleteTime;
 
-  /** Most recent error message, if any. Pairs with `run_state = FAILED`. */
+  /**
+   * Most recent error message or inactive event recovery capture diagnostic, if any. A capture
+   * diagnostic does not change the job or pipeline's `run_state`.
+   */
   @JsonProperty("last_error_message")
   private String lastErrorMessage;
 

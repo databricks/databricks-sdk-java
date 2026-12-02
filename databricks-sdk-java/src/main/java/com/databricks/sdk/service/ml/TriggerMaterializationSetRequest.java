@@ -17,7 +17,8 @@ public class TriggerMaterializationSetRequest {
   /**
    * Idempotency token in UUID format. Reusing it returns the original operation without starting
    * additional runs, even if the request differs or the operation has finished. If omitted, each
-   * request triggers independently.
+   * request triggers independently. Supply a token to recover an uncertain submission by retrying
+   * with the same request_id; requests without one cannot resume it.
    */
   @JsonProperty("request_id")
   private String requestId;

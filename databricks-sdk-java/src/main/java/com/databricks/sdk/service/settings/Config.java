@@ -10,6 +10,10 @@ import java.util.Objects;
 /** Holds the destination-specific configuration. Exactly one of the nested configs is set. */
 @Generated
 public class Config {
+  /** Configures an Asana destination. */
+  @JsonProperty("asana")
+  private AsanaConfig asana;
+
   /** Configures a Slack channel reached through the Databricks Genie app for Slack. */
   @JsonProperty("databricks_app_slack")
   private DatabricksAppSlackConfig databricksAppSlack;
@@ -37,9 +41,22 @@ public class Config {
   @JsonProperty("pagerduty")
   private PagerdutyConfig pagerduty;
 
+  /** Configures a ServiceNow destination. */
+  @JsonProperty("service_now")
+  private ServiceNowConfig serviceNow;
+
   /** Configures a Slack incoming webhook destination. */
   @JsonProperty("slack")
   private SlackConfig slack;
+
+  public Config setAsana(AsanaConfig asana) {
+    this.asana = asana;
+    return this;
+  }
+
+  public AsanaConfig getAsana() {
+    return asana;
+  }
 
   public Config setDatabricksAppSlack(DatabricksAppSlackConfig databricksAppSlack) {
     this.databricksAppSlack = databricksAppSlack;
@@ -95,6 +112,15 @@ public class Config {
     return pagerduty;
   }
 
+  public Config setServiceNow(ServiceNowConfig serviceNow) {
+    this.serviceNow = serviceNow;
+    return this;
+  }
+
+  public ServiceNowConfig getServiceNow() {
+    return serviceNow;
+  }
+
   public Config setSlack(SlackConfig slack) {
     this.slack = slack;
     return this;
@@ -109,36 +135,42 @@ public class Config {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     Config that = (Config) o;
-    return Objects.equals(databricksAppSlack, that.databricksAppSlack)
+    return Objects.equals(asana, that.asana)
+        && Objects.equals(databricksAppSlack, that.databricksAppSlack)
         && Objects.equals(databricksAppTeams, that.databricksAppTeams)
         && Objects.equals(email, that.email)
         && Objects.equals(genericWebhook, that.genericWebhook)
         && Objects.equals(microsoftTeams, that.microsoftTeams)
         && Objects.equals(pagerduty, that.pagerduty)
+        && Objects.equals(serviceNow, that.serviceNow)
         && Objects.equals(slack, that.slack);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
+        asana,
         databricksAppSlack,
         databricksAppTeams,
         email,
         genericWebhook,
         microsoftTeams,
         pagerduty,
+        serviceNow,
         slack);
   }
 
   @Override
   public String toString() {
     return new ToStringer(Config.class)
+        .add("asana", asana)
         .add("databricksAppSlack", databricksAppSlack)
         .add("databricksAppTeams", databricksAppTeams)
         .add("email", email)
         .add("genericWebhook", genericWebhook)
         .add("microsoftTeams", microsoftTeams)
         .add("pagerduty", pagerduty)
+        .add("serviceNow", serviceNow)
         .add("slack", slack)
         .toString();
   }

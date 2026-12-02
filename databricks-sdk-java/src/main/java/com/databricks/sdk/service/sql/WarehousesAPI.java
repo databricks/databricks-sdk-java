@@ -135,7 +135,8 @@ public class WarehousesAPI {
 
   /**
    * Creates a new default warehouse override for a user. Users can create their own override.
-   * Admins can create overrides for any user.
+   * Admins can create overrides for any user. If the user already has an override, the request
+   * fails with `ALREADY_EXISTS`.
    */
   public DefaultWarehouseOverride createDefaultWarehouseOverride(
       CreateDefaultWarehouseOverrideRequest request) {
@@ -186,8 +187,8 @@ public class WarehousesAPI {
 
   /**
    * Returns the default warehouse override for a user. Users can fetch their own override. Admins
-   * can fetch overrides for any user. If no override exists, the UI will fallback to the workspace
-   * default warehouse.
+   * can fetch overrides for any user. If the user has no override, the request fails with
+   * `NOT_FOUND` and the workspace default warehouse is used.
    */
   public DefaultWarehouseOverride getDefaultWarehouseOverride(
       GetDefaultWarehouseOverrideRequest request) {
@@ -285,7 +286,8 @@ public class WarehousesAPI {
 
   /**
    * Updates an existing default warehouse override for a user. Users can update their own override.
-   * Admins can update overrides for any user.
+   * Admins can update overrides for any user. If the user has no override, the request fails with
+   * `NOT_FOUND` unless `allow_missing` is true.
    */
   public DefaultWarehouseOverride updateDefaultWarehouseOverride(
       UpdateDefaultWarehouseOverrideRequest request) {

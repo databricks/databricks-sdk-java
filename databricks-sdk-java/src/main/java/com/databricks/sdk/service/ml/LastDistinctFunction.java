@@ -10,6 +10,10 @@ import java.util.Objects;
 /** Returns the last N distinct values, ordered by the feature's timeseries column. */
 @Generated
 public class LastDistinctFunction {
+  /** When true, rows whose input is NULL are skipped. */
+  @JsonProperty("ignore_nulls")
+  private Boolean ignoreNulls;
+
   /** The input column from which the last N distinct values are returned. */
   @JsonProperty("input")
   private String input;
@@ -17,6 +21,15 @@ public class LastDistinctFunction {
   /** The number of distinct values to return. */
   @JsonProperty("n")
   private Long n;
+
+  public LastDistinctFunction setIgnoreNulls(Boolean ignoreNulls) {
+    this.ignoreNulls = ignoreNulls;
+    return this;
+  }
+
+  public Boolean getIgnoreNulls() {
+    return ignoreNulls;
+  }
 
   public LastDistinctFunction setInput(String input) {
     this.input = input;
@@ -41,16 +54,22 @@ public class LastDistinctFunction {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     LastDistinctFunction that = (LastDistinctFunction) o;
-    return Objects.equals(input, that.input) && Objects.equals(n, that.n);
+    return Objects.equals(ignoreNulls, that.ignoreNulls)
+        && Objects.equals(input, that.input)
+        && Objects.equals(n, that.n);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(input, n);
+    return Objects.hash(ignoreNulls, input, n);
   }
 
   @Override
   public String toString() {
-    return new ToStringer(LastDistinctFunction.class).add("input", input).add("n", n).toString();
+    return new ToStringer(LastDistinctFunction.class)
+        .add("ignoreNulls", ignoreNulls)
+        .add("input", input)
+        .add("n", n)
+        .toString();
   }
 }

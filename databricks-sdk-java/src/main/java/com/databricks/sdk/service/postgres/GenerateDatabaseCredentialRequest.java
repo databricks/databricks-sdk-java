@@ -12,13 +12,18 @@ import java.util.Objects;
 
 @Generated
 public class GenerateDatabaseCredentialRequest {
-  /** The returned token will be scoped to UC tables with the specified permissions. */
+  /**
+   * The returned token will be scoped to UC tables with the specified permissions. A token that
+   * carries claims cannot connect through the built-in connection pooler, so it needs a direct
+   * connection to the endpoint.
+   */
   @JsonProperty("claims")
   private Collection<RequestedClaims> claims;
 
   /**
    * The endpoint resource name for which this credential will be generated. Format:
-   * projects/{project_id}/branches/{branch_id}/endpoints/{endpoint_id}
+   * projects/{project_id}/branches/{branch_id}/endpoints/{endpoint_id} The endpoint must exist in
+   * the caller's workspace.
    */
   @JsonProperty("endpoint")
   private String endpoint;

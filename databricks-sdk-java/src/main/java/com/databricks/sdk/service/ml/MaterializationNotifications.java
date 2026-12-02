@@ -10,7 +10,7 @@ import java.util.Objects;
 /** Notifications for the jobs and pipelines that materialize features, one field per trigger. */
 @Generated
 public class MaterializationNotifications {
-  /** Who to notify when a run fails, and on which attempts. */
+  /** Who to notify when a run fails. */
   @JsonProperty("on_failure")
   private MaterializationFailureNotification onFailure;
 
