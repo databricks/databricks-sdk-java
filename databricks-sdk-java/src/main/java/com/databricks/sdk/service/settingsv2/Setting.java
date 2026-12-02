@@ -124,6 +124,10 @@ public class Setting {
   @JsonProperty("effective_personal_compute")
   private PersonalComputeMessage effectivePersonalCompute;
 
+  /** Evaluated Git folder allowlist permission. To set a value, use repo_allowlist_permission. */
+  @JsonProperty("effective_repo_allowlist_permission")
+  private ReposAllowListPermissionMessage effectiveRepoAllowlistPermission;
+
   /**
    * Effective setting value for restrict_workspace_admins setting. This is the final effective
    * value of setting. To set a value use restrict_workspace_admins.
@@ -178,6 +182,13 @@ public class Setting {
    */
   @JsonProperty("personal_compute")
   private PersonalComputeMessage personalCompute;
+
+  /**
+   * Saved Git folder allowlist permission. Check effective_repo_allowlist_permission for the
+   * evaluated value.
+   */
+  @JsonProperty("repo_allowlist_permission")
+  private ReposAllowListPermissionMessage repoAllowlistPermission;
 
   /**
    * Setting value for restrict_workspace_admins setting. This is the setting value set by
@@ -354,6 +365,16 @@ public class Setting {
     return effectivePersonalCompute;
   }
 
+  public Setting setEffectiveRepoAllowlistPermission(
+      ReposAllowListPermissionMessage effectiveRepoAllowlistPermission) {
+    this.effectiveRepoAllowlistPermission = effectiveRepoAllowlistPermission;
+    return this;
+  }
+
+  public ReposAllowListPermissionMessage getEffectiveRepoAllowlistPermission() {
+    return effectiveRepoAllowlistPermission;
+  }
+
   public Setting setEffectiveRestrictWorkspaceAdmins(
       RestrictWorkspaceAdminsMessage effectiveRestrictWorkspaceAdmins) {
     this.effectiveRestrictWorkspaceAdmins = effectiveRestrictWorkspaceAdmins;
@@ -429,6 +450,16 @@ public class Setting {
     return personalCompute;
   }
 
+  public Setting setRepoAllowlistPermission(
+      ReposAllowListPermissionMessage repoAllowlistPermission) {
+    this.repoAllowlistPermission = repoAllowlistPermission;
+    return this;
+  }
+
+  public ReposAllowListPermissionMessage getRepoAllowlistPermission() {
+    return repoAllowlistPermission;
+  }
+
   public Setting setRestrictWorkspaceAdmins(
       RestrictWorkspaceAdminsMessage restrictWorkspaceAdmins) {
     this.restrictWorkspaceAdmins = restrictWorkspaceAdmins;
@@ -496,6 +527,7 @@ public class Setting {
         && Objects.equals(
             effectiveOperationalEmailCustomRecipient, that.effectiveOperationalEmailCustomRecipient)
         && Objects.equals(effectivePersonalCompute, that.effectivePersonalCompute)
+        && Objects.equals(effectiveRepoAllowlistPermission, that.effectiveRepoAllowlistPermission)
         && Objects.equals(effectiveRestrictWorkspaceAdmins, that.effectiveRestrictWorkspaceAdmins)
         && Objects.equals(effectiveStringVal, that.effectiveStringVal)
         && Objects.equals(effectiveWorkspaceDashboardTheme, that.effectiveWorkspaceDashboardTheme)
@@ -504,6 +536,7 @@ public class Setting {
         && Objects.equals(name, that.name)
         && Objects.equals(operationalEmailCustomRecipient, that.operationalEmailCustomRecipient)
         && Objects.equals(personalCompute, that.personalCompute)
+        && Objects.equals(repoAllowlistPermission, that.repoAllowlistPermission)
         && Objects.equals(restrictWorkspaceAdmins, that.restrictWorkspaceAdmins)
         && Objects.equals(stringVal, that.stringVal)
         && Objects.equals(workspaceDashboardTheme, that.workspaceDashboardTheme)
@@ -528,6 +561,7 @@ public class Setting {
         effectiveIntegerVal,
         effectiveOperationalEmailCustomRecipient,
         effectivePersonalCompute,
+        effectiveRepoAllowlistPermission,
         effectiveRestrictWorkspaceAdmins,
         effectiveStringVal,
         effectiveWorkspaceDashboardTheme,
@@ -536,6 +570,7 @@ public class Setting {
         name,
         operationalEmailCustomRecipient,
         personalCompute,
+        repoAllowlistPermission,
         restrictWorkspaceAdmins,
         stringVal,
         workspaceDashboardTheme,
@@ -566,6 +601,7 @@ public class Setting {
         .add("effectiveIntegerVal", effectiveIntegerVal)
         .add("effectiveOperationalEmailCustomRecipient", effectiveOperationalEmailCustomRecipient)
         .add("effectivePersonalCompute", effectivePersonalCompute)
+        .add("effectiveRepoAllowlistPermission", effectiveRepoAllowlistPermission)
         .add("effectiveRestrictWorkspaceAdmins", effectiveRestrictWorkspaceAdmins)
         .add("effectiveStringVal", effectiveStringVal)
         .add("effectiveWorkspaceDashboardTheme", effectiveWorkspaceDashboardTheme)
@@ -574,6 +610,7 @@ public class Setting {
         .add("name", name)
         .add("operationalEmailCustomRecipient", operationalEmailCustomRecipient)
         .add("personalCompute", personalCompute)
+        .add("repoAllowlistPermission", repoAllowlistPermission)
         .add("restrictWorkspaceAdmins", restrictWorkspaceAdmins)
         .add("stringVal", stringVal)
         .add("workspaceDashboardTheme", workspaceDashboardTheme)

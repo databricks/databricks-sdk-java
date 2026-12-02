@@ -265,7 +265,7 @@ public class AppsAPI {
     deleteAppThumbnail(new DeleteAppThumbnailRequest().setName(name));
   }
 
-  /** Deletes the thumbnail for an app. */
+  /** Deletes the thumbnail for an app. Requires the CAN MANAGE permission on the app. */
   public void deleteAppThumbnail(DeleteAppThumbnailRequest request) {
     impl.deleteAppThumbnail(request);
   }
@@ -484,7 +484,10 @@ public class AppsAPI {
     return impl.updateAppDeploymentScanFinding(request);
   }
 
-  /** Updates the thumbnail for an app. */
+  /**
+   * Sets or replaces the thumbnail for an app. Requires the CAN MANAGE permission on the app. The
+   * response is an empty object and does not include the stored image.
+   */
   public AppThumbnail updateAppThumbnail(UpdateAppThumbnailRequest request) {
     return impl.updateAppThumbnail(request);
   }

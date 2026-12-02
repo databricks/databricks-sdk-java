@@ -19,7 +19,8 @@ public interface WarehousesService {
 
   /**
    * Creates a new default warehouse override for a user. Users can create their own override.
-   * Admins can create overrides for any user.
+   * Admins can create overrides for any user. If the user already has an override, the request
+   * fails with `ALREADY_EXISTS`.
    */
   DefaultWarehouseOverride createDefaultWarehouseOverride(
       CreateDefaultWarehouseOverrideRequest createDefaultWarehouseOverrideRequest);
@@ -43,8 +44,8 @@ public interface WarehousesService {
 
   /**
    * Returns the default warehouse override for a user. Users can fetch their own override. Admins
-   * can fetch overrides for any user. If no override exists, the UI will fallback to the workspace
-   * default warehouse.
+   * can fetch overrides for any user. If the user has no override, the request fails with
+   * `NOT_FOUND` and the workspace default warehouse is used.
    */
   DefaultWarehouseOverride getDefaultWarehouseOverride(
       GetDefaultWarehouseOverrideRequest getDefaultWarehouseOverrideRequest);
@@ -91,7 +92,8 @@ public interface WarehousesService {
 
   /**
    * Updates an existing default warehouse override for a user. Users can update their own override.
-   * Admins can update overrides for any user.
+   * Admins can update overrides for any user. If the user has no override, the request fails with
+   * `NOT_FOUND` unless `allow_missing` is true.
    */
   DefaultWarehouseOverride updateDefaultWarehouseOverride(
       UpdateDefaultWarehouseOverrideRequest updateDefaultWarehouseOverrideRequest);

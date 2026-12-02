@@ -14,6 +14,14 @@ import java.util.Objects;
 @Generated
 public class InferenceTableConfig {
   /**
+   * Whether payload logging is disabled. Logging is enabled by default. Set this to `true` to pause
+   * logging without deleting the inference table or its configuration. `parent` remains required
+   * when logging is disabled.
+   */
+  @JsonProperty("disabled")
+  private Boolean disabled;
+
+  /**
    * Whether the referenced inference table has been deleted. The configuration remains visible so
    * you can identify the broken dependency. Payload logging cannot continue until the table is
    * restored or the configuration is updated.
@@ -44,6 +52,15 @@ public class InferenceTableConfig {
    */
   @JsonProperty("table_name_prefix")
   private String tableNamePrefix;
+
+  public InferenceTableConfig setDisabled(Boolean disabled) {
+    this.disabled = disabled;
+    return this;
+  }
+
+  public Boolean getDisabled() {
+    return disabled;
+  }
 
   public InferenceTableConfig setIsDeleted(Boolean isDeleted) {
     this.isDeleted = isDeleted;
@@ -86,7 +103,8 @@ public class InferenceTableConfig {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     InferenceTableConfig that = (InferenceTableConfig) o;
-    return Objects.equals(isDeleted, that.isDeleted)
+    return Objects.equals(disabled, that.disabled)
+        && Objects.equals(isDeleted, that.isDeleted)
         && Objects.equals(parent, that.parent)
         && Objects.equals(table, that.table)
         && Objects.equals(tableNamePrefix, that.tableNamePrefix);
@@ -94,12 +112,13 @@ public class InferenceTableConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(isDeleted, parent, table, tableNamePrefix);
+    return Objects.hash(disabled, isDeleted, parent, table, tableNamePrefix);
   }
 
   @Override
   public String toString() {
     return new ToStringer(InferenceTableConfig.class)
+        .add("disabled", disabled)
         .add("isDeleted", isDeleted)
         .add("parent", parent)
         .add("table", table)

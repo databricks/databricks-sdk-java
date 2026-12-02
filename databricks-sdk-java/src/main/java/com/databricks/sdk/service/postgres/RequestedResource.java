@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class RequestedResource {
-  /** The full Unity Catalog table name. */
+  /** The full three-level Unity Catalog name of the table, in the form catalog.schema.table. */
   @JsonProperty("table_name")
   private String tableName;
 

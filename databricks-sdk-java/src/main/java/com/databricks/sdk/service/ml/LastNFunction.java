@@ -10,6 +10,10 @@ import java.util.Objects;
 /** Returns the last N values, ordered by the feature's timeseries column. */
 @Generated
 public class LastNFunction {
+  /** When true, rows whose input is NULL are skipped. */
+  @JsonProperty("ignore_nulls")
+  private Boolean ignoreNulls;
+
   /** The input column from which the last N values are returned. */
   @JsonProperty("input")
   private String input;
@@ -17,6 +21,15 @@ public class LastNFunction {
   /** The number of values to return. */
   @JsonProperty("n")
   private Long n;
+
+  public LastNFunction setIgnoreNulls(Boolean ignoreNulls) {
+    this.ignoreNulls = ignoreNulls;
+    return this;
+  }
+
+  public Boolean getIgnoreNulls() {
+    return ignoreNulls;
+  }
 
   public LastNFunction setInput(String input) {
     this.input = input;
@@ -41,16 +54,22 @@ public class LastNFunction {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     LastNFunction that = (LastNFunction) o;
-    return Objects.equals(input, that.input) && Objects.equals(n, that.n);
+    return Objects.equals(ignoreNulls, that.ignoreNulls)
+        && Objects.equals(input, that.input)
+        && Objects.equals(n, that.n);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(input, n);
+    return Objects.hash(ignoreNulls, input, n);
   }
 
   @Override
   public String toString() {
-    return new ToStringer(LastNFunction.class).add("input", input).add("n", n).toString();
+    return new ToStringer(LastNFunction.class)
+        .add("ignoreNulls", ignoreNulls)
+        .add("input", input)
+        .add("n", n)
+        .toString();
   }
 }

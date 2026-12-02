@@ -17,6 +17,41 @@ class BundleDeploymentsImpl implements BundleDeploymentsService {
   }
 
   @Override
+  public BatchUpdateOperationsResponse batchUpdateOperations(BatchUpdateOperationsRequest request) {
+    String path = String.format("/api/2.0/bundle/%s/operations:batchUpdate", request.getParent());
+    try {
+      Request req = new Request("POST", path, apiClient.serialize(request));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, BatchUpdateOperationsResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public CheckEnrollmentsResponse checkEnrollments(CheckEnrollmentsRequest request) {
+    String path = "/api/2.0/bundle/enrollments:check";
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, CheckEnrollmentsResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public Version completeVersion(CompleteVersionRequest request) {
     String path = String.format("/api/2.0/bundle/%s/complete", request.getName());
     try {

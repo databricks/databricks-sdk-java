@@ -22,21 +22,6 @@ public class MaterializationFailureNotification {
   @JsonProperty("email_addresses")
   private Collection<String> emailAddresses;
 
-  /**
-   * If true, notify only when the final attempt of a run fails. If false or unset, notify on every
-   * failed attempt, including attempts that will be retried.
-   *
-   * <p>Batch materialization does not retry failures that need a fix on your side, such as missing
-   * permissions or invalid configuration, so the first attempt is the final one. Other batch
-   * failures are retried up to twice.
-   *
-   * <p>Streaming materialization restarts a failed update indefinitely unless the error cannot be
-   * retried. With this set, a streaming materialized feature notifies only on errors that cannot be
-   * retried, and never on failures that are restarted.
-   */
-  @JsonProperty("final_attempt_only")
-  private Boolean finalAttemptOnly;
-
   public MaterializationFailureNotification setDestinationIds(Collection<String> destinationIds) {
     this.destinationIds = destinationIds;
     return this;
@@ -55,28 +40,18 @@ public class MaterializationFailureNotification {
     return emailAddresses;
   }
 
-  public MaterializationFailureNotification setFinalAttemptOnly(Boolean finalAttemptOnly) {
-    this.finalAttemptOnly = finalAttemptOnly;
-    return this;
-  }
-
-  public Boolean getFinalAttemptOnly() {
-    return finalAttemptOnly;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     MaterializationFailureNotification that = (MaterializationFailureNotification) o;
     return Objects.equals(destinationIds, that.destinationIds)
-        && Objects.equals(emailAddresses, that.emailAddresses)
-        && Objects.equals(finalAttemptOnly, that.finalAttemptOnly);
+        && Objects.equals(emailAddresses, that.emailAddresses);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(destinationIds, emailAddresses, finalAttemptOnly);
+    return Objects.hash(destinationIds, emailAddresses);
   }
 
   @Override
@@ -84,7 +59,6 @@ public class MaterializationFailureNotification {
     return new ToStringer(MaterializationFailureNotification.class)
         .add("destinationIds", destinationIds)
         .add("emailAddresses", emailAddresses)
-        .add("finalAttemptOnly", finalAttemptOnly)
         .toString();
   }
 }

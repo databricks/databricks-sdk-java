@@ -8,8 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * A logged model message includes logged model attributes, tags, registration info, params, and
- * linked run metrics.
+ * A logged model message includes logged model attributes, tags, params, and linked run metrics.
  */
 @Generated
 public class LoggedModel {

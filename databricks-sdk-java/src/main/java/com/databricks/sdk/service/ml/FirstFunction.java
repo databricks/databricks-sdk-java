@@ -10,9 +10,22 @@ import java.util.Objects;
 /** Returns the first value. */
 @Generated
 public class FirstFunction {
+  /** When true, rows whose input is NULL are skipped. */
+  @JsonProperty("ignore_nulls")
+  private Boolean ignoreNulls;
+
   /** The input column from which the first value is returned. */
   @JsonProperty("input")
   private String input;
+
+  public FirstFunction setIgnoreNulls(Boolean ignoreNulls) {
+    this.ignoreNulls = ignoreNulls;
+    return this;
+  }
+
+  public Boolean getIgnoreNulls() {
+    return ignoreNulls;
+  }
 
   public FirstFunction setInput(String input) {
     this.input = input;
@@ -28,16 +41,19 @@ public class FirstFunction {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     FirstFunction that = (FirstFunction) o;
-    return Objects.equals(input, that.input);
+    return Objects.equals(ignoreNulls, that.ignoreNulls) && Objects.equals(input, that.input);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(input);
+    return Objects.hash(ignoreNulls, input);
   }
 
   @Override
   public String toString() {
-    return new ToStringer(FirstFunction.class).add("input", input).toString();
+    return new ToStringer(FirstFunction.class)
+        .add("ignoreNulls", ignoreNulls)
+        .add("input", input)
+        .toString();
   }
 }

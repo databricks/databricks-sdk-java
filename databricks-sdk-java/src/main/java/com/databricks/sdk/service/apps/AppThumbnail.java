@@ -10,7 +10,11 @@ import java.util.Objects;
 /** The thumbnail for an app. */
 @Generated
 public class AppThumbnail {
-  /** The thumbnail image bytes. */
+  /**
+   * The thumbnail image file, such as a PNG or JPEG image. In JSON the bytes are base64-encoded. An
+   * update request must include a non-empty image. The service stores the image as a PNG of at most
+   * 320x180 pixels and crops an image that is not 16:9, so use a 16:9 image.
+   */
   @JsonProperty("thumbnail")
   private String thumbnail;
 

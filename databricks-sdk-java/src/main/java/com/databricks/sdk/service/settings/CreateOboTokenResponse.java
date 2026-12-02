@@ -10,7 +10,7 @@ import java.util.Objects;
 /** An on-behalf token was successfully created for the service principal. */
 @Generated
 public class CreateOboTokenResponse {
-  /** */
+  /** Metadata of the created token. Does not include the token value. */
   @JsonProperty("token_info")
   private TokenInfo tokenInfo;
 

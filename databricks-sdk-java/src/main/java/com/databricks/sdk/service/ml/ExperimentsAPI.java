@@ -311,7 +311,7 @@ public class ExperimentsAPI {
    * Logs params for a logged model. A param is a key-value pair (string key, string value).
    * Examples include hyperparameters used for ML model training. A param can be logged only once
    * for a logged model, and attempting to overwrite an existing param with a different value will
-   * result in an error
+   * result in an error.
    */
   public void logLoggedModelParams(LogLoggedModelParamsRequest request) {
     impl.logLoggedModelParams(request);

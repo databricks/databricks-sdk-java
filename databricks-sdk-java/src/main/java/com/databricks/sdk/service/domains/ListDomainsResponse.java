@@ -10,11 +10,11 @@ import java.util.Objects;
 
 @Generated
 public class ListDomainsResponse {
-  /** */
+  /** The domains on the requested page. */
   @JsonProperty("domains")
   private Collection<Domain> domains;
 
-  /** */
+  /** Pagination token to request the next page of domains. Absent when no further pages remain. */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

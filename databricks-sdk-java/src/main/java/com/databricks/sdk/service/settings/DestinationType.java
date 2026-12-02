@@ -7,11 +7,13 @@ import com.databricks.sdk.support.Generated;
 /** The kind of destination that notifications are sent to. */
 @Generated
 public enum DestinationType {
+  ASANA,
   DATABRICKS_APP_SLACK,
   DATABRICKS_APP_TEAMS,
   EMAIL,
   MICROSOFT_TEAMS,
   PAGERDUTY,
+  SERVICE_NOW,
   SLACK,
   WEBHOOK,
 }

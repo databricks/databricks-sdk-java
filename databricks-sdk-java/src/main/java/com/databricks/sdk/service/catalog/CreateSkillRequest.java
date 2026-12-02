@@ -20,8 +20,9 @@ public class CreateSkillRequest {
   private String parent;
 
   /**
-   * The skill to create. `comment` is the only accepted client input and may be omitted. Do not set
-   * `name`; the server derives it from `parent` and `skill_id`.
+   * The skill to create. `comment` is the only accepted client input and may be omitted.
+   * CreateSkill rejects `owner`; use UpdateSkill with `owner` in the `update_mask` to transfer
+   * ownership. Do not set `name`; the server derives it from `parent` and `skill_id`.
    */
   @JsonProperty("skill")
   private Skill skill;

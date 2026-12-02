@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
-/** A LoggedModelInfo includes logged model attributes, tags, and registration info. */
+/** A LoggedModelInfo includes logged model attributes and tags. */
 @Generated
 public class LoggedModelInfo {
   /** The URI of the directory where model artifacts are stored. */
