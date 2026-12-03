@@ -9,7 +9,6 @@ import com.databricks.sdk.support.Generated;
 public enum PermissionLevel {
   CAN_ATTACH_TO,
   CAN_BIND,
-  CAN_BUILD,
   CAN_CREATE,
   CAN_CREATE_APP,
   CAN_EDIT,

@@ -25,8 +25,8 @@ public class ProjectConfig {
   private Location lineageLocation;
 
   /**
-   * The dialect of the project's source files. Can't be changed when `Project.changes_locked` is
-   * `true`.
+   * The dialect of the project's source files. Required on create, and can't be
+   * `SOURCE_DIALECT_UNSPECIFIED`. Can't be changed when `Project.changes_locked` is `true`.
    */
   @JsonProperty("source_dialect")
   private SourceDialect sourceDialect;

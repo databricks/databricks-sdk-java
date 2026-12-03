@@ -293,6 +293,28 @@ public class AccountIamV2API {
     return impl.getIdentityVisibilityFilter(request);
   }
 
+  public Me getMe(String name) {
+    return getMe(new GetMeRequest().setName(name));
+  }
+
+  /** Gets the principal's identity. */
+  public Me getMe(GetMeRequest request) {
+    return impl.getMe(request);
+  }
+
+  public MeTransitiveParentGroup getMeTransitiveParentGroup(String name) {
+    return getMeTransitiveParentGroup(new GetMeTransitiveParentGroupRequest().setName(name));
+  }
+
+  /**
+   * Gets one direct or inherited parent group of the principal. Returns a NOT_FOUND error if the
+   * group is not a direct or inherited parent group of the principal.
+   */
+  public MeTransitiveParentGroup getMeTransitiveParentGroup(
+      GetMeTransitiveParentGroupRequest request) {
+    return impl.getMeTransitiveParentGroup(request);
+  }
+
   public ServicePrincipal getServicePrincipal(String name) {
     return getServicePrincipal(new GetServicePrincipalRequest().setName(name));
   }
@@ -416,6 +438,27 @@ public class AccountIamV2API {
         request,
         impl::listIdentityVisibilityFilters,
         ListIdentityVisibilityFiltersResponse::getIdentityVisibilityFilters,
+        response -> {
+          String token = response.getNextPageToken();
+          if (token == null || token.isEmpty()) {
+            return null;
+          }
+          return request.setPageToken(token);
+        });
+  }
+
+  public Iterable<MeTransitiveParentGroup> listMeTransitiveParentGroups(String parent) {
+    return listMeTransitiveParentGroups(
+        new ListMeTransitiveParentGroupsRequest().setParent(parent));
+  }
+
+  /** Lists direct and inherited parent groups for the principal. */
+  public Iterable<MeTransitiveParentGroup> listMeTransitiveParentGroups(
+      ListMeTransitiveParentGroupsRequest request) {
+    return Paginator.newTokenPagination(
+        request,
+        impl::listMeTransitiveParentGroups,
+        ListMeTransitiveParentGroupsResponse::getMeTransitiveParentGroups,
         response -> {
           String token = response.getNextPageToken();
           if (token == null || token.isEmpty()) {

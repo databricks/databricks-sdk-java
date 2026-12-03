@@ -221,7 +221,8 @@ public interface PostgresService {
 
   /**
    * Retrieves the snapshot schedule for a branch. A branch with no configured schedule returns an
-   * empty schedule (not NOT_FOUND).
+   * empty schedule (not NOT_FOUND). Snapshots that the schedule takes are returned by List
+   * Snapshots along with the project's other snapshots.
    */
   SnapshotSchedule getSnapshotSchedule(GetSnapshotScheduleRequest getSnapshotScheduleRequest);
 
@@ -334,7 +335,7 @@ public interface PostgresService {
 
   /**
    * Sets the snapshot schedule for a branch. The `schedule` field is replaced wholesale; an empty
-   * schedule disables automatic snapshots.
+   * schedule disables automatic snapshots. The caller needs CAN_MANAGE permission on the project.
    */
   Operation updateSnapshotSchedule(UpdateSnapshotScheduleRequest updateSnapshotScheduleRequest);
 }

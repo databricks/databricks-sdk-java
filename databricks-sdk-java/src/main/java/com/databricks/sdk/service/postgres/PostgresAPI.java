@@ -434,7 +434,8 @@ public class PostgresAPI {
 
   /**
    * Retrieves the snapshot schedule for a branch. A branch with no configured schedule returns an
-   * empty schedule (not NOT_FOUND).
+   * empty schedule (not NOT_FOUND). Snapshots that the schedule takes are returned by List
+   * Snapshots along with the project's other snapshots.
    */
   public SnapshotSchedule getSnapshotSchedule(GetSnapshotScheduleRequest request) {
     return impl.getSnapshotSchedule(request);
@@ -741,7 +742,7 @@ public class PostgresAPI {
 
   /**
    * Sets the snapshot schedule for a branch. The `schedule` field is replaced wholesale; an empty
-   * schedule disables automatic snapshots.
+   * schedule disables automatic snapshots. The caller needs CAN_MANAGE permission on the project.
    */
   public UpdateSnapshotScheduleOperation updateSnapshotSchedule(
       UpdateSnapshotScheduleRequest request) {

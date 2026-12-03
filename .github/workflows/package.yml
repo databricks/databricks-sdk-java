@@ -9,6 +9,10 @@ on:
         description: "The version tag to package (e.g. v0.35.0)."
         required: true
         type: string
+      commit_sha:
+        description: "Full source commit SHA verified by the release publisher."
+        required: false
+        type: string
 
 permissions:
   id-token: write
@@ -21,17 +25,35 @@ jobs:
       labels: linux-ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Validate tag format
+      - name: Validate release inputs
+        env:
+          TAG: ${{ inputs.tag }}
+          COMMIT_SHA: ${{ inputs.commit_sha }}
         run: |
-          if [[ ! "${{ inputs.tag }}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-.+)?$ ]]; then
-            echo "::error::Invalid tag format '${{ inputs.tag }}'. Expected vX.Y.Z or vX.Y.Z-suffix (e.g. v0.35.0, v0.0.0-test.1)."
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.+-]+)?$ ]]; then
+            echo "::error::Expected a version tag (vX.Y.Z or vX.Y.Z-suffix)."
+            exit 1
+          fi
+          if [[ -n "$COMMIT_SHA" && ! "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Expected a full commit SHA."
             exit 1
           fi
 
       - name: Checkout
         uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2.7.0
         with:
-          ref: ${{ inputs.tag }}
+          ref: ${{ inputs.commit_sha || format('refs/tags/{0}', inputs.tag) }}
+          fetch-depth: 0
+
+      - name: Verify source before packaging
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [[ "$(git rev-parse --verify "refs/tags/${TAG}^{commit}")" != "$(git rev-parse HEAD)" ]]; then
+            echo "::error::The release tag no longer points to the packaging commit."
+            exit 1
+          fi
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
 
       - name: Cache Maven packages
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -100,9 +122,9 @@ jobs:
       - name: Stage and sign release artifacts
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          TAG: ${{ inputs.tag }}
         run: |
-          VERSION="${{ inputs.tag }}"
-          VERSION="${VERSION#v}"
+          VERSION="${TAG#v}"
           echo "Version: ${VERSION}"
 
           # The repo is a multi-module Maven project:
@@ -154,9 +176,11 @@ jobs:
           if-no-files-found: error
 
       - name: Write release notes
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
           mkdir -p staging/release-notes
-          git for-each-ref --format='%(body)' "refs/tags/${{ inputs.tag }}" > staging/release-notes/release-notes.md
+          git for-each-ref --format='%(body)' "refs/tags/${TAG}" > staging/release-notes/release-notes.md
           echo "Release notes:"
           cat staging/release-notes/release-notes.md
 
