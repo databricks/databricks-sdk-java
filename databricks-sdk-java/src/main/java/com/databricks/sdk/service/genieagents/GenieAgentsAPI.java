@@ -70,7 +70,7 @@ public class GenieAgentsAPI {
         });
   }
 
-  /** Updates a Genie Agent. Only the fields named in update_mask are applied. */
+  /** Updates a Genie Agent. Only the fields named in `update_mask` are applied. */
   public GenieAgent updateGenieAgent(UpdateGenieAgentRequest request) {
     return impl.updateGenieAgent(request);
   }

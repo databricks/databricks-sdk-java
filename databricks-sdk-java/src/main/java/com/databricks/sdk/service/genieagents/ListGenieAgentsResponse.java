@@ -15,7 +15,7 @@ public class ListGenieAgentsResponse {
   @JsonProperty("genie_agents")
   private Collection<GenieAgent> genieAgents;
 
-  /** Token to get the next page of results. */
+  /** Token to get the next page of results. Absent when there are no more results. */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

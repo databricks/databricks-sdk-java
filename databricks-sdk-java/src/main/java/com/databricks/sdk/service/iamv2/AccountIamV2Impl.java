@@ -318,6 +318,35 @@ class AccountIamV2Impl implements AccountIamV2Service {
   }
 
   @Override
+  public Me getMe(GetMeRequest request) {
+    String path = String.format("/api/2.0/identity/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      return apiClient.execute(req, Me.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public MeTransitiveParentGroup getMeTransitiveParentGroup(
+      GetMeTransitiveParentGroupRequest request) {
+    String path = String.format("/api/2.0/identity/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      return apiClient.execute(req, MeTransitiveParentGroup.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public ServicePrincipal getServicePrincipal(GetServicePrincipalRequest request) {
     String path = String.format("/api/2.0/identity/%s", request.getName());
     try {
@@ -431,6 +460,22 @@ class AccountIamV2Impl implements AccountIamV2Service {
       ApiClient.setQuery(req, request);
       req.withHeader("Accept", "application/json");
       return apiClient.execute(req, ListIdentityVisibilityFiltersResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public ListMeTransitiveParentGroupsResponse listMeTransitiveParentGroups(
+      ListMeTransitiveParentGroupsRequest request) {
+    String path =
+        String.format("/api/2.0/identity/%s/transitive-parent-groups", request.getParent());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      return apiClient.execute(req, ListMeTransitiveParentGroupsResponse.class);
     } catch (IOException e) {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }

@@ -1,5 +1,20 @@
 # Version changelog
 
+## Release v0.188.0 (2026-12-03)
+
+### API Changes
+* Add `getMe()`, `getMeTransitiveParentGroup()` and `listMeTransitiveParentGroups()` methods for `accountClient.accountIamV2()` service.
+* Add `service` field for `com.databricks.sdk.service.catalog.PolicyInfo`.
+* Add `servingOptimizations` field for `com.databricks.sdk.service.ml.OnlineStoreConfig`.
+* Add `step` field for `com.databricks.sdk.service.ml.SawtoothWindow`.
+* Add `POLICY_TYPE_SERVICE` enum value for `com.databricks.sdk.service.catalog.PolicyType`.
+* Add `GPU_1X_RTX6000` enum value for `com.databricks.sdk.service.jobs.ComputeSpecAcceleratorType`.
+* [Breaking] Change `sourceDialect` field for `com.databricks.sdk.service.geniemigrate.ProjectConfig` to be required.
+* Change `sourceDialect` field for `com.databricks.sdk.service.geniemigrate.ProjectConfig` to be required.
+* [Breaking] Remove `sharingPolicy` field for `com.databricks.sdk.service.apps.Space`.
+* [Breaking] Remove `CAN_BUILD` enum value for `com.databricks.sdk.service.apps.AppPermissionLevel`.
+* [Breaking] Remove `CAN_BUILD` enum value for `com.databricks.sdk.service.iam.PermissionLevel`.
+
 ## Release v0.187.0 (2026-12-02)
 
 ### API Changes

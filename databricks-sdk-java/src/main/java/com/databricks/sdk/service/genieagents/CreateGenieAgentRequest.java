@@ -18,8 +18,8 @@ public class CreateGenieAgentRequest {
   /**
    * The ID for the new Genie Agent: 32 lowercase hexadecimal characters (a UUID without dashes),
    * not all zeros. Assigned by the server if omitted. Fails with ALREADY_EXISTS if the ID is in use
-   * in the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the caller
-   * cannot view the Genie Agent using it.
+   * in the workspace, including by a Genie Agent in the trash, or PERMISSION_DENIED if the ID
+   * belongs to a Genie Agent the caller can't view.
    */
   @JsonIgnore
   @QueryParam("genie_agent_id")

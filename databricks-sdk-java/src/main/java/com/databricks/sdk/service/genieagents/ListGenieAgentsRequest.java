@@ -29,7 +29,8 @@ public class ListGenieAgentsRequest {
 
   /**
    * The fields to return for each Genie Agent. Defaults to `GENIE_AGENT_VIEW_BASIC`. Use
-   * `GENIE_AGENT_VIEW_FULL` only when the agent bodies are needed, since it returns smaller pages.
+   * `GENIE_AGENT_VIEW_FULL` only when the Genie Agent definitions are needed, since it returns
+   * smaller pages.
    */
   @JsonIgnore
   @QueryParam("view")

@@ -28,6 +28,10 @@ public class OnlineStoreConfig {
   @JsonProperty("schema_name")
   private String schemaName;
 
+  /** Read optimizations for the online table. */
+  @JsonProperty("serving_optimizations")
+  private OnlineStoreConfigServingOptimizations servingOptimizations;
+
   /**
    * Prefix for Unity Catalog table name. The materialized feature will be stored in a Lakebase
    * table with this prefix and a generated postfix.
@@ -62,6 +66,16 @@ public class OnlineStoreConfig {
     return schemaName;
   }
 
+  public OnlineStoreConfig setServingOptimizations(
+      OnlineStoreConfigServingOptimizations servingOptimizations) {
+    this.servingOptimizations = servingOptimizations;
+    return this;
+  }
+
+  public OnlineStoreConfigServingOptimizations getServingOptimizations() {
+    return servingOptimizations;
+  }
+
   public OnlineStoreConfig setTableNamePrefix(String tableNamePrefix) {
     this.tableNamePrefix = tableNamePrefix;
     return this;
@@ -79,12 +93,14 @@ public class OnlineStoreConfig {
     return Objects.equals(catalogName, that.catalogName)
         && Objects.equals(onlineStoreName, that.onlineStoreName)
         && Objects.equals(schemaName, that.schemaName)
+        && Objects.equals(servingOptimizations, that.servingOptimizations)
         && Objects.equals(tableNamePrefix, that.tableNamePrefix);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(catalogName, onlineStoreName, schemaName, tableNamePrefix);
+    return Objects.hash(
+        catalogName, onlineStoreName, schemaName, servingOptimizations, tableNamePrefix);
   }
 
   @Override
@@ -93,6 +109,7 @@ public class OnlineStoreConfig {
         .add("catalogName", catalogName)
         .add("onlineStoreName", onlineStoreName)
         .add("schemaName", schemaName)
+        .add("servingOptimizations", servingOptimizations)
         .add("tableNamePrefix", tableNamePrefix)
         .toString();
   }

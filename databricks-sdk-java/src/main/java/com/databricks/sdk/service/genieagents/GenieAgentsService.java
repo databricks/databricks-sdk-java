@@ -30,6 +30,6 @@ public interface GenieAgentsService {
    */
   ListGenieAgentsResponse listGenieAgents(ListGenieAgentsRequest listGenieAgentsRequest);
 
-  /** Updates a Genie Agent. Only the fields named in update_mask are applied. */
+  /** Updates a Genie Agent. Only the fields named in `update_mask` are applied. */
   GenieAgent updateGenieAgent(UpdateGenieAgentRequest updateGenieAgentRequest);
 }

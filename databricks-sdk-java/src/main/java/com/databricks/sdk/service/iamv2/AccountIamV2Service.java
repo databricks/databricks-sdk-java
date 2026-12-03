@@ -189,6 +189,16 @@ public interface AccountIamV2Service {
   IdentityVisibilityFilter getIdentityVisibilityFilter(
       GetIdentityVisibilityFilterRequest getIdentityVisibilityFilterRequest);
 
+  /** Gets the principal's identity. */
+  Me getMe(GetMeRequest getMeRequest);
+
+  /**
+   * Gets one direct or inherited parent group of the principal. Returns a NOT_FOUND error if the
+   * group is not a direct or inherited parent group of the principal.
+   */
+  MeTransitiveParentGroup getMeTransitiveParentGroup(
+      GetMeTransitiveParentGroupRequest getMeTransitiveParentGroupRequest);
+
   /** Gets a service principal by its Databricks ID. */
   ServicePrincipal getServicePrincipal(GetServicePrincipalRequest getServicePrincipalRequest);
 
@@ -240,6 +250,10 @@ public interface AccountIamV2Service {
    */
   ListIdentityVisibilityFiltersResponse listIdentityVisibilityFilters(
       ListIdentityVisibilityFiltersRequest listIdentityVisibilityFiltersRequest);
+
+  /** Lists direct and inherited parent groups for the principal. */
+  ListMeTransitiveParentGroupsResponse listMeTransitiveParentGroups(
+      ListMeTransitiveParentGroupsRequest listMeTransitiveParentGroupsRequest);
 
   /**
    * Lists the service principals in your account, sorted by Databricks ID. Service principals in

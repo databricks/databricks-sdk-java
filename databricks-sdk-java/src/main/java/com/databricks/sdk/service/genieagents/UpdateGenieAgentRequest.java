@@ -14,15 +14,16 @@ import java.util.Objects;
 public class UpdateGenieAgentRequest {
   /**
    * Etag from a previous read. On mismatch the update fails with ABORTED (metadata changes may
-   * already be applied); get the agent and retry. May return TEMPORARILY_UNAVAILABLE.
+   * already be applied); get the Genie Agent and retry. The update can also fail with
+   * TEMPORARILY_UNAVAILABLE; retry it.
    */
   @JsonIgnore
   @QueryParam("etag")
   private String etag;
 
   /**
-   * The Genie Agent to update. Its `name` identifies the resource; fields named in update_mask are
-   * applied.
+   * The Genie Agent to update. Its `name` identifies the resource; fields named in `update_mask`
+   * are applied.
    */
   @JsonProperty("genie_agent")
   private GenieAgent genieAgent;

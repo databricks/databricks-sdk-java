@@ -17,7 +17,10 @@ public class DirectoryEntry {
   @JsonProperty("is_directory")
   private Boolean isDirectory;
 
-  /** Last modification time of given file in milliseconds since unix epoch. */
+  /**
+   * Last modification time of the file in milliseconds since the Unix epoch. This field is omitted
+   * for directories.
+   */
   @JsonProperty("last_modified")
   private Long lastModified;
 

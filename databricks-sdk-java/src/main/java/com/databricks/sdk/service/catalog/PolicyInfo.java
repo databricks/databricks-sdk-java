@@ -107,6 +107,14 @@ public class PolicyInfo {
   private RowFilterOptions rowFilter;
 
   /**
+   * Options for service policies. Valid only if `policy_type` is `POLICY_TYPE_SERVICE`. Required on
+   * create and optional on update. When specified on update, the new options will replace the
+   * existing options as a whole.
+   */
+  @JsonProperty("service")
+  private ServiceOptions service;
+
+  /**
    * List of user or group names that the policy applies to. Required on create and optional on
    * update.
    */
@@ -269,6 +277,15 @@ public class PolicyInfo {
     return rowFilter;
   }
 
+  public PolicyInfo setService(ServiceOptions service) {
+    this.service = service;
+    return this;
+  }
+
+  public ServiceOptions getService() {
+    return service;
+  }
+
   public PolicyInfo setToPrincipals(Collection<String> toPrincipals) {
     this.toPrincipals = toPrincipals;
     return this;
@@ -326,6 +343,7 @@ public class PolicyInfo {
         && Objects.equals(onSecurableType, that.onSecurableType)
         && Objects.equals(policyType, that.policyType)
         && Objects.equals(rowFilter, that.rowFilter)
+        && Objects.equals(service, that.service)
         && Objects.equals(toPrincipals, that.toPrincipals)
         && Objects.equals(updatedAt, that.updatedAt)
         && Objects.equals(updatedBy, that.updatedBy)
@@ -351,6 +369,7 @@ public class PolicyInfo {
         onSecurableType,
         policyType,
         rowFilter,
+        service,
         toPrincipals,
         updatedAt,
         updatedBy,
@@ -376,6 +395,7 @@ public class PolicyInfo {
         .add("onSecurableType", onSecurableType)
         .add("policyType", policyType)
         .add("rowFilter", rowFilter)
+        .add("service", service)
         .add("toPrincipals", toPrincipals)
         .add("updatedAt", updatedAt)
         .add("updatedBy", updatedBy)
