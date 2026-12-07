@@ -10,12 +10,18 @@ import java.util.Objects;
 
 @Generated
 public class ListKnowledgeSourcesRequest {
-  /** */
+  /**
+   * The maximum number of knowledge sources to return. If unspecified, at most 100 knowledge
+   * sources will be returned. The maximum value is 100; values above 100 will be coerced to 100.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** */
+  /**
+   * A page token, received from a previous `ListKnowledgeSources` call. Provide this to retrieve
+   * the subsequent page. If unspecified, the first page will be returned.
+   */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

@@ -95,6 +95,24 @@ public class SchemaInfo {
   private String schemaId;
 
   /**
+   * Secret storage for a schema directly under a catalog. Create returns the resolved storage,
+   * defaulting to managed when omitted. Nested schemas reject this setting and omit it on Create. A
+   * full GetSchema returns the external binding or a recorded explicit MANAGED selection. It omits
+   * an implicit managed default.
+   *
+   * <p>On update, omitting this field preserves the binding. An empty object or
+   * STORAGE_TYPE_UNSPECIFIED without a connection name resets storage to the managed default. To
+   * request managed storage explicitly, set storage_type to STORAGE_TYPE_MANAGED. Switching from
+   * managed to external checks that the schema's secret store is empty. After switching between
+   * external connections, earlier imports can remain visible until reconciliation. Switching to
+   * managed hides imported Unity Catalog entries. Reads can remove those entries, and remaining
+   * entries can prevent switching back. Reimport creates new entries with new IDs, so direct grants
+   * must be reapplied. Values remain in the external secret manager.
+   */
+  @JsonProperty("secret_storage")
+  private SchemaInfoSchemaSecretStorage secretStorage;
+
+  /**
    * The server derives this full storage location URL for managed tables and volumes within the
    * schema from storage_root and the schema ID. It is absent when the schema has no storage root of
    * its own.
@@ -257,6 +275,15 @@ public class SchemaInfo {
     return schemaId;
   }
 
+  public SchemaInfo setSecretStorage(SchemaInfoSchemaSecretStorage secretStorage) {
+    this.secretStorage = secretStorage;
+    return this;
+  }
+
+  public SchemaInfoSchemaSecretStorage getSecretStorage() {
+    return secretStorage;
+  }
+
   public SchemaInfo setStorageLocation(String storageLocation) {
     this.storageLocation = storageLocation;
     return this;
@@ -314,6 +341,7 @@ public class SchemaInfo {
         && Objects.equals(owner, that.owner)
         && Objects.equals(properties, that.properties)
         && Objects.equals(schemaId, that.schemaId)
+        && Objects.equals(secretStorage, that.secretStorage)
         && Objects.equals(storageLocation, that.storageLocation)
         && Objects.equals(storageRoot, that.storageRoot)
         && Objects.equals(updatedAt, that.updatedAt)
@@ -338,6 +366,7 @@ public class SchemaInfo {
         owner,
         properties,
         schemaId,
+        secretStorage,
         storageLocation,
         storageRoot,
         updatedAt,
@@ -362,6 +391,7 @@ public class SchemaInfo {
         .add("owner", owner)
         .add("properties", properties)
         .add("schemaId", schemaId)
+        .add("secretStorage", secretStorage)
         .add("storageLocation", storageLocation)
         .add("storageRoot", storageRoot)
         .add("updatedAt", updatedAt)

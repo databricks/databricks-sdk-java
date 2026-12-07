@@ -29,6 +29,10 @@ public class Config {
   @JsonProperty("email")
   private EmailConfig email;
 
+  /** Configures an AWS EventBridge destination. */
+  @JsonProperty("event_bridge")
+  private EventBridgeConfig eventBridge;
+
   /** Configures a generic HTTPS webhook destination. */
   @JsonProperty("generic_webhook")
   private GenericWebhookConfig genericWebhook;
@@ -85,6 +89,15 @@ public class Config {
     return email;
   }
 
+  public Config setEventBridge(EventBridgeConfig eventBridge) {
+    this.eventBridge = eventBridge;
+    return this;
+  }
+
+  public EventBridgeConfig getEventBridge() {
+    return eventBridge;
+  }
+
   public Config setGenericWebhook(GenericWebhookConfig genericWebhook) {
     this.genericWebhook = genericWebhook;
     return this;
@@ -139,6 +152,7 @@ public class Config {
         && Objects.equals(databricksAppSlack, that.databricksAppSlack)
         && Objects.equals(databricksAppTeams, that.databricksAppTeams)
         && Objects.equals(email, that.email)
+        && Objects.equals(eventBridge, that.eventBridge)
         && Objects.equals(genericWebhook, that.genericWebhook)
         && Objects.equals(microsoftTeams, that.microsoftTeams)
         && Objects.equals(pagerduty, that.pagerduty)
@@ -153,6 +167,7 @@ public class Config {
         databricksAppSlack,
         databricksAppTeams,
         email,
+        eventBridge,
         genericWebhook,
         microsoftTeams,
         pagerduty,
@@ -167,6 +182,7 @@ public class Config {
         .add("databricksAppSlack", databricksAppSlack)
         .add("databricksAppTeams", databricksAppTeams)
         .add("email", email)
+        .add("eventBridge", eventBridge)
         .add("genericWebhook", genericWebhook)
         .add("microsoftTeams", microsoftTeams)
         .add("pagerduty", pagerduty)

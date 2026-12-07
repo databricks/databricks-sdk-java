@@ -33,6 +33,17 @@ public class ExperimentsAPI {
   }
 
   /**
+   * Cancels an issue detection run that is running, whoever started it, and returns the run. The
+   * caller needs CAN_EDIT on the experiment. The run stops once its agent's session ends, which can
+   * take a moment; Issues it filed before then are kept. Cancelling a run that has already ended
+   * returns it unchanged.
+   */
+  public CancelIssueDetectionRunResponse cancelIssueDetectionRun(
+      CancelIssueDetectionRunRequest request) {
+    return impl.cancelIssueDetectionRun(request);
+  }
+
+  /**
    * Creates an experiment with a name. Returns the ID of the newly created experiment. Validates
    * that another experiment with the same name does not already exist and fails if another
    * experiment with the same name already exists.
@@ -73,6 +84,19 @@ public class ExperimentsAPI {
     impl.deleteExperiment(request);
   }
 
+  public void deleteIssue(String name) {
+    deleteIssue(new DeleteIssueRequest().setName(name));
+  }
+
+  /**
+   * Deletes an issue. Fails if assessments on the experiment's Unity Catalog traces reference it,
+   * unless `force` is set to delete them too. An assessment written shortly before the request
+   * might not be found yet, so it is neither checked nor deleted.
+   */
+  public void deleteIssue(DeleteIssueRequest request) {
+    impl.deleteIssue(request);
+  }
+
   public void deleteLoggedModel(String modelId) {
     deleteLoggedModel(new DeleteLoggedModelRequest().setModelId(modelId));
   }
@@ -111,6 +135,21 @@ public class ExperimentsAPI {
    */
   public void deleteTag(DeleteTag request) {
     impl.deleteTag(request);
+  }
+
+  /**
+   * Starts an issue detection run over the experiment's traces, and returns the run as soon as it
+   * starts, before its analysis finishes. A Genie Code agent analyzes the traces as the caller,
+   * which might take a long time. The run is a Jobs run, and files its findings as Issues. The
+   * caller needs CAN_EDIT on the experiment, which must store its traces in Unity Catalog;
+   * otherwise this fails with BAD_REQUEST. The caller also needs SELECT on the trace tables and
+   * MODIFY on the table that stores the traces' assessments, plus USE CATALOG and USE SCHEMA on
+   * their catalogs and schemas; otherwise this fails with PERMISSION_DENIED before any run starts.
+   * An experiment can have several runs at once. Retrying a request with the same
+   * `idempotency_token` returns the run the first request started.
+   */
+  public DetectIssuesResponse detectIssues(DetectIssuesRequest request) {
+    return impl.detectIssues(request);
   }
 
   /** Finalize a logged model. */
@@ -170,6 +209,18 @@ public class ExperimentsAPI {
   /** Gets an issue. */
   public Issue getIssue(GetIssueRequest request) {
     return impl.getIssue(request);
+  }
+
+  public IssueDetectionRun getIssueDetectionRun(String name) {
+    return getIssueDetectionRun(new GetIssueDetectionRunRequest().setName(name));
+  }
+
+  /**
+   * Gets an issue detection run, which anyone who can read the experiment can see, whoever started
+   * it.
+   */
+  public IssueDetectionRun getIssueDetectionRun(GetIssueDetectionRunRequest request) {
+    return impl.getIssueDetectionRun(request);
   }
 
   public GetLoggedModelResponse getLoggedModel(String modelId) {

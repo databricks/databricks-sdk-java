@@ -10,20 +10,26 @@ import java.util.Objects;
 
 @Generated
 public class CreateCleanRoomAssetReviewRequest {
-  /** Asset type. Can either be NOTEBOOK_FILE or JAR_ANALYSIS. */
+  /** Reviews support NOTEBOOK_FILE and JAR_ANALYSIS assets. */
   @JsonIgnore private CleanRoomAssetAssetType assetType;
 
-  /** Name of the clean room */
+  /** The name identifies the clean room containing the asset. */
   @JsonIgnore private String cleanRoomName;
 
-  /** */
+  /** The review applies to a JAR_ANALYSIS asset. */
   @JsonProperty("jar_analysis_review")
   private JarAnalysisVersionReview jarAnalysisReview;
 
-  /** Name of the asset */
+  /**
+   * The name identifies the asset within the clean room. For notebooks, this is the notebook file
+   * name.
+   */
   @JsonIgnore private String name;
 
-  /** */
+  /**
+   * The review applies to a NOTEBOOK_FILE asset. Exactly one of notebook_review and
+   * jar_analysis_review must be set.
+   */
   @JsonProperty("notebook_review")
   private NotebookVersionReview notebookReview;
 

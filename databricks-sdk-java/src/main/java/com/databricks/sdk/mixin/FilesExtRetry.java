@@ -161,6 +161,14 @@ final class FilesExtRetry {
     }
   }
 
+  /** A parallel transfer was cancelled after another of its parts failed: never surfaced. */
+  static final class Cancelled extends RuntimeException {
+    Cancelled() {
+      // Dropped by the parallel runner, so no stack trace.
+      super("The transfer was cancelled", null, false, false);
+    }
+  }
+
   /** A presigned URL was answered with the cloud's "URL expired" error. */
   static final class UrlExpired extends RuntimeException {
     UrlExpired(String message) {

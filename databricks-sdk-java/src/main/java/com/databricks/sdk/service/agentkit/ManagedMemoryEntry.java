@@ -39,16 +39,16 @@ public class ManagedMemoryEntry {
   private String name;
 
   /**
-   * Absolute, case-sensitive path identifying the entry within its actor and, until the deprecated
-   * `session_id` is ignored, its optional session. Paths must begin with `/` and must not contain
-   * empty, `.` or `..` segments.
+   * Absolute, case-sensitive path identifying the entry within its actor and, where the deprecated
+   * `session_id` is not ignored, its optional session. Paths must begin with `/` and must not
+   * contain empty, `.` or `..` segments.
    */
   @JsonProperty("path")
   private String path;
 
   /**
-   * Deprecated: memory entries will be identified by `(actor_id, path)`, and the service will
-   * ignore this field on writes and omit it from responses. Until then, an omitted value means the
+   * Deprecated: memory entries are identified by `(actor_id, path)`. Where the service ignores this
+   * field, writes store no session and responses omit it. Otherwise, an omitted value means the
    * entry applies across the actor's sessions.
    */
   @JsonProperty("session_id")

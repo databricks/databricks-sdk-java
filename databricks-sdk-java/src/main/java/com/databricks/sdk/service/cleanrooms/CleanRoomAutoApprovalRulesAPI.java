@@ -27,7 +27,11 @@ public class CleanRoomAutoApprovalRulesAPI {
     impl = mock;
   }
 
-  /** Create an auto-approval rule */
+  /**
+   * Create an auto-approval rule owned by the caller's collaborator. The caller must own the clean
+   * room or have the MANAGE privilege. Auto-approval rules are not supported in packaged clean
+   * rooms.
+   */
   public CleanRoomAutoApprovalRule create(CreateCleanRoomAutoApprovalRuleRequest request) {
     return impl.create(request);
   }
@@ -39,7 +43,10 @@ public class CleanRoomAutoApprovalRulesAPI {
             .setRuleId(ruleId));
   }
 
-  /** Delete a auto-approval rule by rule ID */
+  /**
+   * Delete an auto-approval rule owned by the caller's collaborator. The caller must own the clean
+   * room or have the MANAGE privilege.
+   */
   public void delete(DeleteCleanRoomAutoApprovalRuleRequest request) {
     impl.delete(request);
   }
@@ -60,7 +67,10 @@ public class CleanRoomAutoApprovalRulesAPI {
     return list(new ListCleanRoomAutoApprovalRulesRequest().setCleanRoomName(cleanRoomName));
   }
 
-  /** List all auto-approval rules for the caller */
+  /**
+   * List the auto-approval rules owned by the caller's collaborator in the clean room, newest
+   * first. Rules owned by other collaborators are not returned.
+   */
   public Iterable<CleanRoomAutoApprovalRule> list(ListCleanRoomAutoApprovalRulesRequest request) {
     return Paginator.newTokenPagination(
         request,
@@ -75,7 +85,10 @@ public class CleanRoomAutoApprovalRulesAPI {
         });
   }
 
-  /** Update a auto-approval rule by rule ID */
+  /**
+   * Auto-approval rules are currently immutable. This method returns NOT_IMPLEMENTED. To change a
+   * rule, delete it and create a new rule.
+   */
   public CleanRoomAutoApprovalRule update(UpdateCleanRoomAutoApprovalRuleRequest request) {
     return impl.update(request);
   }

@@ -11,8 +11,8 @@ import java.util.Objects;
 @Generated
 public class ListProjectsRequest {
   /**
-   * The folder to list, as `folder = "folders/{folder_id}"`. For example, `folder = "folders/456"`.
-   * No other filter is supported. Defaults to the caller's home folder.
+   * Lists only the projects directly in this folder, as `folder = "folders/{folder_id}"`. For
+   * example, `folder = "folders/456"`. No other filter is supported.
    */
   @JsonIgnore
   @QueryParam("filter")
@@ -20,7 +20,7 @@ public class ListProjectsRequest {
 
   /**
    * The maximum number of projects to return, at most 500. Defaults to 100 if omitted, zero, or
-   * negative. A page can have fewer projects than requested, or none, even when more pages follow.
+   * negative.
    */
   @JsonIgnore
   @QueryParam("page_size")

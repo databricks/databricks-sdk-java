@@ -21,6 +21,7 @@ public class UpdateSessionRequest {
 
   /**
    * Fields to update. Only `metadata` is mutable; any other path returns `INVALID_PARAMETER_VALUE`.
+   * The supplied `metadata` map replaces the session's labels; an empty map clears them.
    */
   @JsonIgnore
   @QueryParam("update_mask")

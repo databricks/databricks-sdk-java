@@ -19,7 +19,10 @@ public interface KnowledgeAssistantsService {
   KnowledgeAssistant createKnowledgeAssistant(
       CreateKnowledgeAssistantRequest createKnowledgeAssistantRequest);
 
-  /** Creates a Knowledge Source under a Knowledge Assistant. */
+  /**
+   * Creates a Knowledge Source under a Knowledge Assistant. Set source_type and the matching spec
+   * field in the same request.
+   */
   KnowledgeSource createKnowledgeSource(CreateKnowledgeSourceRequest createKnowledgeSourceRequest);
 
   /** Deletes an example from a Knowledge Assistant. */
@@ -71,8 +74,8 @@ public interface KnowledgeAssistantsService {
       KnowledgeAssistantPermissionsRequest knowledgeAssistantPermissionsRequest);
 
   /**
-   * Sync all non-index Knowledge Sources for a Knowledge Assistant (index sources do not require
-   * sync)
+   * Re-runs ingestion for the file-based Knowledge Sources of a Knowledge Assistant (sources with
+   * source_type "files" or "file_table"). Index sources do not require a sync.
    */
   void syncKnowledgeSources(SyncKnowledgeSourcesRequest syncKnowledgeSourcesRequest);
 
@@ -83,7 +86,7 @@ public interface KnowledgeAssistantsService {
   KnowledgeAssistant updateKnowledgeAssistant(
       UpdateKnowledgeAssistantRequest updateKnowledgeAssistantRequest);
 
-  /** Updates a Knowledge Source. */
+  /** Updates a Knowledge Source. Only the fields listed in `update_mask` are changed. */
   KnowledgeSource updateKnowledgeSource(UpdateKnowledgeSourceRequest updateKnowledgeSourceRequest);
 
   /**

@@ -32,10 +32,18 @@ public class McpServiceConfigSourceConnection {
   private String name;
 
   /**
-   * Options needed to build the U2M authorize request, returned as a flat map. When set, it
-   * includes: `authorization_endpoint` (OAuth authorize URL), `token_endpoint` (token-exchange
-   * URL), `oauth_scope` (space-separated scopes to request), `client_id` (OAuth client id), and
-   * `oauth_provider` (the OAuth provider).
+   * Read-only, non-secret connection options returned as a flat map. May include
+   * `authorization_endpoint` (OAuth authorize URL), `token_endpoint` (token-exchange URL),
+   * `oauth_scope` (space-separated scopes), `client_id` (OAuth client ID), and `oauth_provider`
+   * (the OAuth provider) for the U2M authorize request. Enterprise-managed authorization (EMA) also
+   * uses these keys: - `ema_enabled`: saved enablement, as the string `"true"` or `"false"`. -
+   * `aud_tenant`: configured enterprise audience. - `idp_connection_id`: UUID of the identity
+   * provider bound to a live backing connection. - `idp_connection_name`: current public name of
+   * that IdP; omitted if the IdP is deleted or its name cannot be resolved, even when its UUID
+   * remains. - `ema_supported`: `"true"` when a non-browse GetMcpService reports EMA as available;
+   * omitted from other responses and when EMA is unavailable. Unset or inapplicable keys are
+   * omitted. Configure EMA through the UC Connection API; these options are read-only on MCP
+   * services.
    */
   @JsonProperty("options")
   private Map<String, String> options;

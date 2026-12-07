@@ -76,11 +76,9 @@ final class FilesExtEndpointClients {
     final int urlRefreshes;
     final Duration urlExpiration;
 
-    /**
-     * @param workspace the single-attempt workspace API client, whose HTTP client is {@code
-     *     responses}
-     * @param cloud the configured HTTP client, for requests that carry their own authorization
-     */
+    /** The caller's {@code disableRetries}: every request is sent once, without backoff. */
+    final boolean retriesDisabled;
+
     Transfer(
         ApiClient workspace,
         FilesExtResponseRecorder responses,
@@ -90,6 +88,27 @@ final class FilesExtEndpointClients {
         Timer timer,
         Clock clock,
         Duration retryTimeout) {
+      this(workspace, responses, cloud, host, workspaceIdOrNull, timer, clock, retryTimeout, false);
+    }
+
+    /**
+     * @param workspace the single-attempt workspace API client, whose HTTP client is {@code
+     *     responses}
+     * @param cloud the configured HTTP client, for requests that carry their own authorization
+     * @param retriesDisabled the caller's {@code disableRetries}. Moving to another endpoint is not
+     *     a retry, so it still happens.
+     */
+    Transfer(
+        ApiClient workspace,
+        FilesExtResponseRecorder responses,
+        HttpClient cloud,
+        String host,
+        String workspaceIdOrNull,
+        Timer timer,
+        Clock clock,
+        Duration retryTimeout,
+        boolean retriesDisabled) {
+      this.retriesDisabled = retriesDisabled;
       this.workspace = workspace;
       this.responses = responses;
       this.cloud = cloud;
@@ -104,14 +123,16 @@ final class FilesExtEndpointClients {
       this.urlExpiration = Duration.ofHours(1);
     }
 
-    /** The API client's budget: no attempt cap, the retry timeout in all. */
+    /**
+     * The API client's budget: no attempt cap, or one with retries off; the retry timeout in all.
+     */
     Budget apiClientBudget() {
-      return new Budget(null, retryTimeout);
+      return new Budget(retriesDisabled ? Integer.valueOf(1) : null, retryTimeout);
     }
 
     /** The bounded budget for hosts other than the workspace, so a failing host gives way fast. */
     Budget cloudBudget() {
-      return new Budget(cloudMaxRetries, retryTimeout);
+      return new Budget(retriesDisabled ? 1 : cloudMaxRetries, retryTimeout);
     }
 
     /** A call to the workspace through the single-attempt client, retried on this budget. */

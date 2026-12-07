@@ -9,16 +9,25 @@ import java.util.Objects;
 
 @Generated
 public class GetCleanRoomAssetRevisionRequest {
-  /** Asset type. Only NOTEBOOK_FILE is supported. */
+  /**
+   * The type identifies the asset whose revisions are being retrieved. NOTEBOOK_FILE identifies a
+   * notebook.
+   */
   @JsonIgnore private CleanRoomAssetAssetType assetType;
 
-  /** Name of the clean room. */
+  /** The name identifies the clean room containing the asset. */
   @JsonIgnore private String cleanRoomName;
 
-  /** Revision etag to fetch. If not provided, the latest revision will be returned. */
+  /**
+   * The opaque etag identifies the stored version to retrieve. Use an etag returned by the list
+   * asset revisions method.
+   */
   @JsonIgnore private String etag;
 
-  /** Name of the asset. */
+  /**
+   * The name identifies the asset within the clean room. For notebooks, this is the notebook file
+   * name.
+   */
   @JsonIgnore private String name;
 
   public GetCleanRoomAssetRevisionRequest setAssetType(CleanRoomAssetAssetType assetType) {

@@ -10,7 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class ForeignKeyConstraint {
-  /** Column names for this constraint. */
+  /** The names of the columns in this table that reference the parent table. */
   @JsonProperty("child_columns")
   private Collection<String> childColumns;
 
@@ -18,15 +18,24 @@ public class ForeignKeyConstraint {
   @JsonProperty("name")
   private String name;
 
-  /** Column names for this constraint. */
+  /**
+   * The names of the referenced columns in the parent table, matched by position to
+   * `child_columns`. Each parent column must have the same type as its child column.
+   */
   @JsonProperty("parent_columns")
   private Collection<String> parentColumns;
 
-  /** The full name of the parent constraint. */
+  /**
+   * The full name of the parent table that the foreign key references, in the form
+   * `catalog.schema.table`.
+   */
   @JsonProperty("parent_table")
   private String parentTable;
 
-  /** True if the constraint is RELY, false or unset if NORELY. */
+  /**
+   * True if the constraint is RELY, false or unset if NORELY. With RELY, the query optimizer can
+   * assume that the constraint holds and use it to rewrite queries.
+   */
   @JsonProperty("rely")
   private Boolean rely;
 

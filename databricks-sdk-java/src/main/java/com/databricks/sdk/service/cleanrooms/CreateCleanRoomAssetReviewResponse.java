@@ -10,19 +10,25 @@ import java.util.Objects;
 
 @Generated
 public class CreateCleanRoomAssetReviewResponse {
-  /** top-level status derived from all reviews */
+  /**
+   * The state combines all JAR analysis reviews. Any rejection makes the state REJECTED; otherwise,
+   * the state is APPROVED if all collaborators have approved, or PENDING if approvals are missing.
+   */
   @JsonProperty("jar_analysis_review_state")
   private CleanRoomJarAnalysisReviewJarAnalysisReviewState jarAnalysisReviewState;
 
-  /** All existing jar analysis approvals or rejections */
+  /** The list contains each collaborator's latest review for the JAR analysis version. */
   @JsonProperty("jar_analysis_reviews")
   private Collection<CleanRoomJarAnalysisReview> jarAnalysisReviews;
 
-  /** Top-level status derived from all reviews */
+  /**
+   * The state combines all notebook reviews. Any rejection makes the state REJECTED; otherwise, the
+   * state is APPROVED if all collaborators have approved, or PENDING if approvals are missing.
+   */
   @JsonProperty("notebook_review_state")
   private CleanRoomNotebookReviewNotebookReviewState notebookReviewState;
 
-  /** All existing notebook approvals or rejections */
+  /** The list contains each collaborator's latest review for the notebook version. */
   @JsonProperty("notebook_reviews")
   private Collection<CleanRoomNotebookReview> notebookReviews;
 

@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class ListCdfStatusesRequest {
-  /** Maximum number of CdfStatuses to return. */
+  /**
+   * Maximum number of CdfStatuses to return. Defaults to 100 when unset or zero, and larger values
+   * are capped at the server's maximum page size. Negative values are rejected.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;

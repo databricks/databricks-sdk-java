@@ -9,10 +9,10 @@ import java.util.Objects;
 
 @Generated
 public class DeleteCleanRoomAutoApprovalRuleRequest {
-  /** */
+  /** The name identifies the clean room containing the rule. */
   @JsonIgnore private String cleanRoomName;
 
-  /** */
+  /** The UUID identifies the auto-approval rule owned by the caller's collaborator. */
   @JsonIgnore private String ruleId;
 
   public DeleteCleanRoomAutoApprovalRuleRequest setCleanRoomName(String cleanRoomName) {

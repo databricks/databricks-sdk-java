@@ -9,15 +9,15 @@ import java.util.Objects;
 
 @Generated
 public class NotebookVersionReview {
-  /** Review comment */
+  /** The comment explains the review decision. */
   @JsonProperty("comment")
   private String comment;
 
-  /** Etag identifying the notebook version */
+  /** The etag identifies the latest notebook version to review. */
   @JsonProperty("etag")
   private String etag;
 
-  /** Review outcome */
+  /** The decision is APPROVED to approve the notebook or REJECTED to reject it. */
   @JsonProperty("review_state")
   private CleanRoomNotebookReviewNotebookReviewState reviewState;
 

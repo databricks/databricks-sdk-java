@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class Volume {
-  /** Full uc volume name */
+  /** The full name of the Unity Catalog volume, in the format catalog.schema.volume_name. */
   @JsonProperty("name")
   private String name;
 

@@ -13,7 +13,7 @@ public class Tool {
   @JsonProperty("app")
   private App app;
 
-  /** Description of what this tool does (user-facing). */
+  /** A description of what the tool does. It is shown to users of the Supervisor Agent. */
   @JsonProperty("description")
   private String description;
 
@@ -29,21 +29,20 @@ public class Tool {
   @JsonProperty("knowledge_assistant")
   private KnowledgeAssistant knowledgeAssistant;
 
-  /** Full resource name: supervisor-agents/{supervisor_agent_id}/tools/{tool_id} */
+  /**
+   * The resource name of the Tool. Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+   * The server builds the name from the parent agent and the tool ID.
+   */
   @JsonProperty("name")
   private String name;
 
-  /** User specified id of the Tool. */
+  /** The ID of the tool. It is the last segment of `name`. */
   @JsonProperty("tool_id")
   private String toolId;
 
   /**
-   * Tool type. Must be one of: "genie_space", "knowledge_assistant", "uc_function",
-   * "uc_connection", "uc_mcp", "app", "volume", "dashboard", "serving_endpoint", "table",
-   * "vector_search_index", "catalog", "schema", "supervisor_agent", "databricks_web_search",
-   * "skill". The legacy values "lakeview_dashboard", "uc_table", and "web_search" are also accepted
-   * and remain equivalent to "dashboard", "table", and "databricks_web_search" respectively. The
-   * "databricks_web_search" tool_type maps to the `web_search` spec field.
+   * The type of tool to attach. It must match the spec field that is set in the same request:
+   * "genie_space", "knowledge_assistant", "uc_function", "uc_connection", "app", or "volume".
    */
   @JsonProperty("tool_type")
   private String toolType;

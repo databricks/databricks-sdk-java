@@ -84,9 +84,9 @@ public class AppDeployment {
   private Long scanOmittedFindingsCount;
 
   /**
-   * The security scan outcome for this deployment. UNSPECIFIED means no scan result has been
-   * recorded: the scan may still be in flight, or it ended without recording one, so don't wait
-   * indefinitely for it to change. The other values are terminal.
+   * The security scan outcome for this deployment. Unset means no scan result has been recorded:
+   * the scan may still be in flight, or it ended without recording one, so don't wait indefinitely
+   * for it to change. The other values are terminal.
    */
   @JsonProperty("scan_status")
   private AppDeploymentScanStatus scanStatus;

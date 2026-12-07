@@ -10,8 +10,8 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * An example associated with a Knowledge Assistant. Contains a question and guidelines for how the
- * assistant should respond.
+ * An example associated with a Knowledge Assistant. An example is a sample question with guidelines
+ * for answering it. The assistant uses its examples to steer how it answers matching questions.
  */
 @Generated
 public class Example {
@@ -19,22 +19,26 @@ public class Example {
   @JsonProperty("create_time")
   private Timestamp createTime;
 
-  /** The universally unique identifier (UUID) of the example. */
+  /** The universally unique identifier (UUID) of the example. It is the last segment of `name`. */
   @JsonProperty("example_id")
   private String exampleId;
 
   /**
-   * Guidelines for answering the question. Optional — examples may be created with just a question;
-   * the front-end form does not require guidelines.
+   * Guidelines for answering the question. Guidelines are optional: an example can be created with
+   * just a question.
    */
   @JsonProperty("guidelines")
   private Collection<String> guidelines;
 
-  /** Full resource name: knowledge-assistants/{knowledge_assistant_id}/examples/{example_id} */
+  /**
+   * The resource name of the example. Format:
+   * knowledge-assistants/{knowledge_assistant_id}/examples/{example_id} The server assigns the name
+   * when the example is created.
+   */
   @JsonProperty("name")
   private String name;
 
-  /** The example question. */
+  /** The sample question the example teaches the assistant to answer. */
   @JsonProperty("question")
   private String question;
 

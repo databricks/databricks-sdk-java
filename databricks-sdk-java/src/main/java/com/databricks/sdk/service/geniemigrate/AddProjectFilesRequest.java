@@ -19,10 +19,8 @@ public class AddProjectFilesRequest {
   @JsonIgnore private String name;
 
   /**
-   * The files to add, each identified by `workspace.path` or `workspace.object_id`. Send at most
-   * 500 files per request. Duplicate files, and requests that exceed a file-count limit, return
-   * `INVALID_PARAMETER_VALUE`. Files already in the project aren't overwritten. An empty list
-   * changes nothing.
+   * The files to add, at most 500 per request. List each file once. Files already in the project
+   * are skipped and keep their conversion results.
    */
   @JsonProperty("sources")
   private Collection<SourceFileRef> sources;

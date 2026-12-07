@@ -22,6 +22,13 @@ public class IcebergTableSource {
   private String dataframeSchema;
 
   /**
+   * Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+   * Partition/event-time skew must be within the source's settling delay.
+   */
+  @JsonProperty("date_partition")
+  private DatePartition datePartition;
+
+  /**
    * A single WHERE clause to filter the Iceberg table before applying transformations. The
    * predicate is evaluated for each row.
    */
@@ -47,6 +54,15 @@ public class IcebergTableSource {
 
   public String getDataframeSchema() {
     return dataframeSchema;
+  }
+
+  public IcebergTableSource setDatePartition(DatePartition datePartition) {
+    this.datePartition = datePartition;
+    return this;
+  }
+
+  public DatePartition getDatePartition() {
+    return datePartition;
   }
 
   public IcebergTableSource setFilterCondition(String filterCondition) {
@@ -82,6 +98,7 @@ public class IcebergTableSource {
     if (o == null || getClass() != o.getClass()) return false;
     IcebergTableSource that = (IcebergTableSource) o;
     return Objects.equals(dataframeSchema, that.dataframeSchema)
+        && Objects.equals(datePartition, that.datePartition)
         && Objects.equals(filterCondition, that.filterCondition)
         && Objects.equals(fullName, that.fullName)
         && Objects.equals(transformationSql, that.transformationSql);
@@ -89,13 +106,15 @@ public class IcebergTableSource {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dataframeSchema, filterCondition, fullName, transformationSql);
+    return Objects.hash(
+        dataframeSchema, datePartition, filterCondition, fullName, transformationSql);
   }
 
   @Override
   public String toString() {
     return new ToStringer(IcebergTableSource.class)
         .add("dataframeSchema", dataframeSchema)
+        .add("datePartition", datePartition)
         .add("filterCondition", filterCondition)
         .add("fullName", fullName)
         .add("transformationSql", transformationSql)

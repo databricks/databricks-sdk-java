@@ -11,9 +11,10 @@ import java.util.Objects;
 @Generated
 public class RotateRecipientToken {
   /**
-   * The expiration time of the bearer token in ISO 8601 format. This will set the expiration_time
-   * of existing token only to a smaller timestamp, it cannot extend the expiration_time. Use 0 to
-   * expire the existing token immediately, negative number will return an error.
+   * Number of seconds from now after which the existing bearer token expires. The rotation can only
+   * move the expiration_time of the existing token earlier, and a value that would extend it
+   * returns an error. Use 0 to expire the existing token immediately. A negative number returns an
+   * error.
    */
   @JsonProperty("existing_token_expire_in_seconds")
   private Long existingTokenExpireInSeconds;

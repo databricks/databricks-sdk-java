@@ -31,10 +31,7 @@ public interface GenieMigrateService {
    * `GetOperation`. The operation's metadata is the current `ConversionRun`, with the run's state
    * and the status of each file. When the run completes, the operation's response is a
    * `ConvertProjectFilesResponse`. A failed or cancelled run sets the operation's `error` instead.
-   * Files that fail to convert don't fail the run.
-   *
-   * <p>To stop a conversion, call `CancelOperation`. Cancellation is best effort, and the
-   * conversion can complete first. `GetOperation` reports the final outcome.
+   * Files that fail to convert don't fail the run. To stop a conversion, call `CancelOperation`.
    */
   Operation convertProjectFiles(ConvertProjectFilesRequest convertProjectFilesRequest);
 
@@ -44,10 +41,7 @@ public interface GenieMigrateService {
    */
   Project create(CreateProjectRequest createProjectRequest);
 
-  /**
-   * Moves a migration project to the workspace trash. The project keeps its ID until it's removed
-   * from the trash.
-   */
+  /** Moves a migration project to the workspace trash. */
   void delete(DeleteProjectRequest deleteProjectRequest);
 
   /**
@@ -58,23 +52,23 @@ public interface GenieMigrateService {
   Project get(GetProjectRequest getProjectRequest);
 
   /**
-   * Gets a file of a migration project, including the conversion details stored with its converted
-   * file, when available. Requires `CAN_READ` permission on the project and, once the file is
-   * converted, on the converted file.
+   * Gets a file of a migration project, including its changes, to-do items, blockers, and notes.
+   * Requires `CAN_READ` permission on the project and, once the file is converted, on the converted
+   * file.
    */
   ProjectFile getFile(GetProjectFileRequest getProjectFileRequest);
 
   /**
    * Gets the latest state of a long-running operation, such as a conversion started by
    * `ConvertProjectFiles`. Operation names have the format
-   * `projects/{project_id}/operations/{operation_id}`. Use the full name that the service returned,
-   * and treat the operation ID as opaque. Requires `CAN_READ` permission on the project.
+   * `projects/{project_id}/operations/{operation_id}`; treat the operation ID as opaque. Requires
+   * `CAN_READ` permission on the project.
    */
   Operation getOperation(GetOperationRequest getOperationRequest);
 
   /**
-   * Lists the migration projects in a workspace folder. Select the folder with `filter`; without a
-   * filter, lists the caller's home folder. Listing every project in the workspace isn't supported.
+   * Lists the migration projects in the workspace that the caller can read. To list one folder's
+   * projects, set `filter`.
    *
    * <p>Returns project summaries without conversion settings; call `GetProject` for the full
    * project. A page can be empty even when more pages follow, so keep requesting pages until
@@ -98,24 +92,22 @@ public interface GenieMigrateService {
 
   /**
    * Marks files of a migration project as reviewed, accepting their converted output. Each file's
-   * status becomes `FILE_STATUS_REVIEWED`, and reviewed files aren't converted again. Files that
-   * are already reviewed don't change. Returns the files in request order.
+   * status becomes `FILE_STATUS_REVIEWED`. To convert a reviewed file again, unreview it first.
    */
   ReviewProjectFilesResponse reviewProjectFiles(
       ReviewProjectFilesRequest reviewProjectFilesRequest);
 
   /**
    * Removes the reviewed status from files of a migration project. Each file returns to the status
-   * it had before it was reviewed. Files that aren't reviewed don't change. Returns the files in
-   * request order.
+   * it had before it was reviewed.
    */
   UnreviewProjectFilesResponse unreviewProjectFiles(
       UnreviewProjectFilesRequest unreviewProjectFilesRequest);
 
   /**
-   * Updates a migration project. Only the fields listed in `update_mask` change. An empty mask, or
-   * a mask with an unsupported field, returns `INVALID_PARAMETER_VALUE`. When `changes_locked` is
-   * `true`, the source dialect and target framework can't be changed.
+   * Updates a migration project. Only the fields listed in `update_mask` change, and the mask can't
+   * be empty. When `changes_locked` is `true`, the source dialect and target framework can't be
+   * changed.
    */
   Project update(UpdateProjectRequest updateProjectRequest);
 }

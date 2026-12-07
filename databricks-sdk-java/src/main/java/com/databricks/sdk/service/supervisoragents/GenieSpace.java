@@ -9,10 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GenieSpace {
-  /**
-   * Deprecated: use space_id instead. Still REQUIRED for backward compatibility until a future API
-   * version removes it.
-   */
+  /** Deprecated: The ID of the Genie space to attach. */
   @JsonProperty("id")
   private String id;
 

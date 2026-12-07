@@ -10,6 +10,7 @@ import com.databricks.sdk.core.http.HttpClient;
 import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.core.utils.FakeTimer;
+import com.databricks.sdk.core.utils.Timer;
 import com.databricks.sdk.mixin.FilesExtEndpoint.Kind;
 import com.databricks.sdk.mixin.FilesExtEndpointClients.Transfer;
 import com.databricks.sdk.mixin.FilesExtEndpointClients.WorkspaceFilesClient;
@@ -27,6 +28,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
 
 /**
@@ -134,6 +136,21 @@ final class FilesExtClientHarness {
       }
     }
     return names;
+  }
+
+  /** A fake clock that several transfer threads may sleep on at once. */
+  static final class ConcurrentFakeTimer implements Timer {
+    private final AtomicLong now = new AtomicLong();
+
+    @Override
+    public void sleep(long milliseconds) {
+      now.addAndGet(milliseconds);
+    }
+
+    @Override
+    public long getCurrentTime() {
+      return now.get();
+    }
   }
 
   static void awaitUninterruptibly(CountDownLatch latch) {

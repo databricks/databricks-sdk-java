@@ -13,9 +13,9 @@ import java.util.Objects;
 @Generated
 public class ConvertProjectFilesRequest {
   /**
-   * The files to convert, in the format `projects/{project_id}/files/{file_id}`. For example,
-   * `projects/123/files/789`. All files must belong to `parent`. At most 500 files; a workspace can
-   * set a lower limit, and requests over it return `INVALID_PARAMETER_VALUE`.
+   * The files to convert, 1 to 500 per request, in the format
+   * `projects/{project_id}/files/{file_id}`. For example, `projects/123/files/789`. All files must
+   * belong to `parent`.
    */
   @JsonProperty("names")
   private Collection<String> names;
@@ -27,21 +27,17 @@ public class ConvertProjectFilesRequest {
   @JsonIgnore private String parent;
 
   /**
-   * Custom skills that the conversion can use, as workspace paths of skill folders. Each folder
-   * must contain a `SKILL.md` file and be directly inside a skills folder:
-   * `<home>/.assistant/skills`, `/Workspace/.assistant/skills`, or another configured skills
-   * folder. At most 10 paths, which together must fit in 1000 bytes when encoded as a JSON array.
-   * Larger values return `INVALID_PARAMETER_VALUE`. If empty, the conversion discovers skills
-   * automatically.
+   * Which custom skills the conversion uses. Omit it to discover skills automatically. To use only
+   * specific skills, or none, set `mode` to `EXPLICIT` and list the skill folders in `paths`.
    */
-  @JsonProperty("skill_paths")
-  private Collection<String> skillPaths;
+  @JsonProperty("skill_selection")
+  private SkillSelection skillSelection;
 
   /**
    * Whether to convert each selected file from scratch instead of continuing from its previous
-   * results (changes, to-do items, blockers, and notes). Supported only for projects whose target
-   * framework is `TARGET_FRAMEWORK_SQL`; other projects return `INVALID_PARAMETER_VALUE`. Defaults
-   * to `false`.
+   * results (changes, to-do items, blockers, and notes). Supported only for SQL-source projects
+   * with target framework `TARGET_FRAMEWORK_SQL` or `TARGET_FRAMEWORK_PYSPARK`. Defaults to
+   * `false`.
    */
   @JsonProperty("start_over")
   private Boolean startOver;
@@ -64,13 +60,13 @@ public class ConvertProjectFilesRequest {
     return parent;
   }
 
-  public ConvertProjectFilesRequest setSkillPaths(Collection<String> skillPaths) {
-    this.skillPaths = skillPaths;
+  public ConvertProjectFilesRequest setSkillSelection(SkillSelection skillSelection) {
+    this.skillSelection = skillSelection;
     return this;
   }
 
-  public Collection<String> getSkillPaths() {
-    return skillPaths;
+  public SkillSelection getSkillSelection() {
+    return skillSelection;
   }
 
   public ConvertProjectFilesRequest setStartOver(Boolean startOver) {
@@ -89,13 +85,13 @@ public class ConvertProjectFilesRequest {
     ConvertProjectFilesRequest that = (ConvertProjectFilesRequest) o;
     return Objects.equals(names, that.names)
         && Objects.equals(parent, that.parent)
-        && Objects.equals(skillPaths, that.skillPaths)
+        && Objects.equals(skillSelection, that.skillSelection)
         && Objects.equals(startOver, that.startOver);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(names, parent, skillPaths, startOver);
+    return Objects.hash(names, parent, skillSelection, startOver);
   }
 
   @Override
@@ -103,7 +99,7 @@ public class ConvertProjectFilesRequest {
     return new ToStringer(ConvertProjectFilesRequest.class)
         .add("names", names)
         .add("parent", parent)
-        .add("skillPaths", skillPaths)
+        .add("skillSelection", skillSelection)
         .add("startOver", startOver)
         .toString();
   }

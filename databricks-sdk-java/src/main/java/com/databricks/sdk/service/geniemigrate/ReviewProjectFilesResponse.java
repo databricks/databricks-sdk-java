@@ -8,13 +8,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
-/** The files reviewed by `ReviewProjectFiles`, in request order. */
+/** The response to `ReviewProjectFiles`. */
 @Generated
 public class ReviewProjectFilesResponse {
-  /**
-   * The reviewed files, in request order. To read a file's changes, to-do items, blockers, and
-   * notes, call `GetProjectFile`.
-   */
+  /** The reviewed files, in request order. */
   @JsonProperty("project_files")
   private Collection<ProjectFile> projectFiles;
 

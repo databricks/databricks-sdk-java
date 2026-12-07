@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.databricks.sdk.WorkspaceClient;
+import com.databricks.sdk.core.ApiClient;
 import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.core.DatabricksError;
 import com.databricks.sdk.core.DatabricksException;
@@ -15,14 +16,15 @@ import com.databricks.sdk.core.error.platform.PermissionDenied;
 import com.databricks.sdk.core.error.platform.ResourceAlreadyExists;
 import com.databricks.sdk.service.files.DownloadRequest;
 import com.databricks.sdk.service.files.DownloadResponse;
-import com.databricks.sdk.service.files.UploadRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.channels.SeekableByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -174,8 +176,9 @@ public class FilesExtContractTest {
       cfg.downloadContent = data;
     }
     FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
-    // The generated client's retries back off for seconds, which would turn every retryable fault
-    // into a hang; the transfer extension has its own retry budgets.
+    // Downloads still use the generated client, whose retries back off for seconds and would turn
+    // every retryable fault into a hang. Uploads keep the configured retries, as a user's client
+    // does: the transfer extension sends one attempt per call and retries on its own budgets.
     WorkspaceClient client =
         new WorkspaceClient(
             new DatabricksConfig()
@@ -183,6 +186,12 @@ public class FilesExtContractTest {
                 .setCredentialsProvider(new DummyCredentialsProvider())
                 .setHttpClient(fake)
                 .setDisableRetries(true));
+    DatabricksConfig uploadConfig =
+        new DatabricksConfig()
+            .setHost("http://" + cfg.workspaceHost)
+            .setCredentialsProvider(new DummyCredentialsProvider())
+            .setHttpClient(fake);
+    int partSize = (int) number(k.get("part_size"));
 
     byte[][] downloaded = new byte[1][];
     // The scenario runs on its own daemon thread so that a hang is reported, not waited for.
@@ -191,7 +200,13 @@ public class FilesExtContractTest {
             () -> {
               try {
                 if (transfer.equals("upload")) {
-                  upload(client, filePath, (String) scenario.get("source"), data);
+                  upload(
+                      uploadConfig,
+                      filePath,
+                      (String) scenario.get("source"),
+                      "parallel".equals(scenario.get("mode")),
+                      partSize,
+                      data);
                 } else {
                   downloaded[0] = download(client, filePath);
                 }
@@ -286,25 +301,42 @@ public class FilesExtContractTest {
     return result;
   }
 
-  /** Uploads through the generated client, the only upload this SDK has: one single-shot PUT. */
-  private void upload(WorkspaceClient client, String filePath, String source, byte[] data)
+  /**
+   * Uploads through FilesExt's public overloads, one per contract source: the part size and the
+   * multipart threshold are the contract's part size, on a fake clock.
+   */
+  private void upload(
+      DatabricksConfig config,
+      String filePath,
+      String source,
+      boolean parallel,
+      int partSize,
+      byte[] data)
       throws IOException {
-    InputStream contents;
+    FilesExt files = new FilesExt(new ApiClient(config), config);
+    files.tuning().timer = new FilesExtClientHarness.ConcurrentFakeTimer();
+    files.tuning().minMultipartSize = partSize;
+    FilesExt.UploadOptions options =
+        FilesExt.UploadOptions.builder().partSize(partSize).useParallel(parallel).build();
+    Path local = tempDir.resolve("source.bin");
     switch (source) {
       case "file":
-        Path local = tempDir.resolve("source.bin");
         Files.write(local, data);
-        contents = Files.newInputStream(local);
+        files.upload(filePath, local, options);
         break;
       case "seekable":
+        Files.write(local, data);
+        try (SeekableByteChannel channel = Files.newByteChannel(local, StandardOpenOption.READ)) {
+          files.upload(filePath, channel, options);
+        }
+        break;
       case "non-seekable":
-        contents = new ByteArrayInputStream(data);
+        try (InputStream in = new ByteArrayInputStream(data)) {
+          files.upload(filePath, in, options);
+        }
         break;
       default:
         throw new AssertionError("unknown source " + source);
-    }
-    try (InputStream in = contents) {
-      client.files().upload(new UploadRequest().setFilePath(filePath).setContents(in));
     }
   }
 

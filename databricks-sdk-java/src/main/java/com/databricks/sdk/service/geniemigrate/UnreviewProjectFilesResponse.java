@@ -8,13 +8,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
-/** The files unreviewed by `UnreviewProjectFiles`, in request order. */
+/** The response to `UnreviewProjectFiles`. */
 @Generated
 public class UnreviewProjectFilesResponse {
-  /**
-   * The unreviewed files, in request order. To read a file's changes, to-do items, blockers, and
-   * notes, call `GetProjectFile`.
-   */
+  /** The unreviewed files, in request order. */
   @JsonProperty("project_files")
   private Collection<ProjectFile> projectFiles;
 

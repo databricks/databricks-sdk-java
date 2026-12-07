@@ -10,12 +10,18 @@ import java.util.Objects;
 
 @Generated
 public class ListToolsRequest {
-  /** */
+  /**
+   * The maximum number of tools to return. If unspecified, at most 100 tools will be returned. The
+   * maximum value is 100; values above 100 will be coerced to 100.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** */
+  /**
+   * A page token, received from a previous `ListTools` call. Provide this to retrieve the
+   * subsequent page. If unspecified, the first page will be returned.
+   */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

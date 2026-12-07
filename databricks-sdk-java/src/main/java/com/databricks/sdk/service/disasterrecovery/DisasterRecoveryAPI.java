@@ -34,7 +34,13 @@ public class DisasterRecoveryAPI {
     return impl.createFailoverGroup(request);
   }
 
-  /** Create a new stable URL. */
+  /**
+   * Create a new stable URL for a workspace. The form of `url` depends on whether the workspace
+   * uses front-end Private Link, and the request fails if the workspace does not use it and the
+   * account has no host configured for stable URLs. Attach the stable URL to a failover group
+   * through the group's `stable_url_names` so that it follows the group's primary workspace across
+   * failovers.
+   */
   public StableUrl createStableUrl(CreateStableUrlRequest request) {
     return impl.createStableUrl(request);
   }
@@ -55,7 +61,10 @@ public class DisasterRecoveryAPI {
     deleteStableUrl(new DeleteStableUrlRequest().setName(name));
   }
 
-  /** Delete a stable URL. */
+  /**
+   * Delete a stable URL. A stable URL that is attached to a failover group cannot be deleted;
+   * detach it from the group or delete the group first.
+   */
   public void deleteStableUrl(DeleteStableUrlRequest request) {
     impl.deleteStableUrl(request);
   }

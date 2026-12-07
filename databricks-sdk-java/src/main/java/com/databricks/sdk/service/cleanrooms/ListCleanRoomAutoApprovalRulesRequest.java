@@ -10,15 +10,21 @@ import java.util.Objects;
 
 @Generated
 public class ListCleanRoomAutoApprovalRulesRequest {
-  /** */
+  /** The name identifies the clean room containing the rule. */
   @JsonIgnore private String cleanRoomName;
 
-  /** Maximum number of auto-approval rules to return. Defaults to 100. */
+  /**
+   * The value limits the number of rules to return. The default is 100, and the value must be
+   * greater than zero.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** Opaque pagination token to go to next page based on previous query. */
+  /**
+   * The token comes from next_page_token in the previous response. Omit it to retrieve the first
+   * page.
+   */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

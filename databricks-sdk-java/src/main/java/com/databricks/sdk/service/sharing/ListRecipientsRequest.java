@@ -11,8 +11,9 @@ import java.util.Objects;
 @Generated
 public class ListRecipientsRequest {
   /**
-   * If not provided, all recipients will be returned. If no recipients exist with this ID, no
-   * results will be returned.
+   * Global Unity Catalog metastore ID of a **DATABRICKS** recipient to filter by. If not provided,
+   * all recipients will be returned. If no recipients exist with this ID, no results will be
+   * returned.
    */
   @JsonIgnore
   @QueryParam("data_recipient_global_metastore_id")

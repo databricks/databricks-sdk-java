@@ -83,7 +83,7 @@ public class RunTask {
   @JsonProperty("dbt_cloud_task")
   private DbtCloudTask dbtCloudTask;
 
-  /** */
+  /** The task triggers a dbt platform job when the `dbt_platform_task` field is present. */
   @JsonProperty("dbt_platform_task")
   private DbtPlatformTask dbtPlatformTask;
 

@@ -20,6 +20,14 @@ public class SdpSource {
   private String dataframeSchema;
 
   /**
+   * Optional date or ingestion-time pruning configuration for the output table. Exact event-time
+   * filters still apply. Retained even before the output table exists. Partition/event-time skew
+   * must be within the source's settling delay.
+   */
+  @JsonProperty("date_partition")
+  private DatePartition datePartition;
+
+  /**
    * Single WHERE clause to filter the pipeline's output table before applying transformations. Will
    * be row-wise evaluated, so should only include conditionals and projections.
    */
@@ -75,6 +83,15 @@ public class SdpSource {
 
   public String getDataframeSchema() {
     return dataframeSchema;
+  }
+
+  public SdpSource setDatePartition(DatePartition datePartition) {
+    this.datePartition = datePartition;
+    return this;
+  }
+
+  public DatePartition getDatePartition() {
+    return datePartition;
   }
 
   public SdpSource setFilterCondition(String filterCondition) {
@@ -137,6 +154,7 @@ public class SdpSource {
     if (o == null || getClass() != o.getClass()) return false;
     SdpSource that = (SdpSource) o;
     return Objects.equals(dataframeSchema, that.dataframeSchema)
+        && Objects.equals(datePartition, that.datePartition)
         && Objects.equals(filterCondition, that.filterCondition)
         && Objects.equals(inputTables, that.inputTables)
         && Objects.equals(outputTable, that.outputTable)
@@ -149,6 +167,7 @@ public class SdpSource {
   public int hashCode() {
     return Objects.hash(
         dataframeSchema,
+        datePartition,
         filterCondition,
         inputTables,
         outputTable,
@@ -161,6 +180,7 @@ public class SdpSource {
   public String toString() {
     return new ToStringer(SdpSource.class)
         .add("dataframeSchema", dataframeSchema)
+        .add("datePartition", datePartition)
         .add("filterCondition", filterCondition)
         .add("inputTables", inputTables)
         .add("outputTable", outputTable)

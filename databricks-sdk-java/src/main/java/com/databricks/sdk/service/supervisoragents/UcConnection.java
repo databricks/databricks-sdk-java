@@ -10,7 +10,7 @@ import java.util.Objects;
 /** Databricks UC connection. Supported connection: external mcp server. */
 @Generated
 public class UcConnection {
-  /** */
+  /** The name of the Unity Catalog connection. */
   @JsonProperty("name")
   private String name;
 

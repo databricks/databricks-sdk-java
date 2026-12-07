@@ -9,10 +9,10 @@ import com.google.protobuf.Timestamp;
 import java.util.Objects;
 
 /**
- * KnowledgeSource represents a source of knowledge for the KnowledgeAssistant. Used in
- * create/update requests and returned in Get/List responses. Note: REQUIRED annotations below
- * represent create-time requirements. For updates, required fields are determined by the update
- * mask.
+ * A source of knowledge that a Knowledge Assistant uses to answer questions. The supported source
+ * types are a Vector Search index, a Unity Catalog volume path containing files, and a Unity
+ * Catalog table containing file content. The REQUIRED annotations on the fields describe
+ * create-time requirements; for updates, the fields listed in update_mask determine what changes.
  */
 @Generated
 public class KnowledgeSource {
@@ -34,25 +34,26 @@ public class KnowledgeSource {
   @JsonProperty("display_name")
   private String displayName;
 
-  /** */
+  /** Specification for a Unity Catalog table that contains file content. */
   @JsonProperty("file_table")
   private FileTableSpec fileTable;
 
-  /** */
+  /** Specification for a Unity Catalog volume path that contains files. */
   @JsonProperty("files")
   private FilesSpec files;
 
-  /** */
+  /** The ID of the knowledge source. It is the last segment of `name`. */
   @JsonProperty("id")
   private String id;
 
-  /** */
+  /** Specification for a Vector Search index source. */
   @JsonProperty("index")
   private IndexSpec index;
 
   /**
-   * Timestamp representing the cutoff before which content in this knowledge source is being
-   * ingested.
+   * The ingestion cutoff: the timestamp through which content in this knowledge source has been
+   * ingested. The server sets this field as ingestion progresses; it is not the time the source was
+   * created.
    */
   @JsonProperty("knowledge_cutoff_time")
   private Timestamp knowledgeCutoffTime;
@@ -65,13 +66,17 @@ public class KnowledgeSource {
   private String name;
 
   /**
-   * The type of the source: "index", "files", or "file_table". Required when creating a Knowledge
-   * Source. When updating a Knowledge Source, this field is ignored.
+   * The type of the source: "index", "files", or "file_table". It must match the spec field that is
+   * set in the same request. Required when creating a Knowledge Source. When updating a Knowledge
+   * Source, this field is ignored.
    */
   @JsonProperty("source_type")
   private String sourceType;
 
-  /** */
+  /**
+   * The ingestion state of the knowledge source. The server sets this field as it ingests the
+   * source's content.
+   */
   @JsonProperty("state")
   private KnowledgeSourceState state;
 

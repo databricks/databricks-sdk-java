@@ -18,7 +18,10 @@ public class ExtractMemoriesRequest {
   @JsonProperty("dry_run")
   private Boolean dryRun;
 
-  /** Instructions steering what is extracted from the session. */
+  /**
+   * Instructions steering what is extracted from the session. The value can be at most 10,000
+   * characters long.
+   */
   @JsonProperty("instructions")
   private String instructions;
 

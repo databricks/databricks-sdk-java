@@ -15,7 +15,10 @@ public class ListExamplesResponse {
   @JsonProperty("examples")
   private Collection<Example> examples;
 
-  /** */
+  /**
+   * A token that can be sent as `page_token` to retrieve the next page. If this field is omitted,
+   * there are no subsequent pages.
+   */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

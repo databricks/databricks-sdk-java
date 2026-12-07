@@ -15,7 +15,7 @@ import java.util.Collection;
 @Generated
 public interface NetworksService {
   /**
-   * Creates a Databricks network configuration that represents an VPC and its resources. The VPC
+   * Creates a Databricks network configuration that represents a VPC and its resources. The VPC
    * will be used for new Databricks clusters. This requires a pre-existing VPC and subnets.
    */
   Network create(CreateNetworkRequest createNetworkRequest);

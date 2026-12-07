@@ -22,6 +22,15 @@ public class ComputeSpec {
   private Long acceleratorCount;
 
   /**
+   * ID of the GPU Pool to use for this deployment. The pool must be accessible in the workspace and
+   * support the requested accelerator type. An invalid or inaccessible pool is rejected and the
+   * workload will not fall back to on-demand capacity. When omitted, the workspace's default
+   * capacity selection applies.
+   */
+  @JsonProperty("accelerator_pool_id")
+  private String acceleratorPoolId;
+
+  /**
    * Hardware accelerator type (for example, `GPU_1xA10` or `GPU_8xH100`). The number of
    * accelerators per node is encoded in the enum value — `GPU_8xH100` means 8 H100 GPUs per node.
    */
@@ -42,6 +51,15 @@ public class ComputeSpec {
 
   public Long getAcceleratorCount() {
     return acceleratorCount;
+  }
+
+  public ComputeSpec setAcceleratorPoolId(String acceleratorPoolId) {
+    this.acceleratorPoolId = acceleratorPoolId;
+    return this;
+  }
+
+  public String getAcceleratorPoolId() {
+    return acceleratorPoolId;
   }
 
   public ComputeSpec setAcceleratorType(ComputeSpecAcceleratorType acceleratorType) {
@@ -68,19 +86,22 @@ public class ComputeSpec {
     if (o == null || getClass() != o.getClass()) return false;
     ComputeSpec that = (ComputeSpec) o;
     return Objects.equals(acceleratorCount, that.acceleratorCount)
+        && Objects.equals(acceleratorPoolId, that.acceleratorPoolId)
         && Objects.equals(acceleratorType, that.acceleratorType)
         && Objects.equals(provisionedCapacityId, that.provisionedCapacityId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(acceleratorCount, acceleratorType, provisionedCapacityId);
+    return Objects.hash(
+        acceleratorCount, acceleratorPoolId, acceleratorType, provisionedCapacityId);
   }
 
   @Override
   public String toString() {
     return new ToStringer(ComputeSpec.class)
         .add("acceleratorCount", acceleratorCount)
+        .add("acceleratorPoolId", acceleratorPoolId)
         .add("acceleratorType", acceleratorType)
         .add("provisionedCapacityId", provisionedCapacityId)
         .toString();

@@ -57,8 +57,9 @@ public class SearchManagedMemoryEntriesRequest {
   private String query;
 
   /**
-   * Deprecated: the service will ignore this filter. Until then, when set, only entries with this
-   * exact `session_id` are searched, and omitted-session (cross-session) entries are not included.
+   * Deprecated: ignored where the service ignores `session_id`. Otherwise, when set, only entries
+   * with this exact `session_id` are searched, and omitted-session (cross-session) entries are not
+   * included.
    */
   @JsonProperty("session_id")
   private String sessionId;

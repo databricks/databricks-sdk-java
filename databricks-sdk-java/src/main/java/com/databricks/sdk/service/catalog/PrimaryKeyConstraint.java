@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class PrimaryKeyConstraint {
-  /** Column names for this constraint. */
+  /**
+   * The names of the primary key columns, in key order. Each column must exist in the table and
+   * must not be nullable.
+   */
   @JsonProperty("child_columns")
   private Collection<String> childColumns;
 
@@ -18,11 +21,18 @@ public class PrimaryKeyConstraint {
   @JsonProperty("name")
   private String name;
 
-  /** True if the constraint is RELY, false or unset if NORELY. */
+  /**
+   * True if the constraint is RELY, false or unset if NORELY. With RELY, the query optimizer can
+   * assume that the constraint holds and use it to rewrite queries.
+   */
   @JsonProperty("rely")
   private Boolean rely;
 
-  /** Column names that represent a timeseries. */
+  /**
+   * The primary key column that orders the rows as a time series, as declared with the `TIMESERIES`
+   * keyword in SQL. At most one column is allowed. It must be one of `child_columns` and have type
+   * `BIGINT`, `DATE`, `TIMESTAMP` or `STRING`.
+   */
   @JsonProperty("timeseries_columns")
   private Collection<String> timeseriesColumns;
 

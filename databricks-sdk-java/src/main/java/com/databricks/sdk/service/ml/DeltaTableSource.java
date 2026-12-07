@@ -18,6 +18,13 @@ public class DeltaTableSource {
   @JsonProperty("dataframe_schema")
   private String dataframeSchema;
 
+  /**
+   * Optional date or ingestion-time pruning configuration. Exact event-time filters still apply.
+   * Partition/event-time skew must be within the source's settling delay.
+   */
+  @JsonProperty("date_partition")
+  private DatePartition datePartition;
+
   /** */
   @JsonProperty("entity_columns")
   private Collection<String> entityColumns;
@@ -52,6 +59,15 @@ public class DeltaTableSource {
 
   public String getDataframeSchema() {
     return dataframeSchema;
+  }
+
+  public DeltaTableSource setDatePartition(DatePartition datePartition) {
+    this.datePartition = datePartition;
+    return this;
+  }
+
+  public DatePartition getDatePartition() {
+    return datePartition;
   }
 
   public DeltaTableSource setEntityColumns(Collection<String> entityColumns) {
@@ -105,6 +121,7 @@ public class DeltaTableSource {
     if (o == null || getClass() != o.getClass()) return false;
     DeltaTableSource that = (DeltaTableSource) o;
     return Objects.equals(dataframeSchema, that.dataframeSchema)
+        && Objects.equals(datePartition, that.datePartition)
         && Objects.equals(entityColumns, that.entityColumns)
         && Objects.equals(filterCondition, that.filterCondition)
         && Objects.equals(fullName, that.fullName)
@@ -116,6 +133,7 @@ public class DeltaTableSource {
   public int hashCode() {
     return Objects.hash(
         dataframeSchema,
+        datePartition,
         entityColumns,
         filterCondition,
         fullName,
@@ -127,6 +145,7 @@ public class DeltaTableSource {
   public String toString() {
     return new ToStringer(DeltaTableSource.class)
         .add("dataframeSchema", dataframeSchema)
+        .add("datePartition", datePartition)
         .add("entityColumns", entityColumns)
         .add("filterCondition", filterCondition)
         .add("fullName", fullName)

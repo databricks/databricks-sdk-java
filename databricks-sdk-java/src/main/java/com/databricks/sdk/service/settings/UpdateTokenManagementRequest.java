@@ -14,6 +14,18 @@ import java.util.Objects;
  */
 @Generated
 public class UpdateTokenManagementRequest {
+  /**
+   * Whether to opt this token out of autoscoping. Requires the PAT autoscoping preview for the
+   * workspace; otherwise the request fails with `PERMISSION_DENIED`. This field is not part of
+   * `token` or `update_mask`. True stops autoscoping; if `scopes` is also updated, the token keeps
+   * those scopes. True without `scopes` is rejected for a token whose scopes autoscoping already
+   * reduced. False is accepted but can't turn autoscoping back on, so it is rejected for a token
+   * whose autoscoping is disabled unless `scopes` is also updated. Setting `scopes` disables
+   * autoscoping on its own.
+   */
+  @JsonProperty("disable_autoscoping")
+  private Boolean disableAutoscoping;
+
   /** */
   @JsonProperty("token")
   private TokenInfo token;
@@ -36,6 +48,15 @@ public class UpdateTokenManagementRequest {
    */
   @JsonProperty("update_mask")
   private FieldMask updateMask;
+
+  public UpdateTokenManagementRequest setDisableAutoscoping(Boolean disableAutoscoping) {
+    this.disableAutoscoping = disableAutoscoping;
+    return this;
+  }
+
+  public Boolean getDisableAutoscoping() {
+    return disableAutoscoping;
+  }
 
   public UpdateTokenManagementRequest setToken(TokenInfo token) {
     this.token = token;
@@ -69,19 +90,21 @@ public class UpdateTokenManagementRequest {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     UpdateTokenManagementRequest that = (UpdateTokenManagementRequest) o;
-    return Objects.equals(token, that.token)
+    return Objects.equals(disableAutoscoping, that.disableAutoscoping)
+        && Objects.equals(token, that.token)
         && Objects.equals(tokenId, that.tokenId)
         && Objects.equals(updateMask, that.updateMask);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(token, tokenId, updateMask);
+    return Objects.hash(disableAutoscoping, token, tokenId, updateMask);
   }
 
   @Override
   public String toString() {
     return new ToStringer(UpdateTokenManagementRequest.class)
+        .add("disableAutoscoping", disableAutoscoping)
         .add("token", token)
         .add("tokenId", tokenId)
         .add("updateMask", updateMask)

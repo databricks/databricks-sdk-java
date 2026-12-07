@@ -10,10 +10,7 @@ import java.util.Objects;
 /** The result of a completed conversion. */
 @Generated
 public class ConvertProjectFilesResponse {
-  /**
-   * The completed conversion run. Each file's outcome is in `run.files`; a completed run can
-   * include files that failed to convert.
-   */
+  /** The completed conversion run. Each file's outcome is in `run.files`. */
   @JsonProperty("run")
   private ConversionRun run;
 

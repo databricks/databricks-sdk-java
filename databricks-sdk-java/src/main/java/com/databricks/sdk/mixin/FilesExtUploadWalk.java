@@ -321,7 +321,7 @@ final class FilesExtUploadWalk {
     synchronized (lock) {
       if (failures.isEmpty()) {
         failures.add(failure);
-      } else {
+      } else if (!(failure.error instanceof FilesExtRetry.Cancelled)) {
         // The first failure decides; the others are only logged.
         LOG.info("Another part of the transfer failed too: {}", failure.error.toString());
       }

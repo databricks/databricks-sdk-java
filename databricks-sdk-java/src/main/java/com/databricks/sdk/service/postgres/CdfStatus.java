@@ -18,11 +18,17 @@ public class CdfStatus {
   @JsonProperty("committed_lsn")
   private String committedLsn;
 
-  /** When replication for this table was first established. */
+  /**
+   * When replication for this table was first established. Omitted when no Unity Catalog mapping is
+   * available to the caller.
+   */
   @JsonProperty("create_time")
   private Timestamp createTime;
 
-  /** The last time changes for this table were written to Delta Lake. */
+  /**
+   * The last time changes for this table were written to Delta Lake. Omitted until the table has a
+   * recorded write.
+   */
   @JsonProperty("last_sync_time")
   private Timestamp lastSyncTime;
 
@@ -49,7 +55,10 @@ public class CdfStatus {
   @JsonProperty("status_detail")
   private String statusDetail;
 
-  /** The Unity Catalog table receiving replicated data. */
+  /**
+   * The Unity Catalog table receiving replicated data. Omitted when no Unity Catalog mapping is
+   * available to the caller.
+   */
   @JsonProperty("uc_table")
   private String ucTable;
 
