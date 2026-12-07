@@ -34,7 +34,10 @@ public class KnowledgeAssistantsAPI {
     return impl.createKnowledgeAssistant(request);
   }
 
-  /** Creates a Knowledge Source under a Knowledge Assistant. */
+  /**
+   * Creates a Knowledge Source under a Knowledge Assistant. Set source_type and the matching spec
+   * field in the same request.
+   */
   public KnowledgeSource createKnowledgeSource(CreateKnowledgeSourceRequest request) {
     return impl.createKnowledgeSource(request);
   }
@@ -185,8 +188,8 @@ public class KnowledgeAssistantsAPI {
   }
 
   /**
-   * Sync all non-index Knowledge Sources for a Knowledge Assistant (index sources do not require
-   * sync)
+   * Re-runs ingestion for the file-based Knowledge Sources of a Knowledge Assistant (sources with
+   * source_type "files" or "file_table"). Index sources do not require a sync.
    */
   public void syncKnowledgeSources(SyncKnowledgeSourcesRequest request) {
     impl.syncKnowledgeSources(request);
@@ -202,7 +205,7 @@ public class KnowledgeAssistantsAPI {
     return impl.updateKnowledgeAssistant(request);
   }
 
-  /** Updates a Knowledge Source. */
+  /** Updates a Knowledge Source. Only the fields listed in `update_mask` are changed. */
   public KnowledgeSource updateKnowledgeSource(UpdateKnowledgeSourceRequest request) {
     return impl.updateKnowledgeSource(request);
   }

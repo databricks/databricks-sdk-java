@@ -9,7 +9,10 @@ import java.util.Objects;
 
 @Generated
 public class CreateRecipient {
-  /** */
+  /**
+   * Authentication type that the recipient uses to access shared data. The type is set when the
+   * recipient is created and cannot be changed afterwards.
+   */
   @JsonProperty("authentication_type")
   private AuthenticationType authenticationType;
 
@@ -29,11 +32,17 @@ public class CreateRecipient {
   @JsonProperty("expiration_time")
   private Long expirationTime;
 
-  /** [Create,Update:IGN] common - id of the recipient */
+  /** Unique identifier of the recipient. */
   @JsonProperty("id")
   private String id;
 
-  /** IP Access List */
+  /**
+   * IP addresses from which a recipient with the **TOKEN** or **OIDC_FEDERATION** authentication
+   * type can access shared data. For a **TOKEN** recipient, the list also restricts where the token
+   * can be activated. Access is allowed from any IP address when the list is not set. On update,
+   * the provided list replaces the existing one, and an empty list removes the restriction. The
+   * list cannot be set when the __authentication_type__ is **DATABRICKS**.
+   */
   @JsonProperty("ip_access_list")
   private IpAccessList ipAccessList;
 
@@ -41,7 +50,7 @@ public class CreateRecipient {
   @JsonProperty("name")
   private String name;
 
-  /** Username of the recipient owner. */
+  /** Username of the recipient owner. When omitted on create, the caller becomes the owner. */
   @JsonProperty("owner")
   private String owner;
 

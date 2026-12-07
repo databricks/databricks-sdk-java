@@ -13,7 +13,7 @@ public class NetworkWarning {
   @JsonProperty("warning_message")
   private String warningMessage;
 
-  /** */
+  /** The type of the network validation warning. */
   @JsonProperty("warning_type")
   private WarningType warningType;
 

@@ -34,6 +34,26 @@ public class TokenInfo {
   @JsonProperty("creation_time")
   private Long creationTime;
 
+  /**
+   * Output only. Set only in the CreateOnBehalfOfToken and UpdateToken responses, where it echoes
+   * the request's `disable_autoscoping` so a declarative client reads back exactly what it sent.
+   * GetToken, ListTokens and the account token report leave it unset and report `autoscope_state`
+   * instead: a token created with scopes and `disable_autoscoping` true is
+   * `AUTOSCOPE_STATE_USER_SELECTED`, so a value derived from the state would contradict the input.
+   * To change it, use the `disable_autoscoping` request field of UpdateToken; it is not accepted in
+   * `update_mask`.
+   */
+  @JsonProperty("disable_autoscoping")
+  private Boolean disableAutoscoping;
+
+  /**
+   * Output only. Scopes the server enforces for this token. Equal to `scopes` unless autoscoping
+   * has reduced the token's access, in which case `scopes` keeps what the user declared and this
+   * field holds the reduced set.
+   */
+  @JsonProperty("effective_scopes")
+  private Collection<String> effectiveScopes;
+
   /** Timestamp when the token expires. */
   @JsonProperty("expiry_time")
   private Long expiryTime;
@@ -50,7 +70,10 @@ public class TokenInfo {
   @JsonProperty("owner_id")
   private Long ownerId;
 
-  /** Scope of the token was created with, if applicable. */
+  /**
+   * Scopes the user declared for the token, if applicable. Empty when autoscoping reduced the
+   * token's access; `effective_scopes` holds the scopes the server enforces.
+   */
   @JsonProperty("scopes")
   private Collection<String> scopes;
 
@@ -114,6 +137,24 @@ public class TokenInfo {
 
   public Long getCreationTime() {
     return creationTime;
+  }
+
+  public TokenInfo setDisableAutoscoping(Boolean disableAutoscoping) {
+    this.disableAutoscoping = disableAutoscoping;
+    return this;
+  }
+
+  public Boolean getDisableAutoscoping() {
+    return disableAutoscoping;
+  }
+
+  public TokenInfo setEffectiveScopes(Collection<String> effectiveScopes) {
+    this.effectiveScopes = effectiveScopes;
+    return this;
+  }
+
+  public Collection<String> getEffectiveScopes() {
+    return effectiveScopes;
   }
 
   public TokenInfo setExpiryTime(Long expiryTime) {
@@ -190,6 +231,8 @@ public class TokenInfo {
         && Objects.equals(createdById, that.createdById)
         && Objects.equals(createdByUsername, that.createdByUsername)
         && Objects.equals(creationTime, that.creationTime)
+        && Objects.equals(disableAutoscoping, that.disableAutoscoping)
+        && Objects.equals(effectiveScopes, that.effectiveScopes)
         && Objects.equals(expiryTime, that.expiryTime)
         && Objects.equals(inferredScopes, that.inferredScopes)
         && Objects.equals(lastUsedDay, that.lastUsedDay)
@@ -208,6 +251,8 @@ public class TokenInfo {
         createdById,
         createdByUsername,
         creationTime,
+        disableAutoscoping,
+        effectiveScopes,
         expiryTime,
         inferredScopes,
         lastUsedDay,
@@ -226,6 +271,8 @@ public class TokenInfo {
         .add("createdById", createdById)
         .add("createdByUsername", createdByUsername)
         .add("creationTime", creationTime)
+        .add("disableAutoscoping", disableAutoscoping)
+        .add("effectiveScopes", effectiveScopes)
         .add("expiryTime", expiryTime)
         .add("inferredScopes", inferredScopes)
         .add("lastUsedDay", lastUsedDay)

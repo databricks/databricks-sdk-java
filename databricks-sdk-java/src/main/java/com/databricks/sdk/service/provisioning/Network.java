@@ -8,6 +8,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
+/**
+ * A network configuration registers a customer-managed VPC with Databricks. On AWS, it holds the
+ * VPC, subnets, and security groups. On Google Cloud, it holds the VPC and subnet in
+ * `gcp_network_info`. To deploy a workspace's compute resources into the VPC, pass the `network_id`
+ * when you create the workspace. See
+ * https://docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc.
+ */
 @Generated
 public class Network {
   /** The Databricks account ID associated with this network configuration. */
@@ -22,7 +29,7 @@ public class Network {
   @JsonProperty("error_messages")
   private Collection<NetworkHealth> errorMessages;
 
-  /** */
+  /** The Google Cloud VPC and subnet that the network configuration registers. */
   @JsonProperty("gcp_network_info")
   private GcpNetworkInfo gcpNetworkInfo;
 
@@ -59,7 +66,11 @@ public class Network {
   @JsonProperty("vpc_id")
   private String vpcId;
 
-  /** */
+  /**
+   * The validation status of the network configuration. A new network configuration is `UNATTACHED`
+   * until a workspace uses it. `BROKEN` means that `error_messages` lists the validation errors,
+   * and `WARNED` means that `warning_messages` lists the warnings.
+   */
   @JsonProperty("vpc_status")
   private VpcStatus vpcStatus;
 
@@ -67,7 +78,10 @@ public class Network {
   @JsonProperty("warning_messages")
   private Collection<NetworkWarning> warningMessages;
 
-  /** Workspace ID associated with this network configuration. */
+  /**
+   * The ID of the workspace that uses this network configuration. It is empty until a workspace
+   * uses the network configuration.
+   */
   @JsonProperty("workspace_id")
   private Long workspaceId;
 

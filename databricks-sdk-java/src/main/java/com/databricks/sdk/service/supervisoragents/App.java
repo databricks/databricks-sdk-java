@@ -10,7 +10,7 @@ import java.util.Objects;
 /** Databricks app. Supported app: custom mcp, custom agent. */
 @Generated
 public class App {
-  /** App name */
+  /** The name of the Databricks app. */
   @JsonProperty("name")
   private String name;
 

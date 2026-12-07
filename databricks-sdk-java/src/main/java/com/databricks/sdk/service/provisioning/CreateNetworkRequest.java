@@ -10,7 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class CreateNetworkRequest {
-  /** */
+  /** The Google Cloud VPC and subnet that the network configuration registers. */
   @JsonProperty("gcp_network_info")
   private GcpNetworkInfo gcpNetworkInfo;
 

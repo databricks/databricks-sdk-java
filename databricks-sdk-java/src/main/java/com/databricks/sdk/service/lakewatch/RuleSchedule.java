@@ -27,7 +27,10 @@ public class RuleSchedule {
   @JsonProperty("cron_expression")
   private String cronExpression;
 
-  /** Sets whether the job is scheduled to run. Defaults to true. */
+  /**
+   * Deprecated: use the rule's top-level `enabled`. Whether the rule is active; defaults to true.
+   * While both are accepted, the two always hold the same value.
+   */
   @JsonProperty("enabled")
   private Boolean enabled;
 

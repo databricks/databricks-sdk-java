@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class UcFunction {
-  /** Full uc function name */
+  /** The full name of the Unity Catalog function, in the format catalog.schema.function_name. */
   @JsonProperty("name")
   private String name;
 

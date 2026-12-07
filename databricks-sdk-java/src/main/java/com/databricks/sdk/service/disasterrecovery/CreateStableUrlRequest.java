@@ -26,7 +26,11 @@ public class CreateStableUrlRequest {
   @QueryParam("stable_url_id")
   private String stableUrlId;
 
-  /** When true, validates the request without creating the stable URL. */
+  /**
+   * When true, validates the request without creating the stable URL. The response previews the
+   * stable URL that would be created; for Private Link workspaces `url` is empty because the
+   * hostname is assigned only on creation.
+   */
   @JsonIgnore
   @QueryParam("validate_only")
   private Boolean validateOnly;

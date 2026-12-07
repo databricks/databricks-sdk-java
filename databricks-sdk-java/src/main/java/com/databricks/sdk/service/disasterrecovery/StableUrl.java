@@ -38,7 +38,11 @@ public class StableUrl {
   @JsonProperty("initial_workspace_id")
   private String initialWorkspaceId;
 
-  /** Fully qualified resource name. Format: accounts/{account_id}/stable-urls/{stable_url_id}. */
+  /**
+   * Fully qualified resource name. Format: accounts/{account_id}/stable-urls/{stable_url_id}. The
+   * server builds the name from `stable_url_id` on create and ignores any value set in the create
+   * request.
+   */
   @JsonProperty("name")
   private String name;
 

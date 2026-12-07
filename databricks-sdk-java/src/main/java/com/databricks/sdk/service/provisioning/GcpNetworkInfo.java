@@ -13,10 +13,7 @@ public class GcpNetworkInfo {
   @JsonProperty("network_project_id")
   private String networkProjectId;
 
-  /**
-   * Name of the secondary range within the subnet that will be used by GKE as Pod IP range. This is
-   * BYO VPC specific. DB VPC uses network.getGcpManagedNetworkConfig.getGkeClusterPodIpRange
-   */
+  /** Name of the secondary range within the subnet that will be used by GKE as Pod IP range. */
   @JsonProperty("pod_ip_range_name")
   private String podIpRangeName;
 
@@ -31,7 +28,10 @@ public class GcpNetworkInfo {
   @JsonProperty("subnet_id")
   private String subnetId;
 
-  /** */
+  /**
+   * The region of the subnet. It must match the region of the workspace that uses this network
+   * configuration.
+   */
   @JsonProperty("subnet_region")
   private String subnetRegion;
 

@@ -132,6 +132,7 @@ public class CommonsHttpClient implements HttpClient {
   }
 
   private static final Logger LOG = LoggerFactory.getLogger(CommonsHttpClient.class);
+  private static final String CONTENT_LENGTH = "Content-Length";
   private final CloseableHttpClient hc;
 
   private CommonsHttpClient(Builder builder) {
@@ -189,7 +190,15 @@ public class CommonsHttpClient implements HttpClient {
     if (!handleRedirects) {
       request.getParams().setParameter("http.protocol.handle-redirects", false);
     }
-    in.getHeaders().forEach(request::setHeader);
+    boolean lengthFromEntity = in.isBodyStreaming() && declaredContentLength(in) >= 0;
+    in.getHeaders()
+        .forEach(
+            (name, value) -> {
+              // HttpCore sets it from the entity, and rejects a request that already has one.
+              if (!(lengthFromEntity && CONTENT_LENGTH.equalsIgnoreCase(name))) {
+                request.setHeader(name, value);
+              }
+            });
     HttpContext context = new BasicHttpContext();
     CloseableHttpResponse response = hc.execute(request, context);
     return computeResponse(in, context, response);
@@ -287,11 +296,30 @@ public class CommonsHttpClient implements HttpClient {
     }
   }
 
+  /** The request's Content-Length header as a non-negative length, or -1 for none or a bad one. */
+  private static long declaredContentLength(Request in) {
+    for (Map.Entry<String, String> header : in.getHeaders().entrySet()) {
+      if (CONTENT_LENGTH.equalsIgnoreCase(header.getKey())) {
+        if (header.getValue() == null) {
+          return -1;
+        }
+        try {
+          long length = Long.parseLong(header.getValue().trim());
+          return length >= 0 ? length : -1;
+        } catch (NumberFormatException e) {
+          return -1;
+        }
+      }
+    }
+    return -1;
+  }
+
   private HttpRequestBase withEntity(HttpEntityEnclosingRequestBase request, Request in) {
     if (in.isBodyString()) {
       request.setEntity(new StringEntity(in.getBodyString(), StandardCharsets.UTF_8));
     } else if (in.isBodyStreaming()) {
-      request.setEntity(new InputStreamEntity(in.getBodyStream()));
+      // Chunked unless the request declares its length.
+      request.setEntity(new InputStreamEntity(in.getBodyStream(), declaredContentLength(in)));
     } else {
       LOG.warn(
           "withEntity called with a request with no body, so no request entity will be set. URI: {}",

@@ -17,6 +17,25 @@ class ExperimentsImpl implements ExperimentsService {
   }
 
   @Override
+  public CancelIssueDetectionRunResponse cancelIssueDetectionRun(
+      CancelIssueDetectionRunRequest request) {
+    String path = String.format("/api/2.0/mlflow/%s/cancel", request.getName());
+    try {
+      Request req = new Request("POST", path, apiClient.serialize(request));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, CancelIssueDetectionRunResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public CreateExperimentResponse createExperiment(CreateExperiment request) {
     String path = "/api/2.0/mlflow/experiments/create";
     try {
@@ -97,6 +116,23 @@ class ExperimentsImpl implements ExperimentsService {
       ApiClient.setQuery(req, request);
       req.withHeader("Accept", "application/json");
       req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      apiClient.execute(req, Void.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public void deleteIssue(DeleteIssueRequest request) {
+    String path = String.format("/api/2.0/mlflow/%s", request.getName());
+    try {
+      Request req = new Request("DELETE", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
       if (apiClient.workspaceId() != null) {
         req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
       }
@@ -197,6 +233,24 @@ class ExperimentsImpl implements ExperimentsService {
   }
 
   @Override
+  public DetectIssuesResponse detectIssues(DetectIssuesRequest request) {
+    String path = String.format("/api/2.0/mlflow/%s/issues:detect", request.getParent());
+    try {
+      Request req = new Request("POST", path, apiClient.serialize(request));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, DetectIssuesResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public FinalizeLoggedModelResponse finalizeLoggedModel(FinalizeLoggedModelRequest request) {
     String path = String.format("/api/2.0/mlflow/logged-models/%s", request.getModelId());
     try {
@@ -277,6 +331,23 @@ class ExperimentsImpl implements ExperimentsService {
         req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
       }
       return apiClient.execute(req, Issue.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public IssueDetectionRun getIssueDetectionRun(GetIssueDetectionRunRequest request) {
+    String path = String.format("/api/2.0/mlflow/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, IssueDetectionRun.class);
     } catch (IOException e) {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }

@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class ListCdfConfigsRequest {
-  /** Maximum number of CdfConfigs to return. */
+  /**
+   * Maximum number of CdfConfigs to return. Defaults to 50 when unset or zero, and larger values
+   * are capped at 50. Negative values are rejected.
+   */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;

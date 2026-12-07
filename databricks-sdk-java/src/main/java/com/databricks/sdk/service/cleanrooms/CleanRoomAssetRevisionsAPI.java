@@ -37,7 +37,10 @@ public class CleanRoomAssetRevisionsAPI {
             .setEtag(etag));
   }
 
-  /** Get a specific revision of an asset */
+  /**
+   * Retrieve an asset as it was stored at the revision identified by the etag. The request returns
+   * NOT_FOUND if the asset or etag does not exist.
+   */
   public CleanRoomAsset get(GetCleanRoomAssetRevisionRequest request) {
     return impl.get(request);
   }
@@ -51,7 +54,10 @@ public class CleanRoomAssetRevisionsAPI {
             .setName(name));
   }
 
-  /** List revisions for an asset */
+  /**
+   * List the stored versions of an asset, ordered from newest to oldest. Each notebook version is
+   * identified by its etag, which can be used to retrieve that revision.
+   */
   public Iterable<CleanRoomAsset> list(ListCleanRoomAssetRevisionsRequest request) {
     return Paginator.newTokenPagination(
         request,

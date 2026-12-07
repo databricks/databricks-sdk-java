@@ -9,19 +9,21 @@ import java.util.Objects;
 
 /**
  * A table constraint, as defined by *one* of the following fields being set:
- * __primary_key_constraint__, __foreign_key_constraint__, __named_table_constraint__.
+ * __primary_key_constraint__, __foreign_key_constraint__, __named_table_constraint__. Constraints
+ * are informational: Databricks stores them as table metadata and does not enforce them on the
+ * data. A constraint name must be unique among the constraints in the table's schema.
  */
 @Generated
 public class TableConstraint {
-  /** */
+  /** A foreign key constraint that references a key of a parent table. */
   @JsonProperty("foreign_key_constraint")
   private ForeignKeyConstraint foreignKeyConstraint;
 
-  /** */
+  /** A constraint that is identified only by its name. */
   @JsonProperty("named_table_constraint")
   private NamedTableConstraint namedTableConstraint;
 
-  /** */
+  /** A primary key constraint. A table can have at most one primary key. */
   @JsonProperty("primary_key_constraint")
   private PrimaryKeyConstraint primaryKeyConstraint;
 

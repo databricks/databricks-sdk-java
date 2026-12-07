@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class ListToolsResponse {
-  /** */
+  /**
+   * A token that can be sent as `page_token` to retrieve the next page. If this field is omitted,
+   * there are no subsequent pages.
+   */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

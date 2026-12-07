@@ -18,10 +18,7 @@ public class Project {
   @JsonProperty("changes_locked")
   private Boolean changesLocked;
 
-  /**
-   * The time the project was created, if available. Can be absent from `CreateProject` and
-   * `UpdateProject` responses.
-   */
+  /** The time the project was created. */
   @JsonProperty("create_time")
   private Timestamp createTime;
 
@@ -32,9 +29,8 @@ public class Project {
   /**
    * The workspace folder that contains the project, in the format `folders/{folder_id}`. For
    * example, `folders/456`. If omitted on create, defaults to the caller's home folder.
-   * `UpdateProject` can't change it, but moving the project in the workspace does. Returned when
-   * available. Converted files are written to `project_config.destination_location`, which can be a
-   * different folder.
+   * `UpdateProject` can't change it, but moving the project in the workspace does. Converted files
+   * go to `project_config.destination_location`.
    */
   @JsonProperty("folder")
   private String folder;
@@ -46,17 +42,11 @@ public class Project {
   @JsonProperty("name")
   private String name;
 
-  /**
-   * The conversion settings of the project. Required on create. Returned by `CreateProject`,
-   * `GetProject`, and `UpdateProject`, but not by `ListProjects`.
-   */
+  /** The conversion settings of the project. Required on create. Not returned by `ListProjects`. */
   @JsonProperty("project_config")
   private ProjectConfig projectConfig;
 
-  /**
-   * The time the project was last modified, if available. Can be absent from `CreateProject` and
-   * `UpdateProject` responses.
-   */
+  /** The time the project was last modified. */
   @JsonProperty("update_time")
   private Timestamp updateTime;
 

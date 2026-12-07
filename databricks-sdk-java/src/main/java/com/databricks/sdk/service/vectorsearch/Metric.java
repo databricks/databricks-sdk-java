@@ -19,11 +19,11 @@ public class Metric {
   private Collection<MetricLabel> labels;
 
   /**
-   * Metric name. Supported metrics include: `EndpointHealthStatus`, `EndpointConcurrency`,
-   * `IndexRequestCount`, `IndexRequestLatency`, `IndexRequestErrorSourceCount`,
-   * `IndexRequestGuidanceCount`, `IndexRequestGuidancePeakRate`, `IndexIngestedRows`, and
-   * `IndexEmbeddedRows`. An unknown name is rejected with an error that lists the available metric
-   * names.
+   * Metric name. Supported metrics include: `EndpointHealthStatus`, `IndexRequestCount`,
+   * `IndexRequestLatency`, `IndexRequestErrorSourceCount`, `IndexRequestGuidanceCount`,
+   * `IndexRequestGuidancePeakRate`, `IndexIngestedRows`, and `IndexEmbeddedRows`. Availability
+   * depends on the endpoint type and region. An unknown name is rejected with an error that lists
+   * the available metric names.
    */
   @JsonProperty("name")
   private String name;

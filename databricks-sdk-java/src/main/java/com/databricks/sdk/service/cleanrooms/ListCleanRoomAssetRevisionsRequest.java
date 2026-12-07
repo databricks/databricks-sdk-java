@@ -10,21 +10,30 @@ import java.util.Objects;
 
 @Generated
 public class ListCleanRoomAssetRevisionsRequest {
-  /** Asset type. Only NOTEBOOK_FILE is supported. */
+  /**
+   * The type identifies the asset whose revisions are being retrieved. NOTEBOOK_FILE identifies a
+   * notebook.
+   */
   @JsonIgnore private CleanRoomAssetAssetType assetType;
 
-  /** Name of the clean room. */
+  /** The name identifies the clean room containing the asset. */
   @JsonIgnore private String cleanRoomName;
 
-  /** Name of the asset. */
+  /**
+   * The name identifies the asset within the clean room. For notebooks, this is the notebook file
+   * name.
+   */
   @JsonIgnore private String name;
 
-  /** Maximum number of asset revisions to return. Defaults to 10. */
+  /** The value limits the number of asset revisions to return. The default is 10. */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** Opaque pagination token to go to next page based on the previous query. */
+  /**
+   * The token comes from next_page_token in the previous response. Omit it to retrieve the first
+   * page.
+   */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

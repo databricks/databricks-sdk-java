@@ -45,7 +45,10 @@ public interface PostgresService {
   /**
    * Create a CDF configuration that materializes the change data feed for all tables in a Postgres
    * schema as open-format Delta tables in Unity Catalog. Once created, each table's change history
-   * is continuously written to its corresponding Lakehouse table.
+   * is continuously written to its corresponding Lakehouse table. The creating identity, or the
+   * run-as service principal, needs USE CATALOG on the catalog and USE SCHEMA and CREATE TABLE on
+   * the schema. The returned operation is already done: it means the configuration was saved, not
+   * that the initial snapshot has finished. Track each table's progress with its CdfStatus.
    */
   Operation createCdfConfig(CreateCdfConfigRequest createCdfConfigRequest);
 
@@ -106,7 +109,8 @@ public interface PostgresService {
   /**
    * Delete a CDF configuration and stop materializing the change data feed. When force=true, also
    * drops the Delta tables in Unity Catalog. When force=false (default), the existing tables are
-   * preserved at their last state.
+   * preserved at their last state. Returns NOT_FOUND if the configuration does not exist. The
+   * returned operation is already done.
    */
   Operation deleteCdfConfig(DeleteCdfConfigRequest deleteCdfConfigRequest);
 
@@ -173,13 +177,14 @@ public interface PostgresService {
 
   /**
    * Get a single Lakebase CDF configuration, including the source Postgres schema and target Unity
-   * Catalog schema.
+   * Catalog schema. Returns NOT_FOUND if the configuration does not exist.
    */
   CdfConfig getCdfConfig(GetCdfConfigRequest getCdfConfigRequest);
 
   /**
    * Get the CDF status of a single table within a Lakebase CDF configuration, including its current
-   * state and the last committed position in the feed.
+   * state and the last committed position in the feed. Returns RESOURCE_DOES_NOT_EXIST if the table
+   * is not currently replicated under the configuration.
    */
   CdfStatus getCdfStatus(GetCdfStatusRequest getCdfStatusRequest);
 

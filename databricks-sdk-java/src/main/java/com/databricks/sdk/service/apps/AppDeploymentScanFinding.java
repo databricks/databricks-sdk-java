@@ -44,11 +44,14 @@ public class AppDeploymentScanFinding {
   @JsonProperty("rule_id")
   private String ruleId;
 
-  /** The scanner that produced the finding. */
+  /** The scanner that produced the finding. Unset when the scanner is not recognized. */
   @JsonProperty("scanner_type")
   private ScanFindingScannerType scannerType;
 
-  /** The severity reported by the scanner. */
+  /**
+   * The severity reported by the scanner. Unset when the scanner did not report a recognized
+   * severity.
+   */
   @JsonProperty("severity")
   private ScanFindingSeverity severity;
 

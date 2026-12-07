@@ -86,6 +86,14 @@ public class ServedEntityOutput {
   private Long maxProvisionedThroughput;
 
   /**
+   * The maximum number of replicas (GPU instances serving the model) that a custom model on GPU can
+   * scale up to. Running replicas can briefly exceed it during updates. Do not use if workload_size
+   * is specified. If provisioned concurrency is also set, it must match.
+   */
+  @JsonProperty("max_replicas")
+  private Long maxReplicas;
+
+  /**
    * The minimum provisioned concurrency that the endpoint can scale down to. Do not use if
    * workload_size is specified.
    */
@@ -95,6 +103,15 @@ public class ServedEntityOutput {
   /** The minimum tokens per second that the endpoint can scale down to. */
   @JsonProperty("min_provisioned_throughput")
   private Long minProvisionedThroughput;
+
+  /**
+   * The minimum number of replicas (GPU instances serving the model) that a custom model on GPU can
+   * scale down to. Defaults to 0, and must be 0 with scale-to-zero. Running replicas can briefly
+   * fall below it during startup and recovery. Do not use if workload_size is specified. If
+   * provisioned concurrency is also set, it must match.
+   */
+  @JsonProperty("min_replicas")
+  private Long minReplicas;
 
   /**
    * The name of a served entity. It must be unique across an endpoint. A served entity name can
@@ -241,6 +258,15 @@ public class ServedEntityOutput {
     return maxProvisionedThroughput;
   }
 
+  public ServedEntityOutput setMaxReplicas(Long maxReplicas) {
+    this.maxReplicas = maxReplicas;
+    return this;
+  }
+
+  public Long getMaxReplicas() {
+    return maxReplicas;
+  }
+
   public ServedEntityOutput setMinProvisionedConcurrency(Long minProvisionedConcurrency) {
     this.minProvisionedConcurrency = minProvisionedConcurrency;
     return this;
@@ -257,6 +283,15 @@ public class ServedEntityOutput {
 
   public Long getMinProvisionedThroughput() {
     return minProvisionedThroughput;
+  }
+
+  public ServedEntityOutput setMinReplicas(Long minReplicas) {
+    this.minReplicas = minReplicas;
+    return this;
+  }
+
+  public Long getMinReplicas() {
+    return minReplicas;
   }
 
   public ServedEntityOutput setName(String name) {
@@ -329,8 +364,10 @@ public class ServedEntityOutput {
         && Objects.equals(instanceProfileArn, that.instanceProfileArn)
         && Objects.equals(maxProvisionedConcurrency, that.maxProvisionedConcurrency)
         && Objects.equals(maxProvisionedThroughput, that.maxProvisionedThroughput)
+        && Objects.equals(maxReplicas, that.maxReplicas)
         && Objects.equals(minProvisionedConcurrency, that.minProvisionedConcurrency)
         && Objects.equals(minProvisionedThroughput, that.minProvisionedThroughput)
+        && Objects.equals(minReplicas, that.minReplicas)
         && Objects.equals(name, that.name)
         && Objects.equals(provisionedModelUnits, that.provisionedModelUnits)
         && Objects.equals(scaleToZeroEnabled, that.scaleToZeroEnabled)
@@ -353,8 +390,10 @@ public class ServedEntityOutput {
         instanceProfileArn,
         maxProvisionedConcurrency,
         maxProvisionedThroughput,
+        maxReplicas,
         minProvisionedConcurrency,
         minProvisionedThroughput,
+        minReplicas,
         name,
         provisionedModelUnits,
         scaleToZeroEnabled,
@@ -377,8 +416,10 @@ public class ServedEntityOutput {
         .add("instanceProfileArn", instanceProfileArn)
         .add("maxProvisionedConcurrency", maxProvisionedConcurrency)
         .add("maxProvisionedThroughput", maxProvisionedThroughput)
+        .add("maxReplicas", maxReplicas)
         .add("minProvisionedConcurrency", minProvisionedConcurrency)
         .add("minProvisionedThroughput", minProvisionedThroughput)
+        .add("minReplicas", minReplicas)
         .add("name", name)
         .add("provisionedModelUnits", provisionedModelUnits)
         .add("scaleToZeroEnabled", scaleToZeroEnabled)

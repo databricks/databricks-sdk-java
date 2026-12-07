@@ -9,7 +9,10 @@ import com.google.protobuf.Timestamp;
 import java.util.Map;
 import java.util.Objects;
 
-/** A durable logical interaction stored within a Session Store. */
+/**
+ * A durable interaction with an agent, stored as an ordered history of items in a session store. A
+ * session can be a root, a child of another session, or an independent fork.
+ */
 @Generated
 public class Session {
   /**

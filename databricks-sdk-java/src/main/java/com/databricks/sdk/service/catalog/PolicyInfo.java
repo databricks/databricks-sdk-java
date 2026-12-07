@@ -88,8 +88,12 @@ public class PolicyInfo {
   private String onSecurableFullname;
 
   /**
-   * Type of the securable on which the policy is defined. Only `CATALOG`, `SCHEMA` and `TABLE` are
-   * supported at this moment. Required on create.
+   * Type of the securable on which the policy is defined. Supported types depend on `policy_type`:
+   * - Row filter and column mask policies support `METASTORE`, `CATALOG`, `SCHEMA` and `TABLE`. -
+   * Grant and deny policies support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL`, `MODEL_SERVICE`,
+   * `MODEL_PROVIDER_SERVICE`, `MCP_SERVICE`, `AGENT_SERVICE` and `SKILL`. - Service policies
+   * support `METASTORE`, `CATALOG`, `SCHEMA`, `MODEL_SERVICE`, `MODEL_PROVIDER_SERVICE` and
+   * `MCP_SERVICE`. Required on create.
    */
   @JsonProperty("on_securable_type")
   private SecurableType onSecurableType;

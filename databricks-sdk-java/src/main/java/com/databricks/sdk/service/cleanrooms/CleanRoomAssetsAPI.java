@@ -38,7 +38,11 @@ public class CleanRoomAssetsAPI {
     return impl.create(request);
   }
 
-  /** Submit an asset review */
+  /**
+   * Submit a review of the latest asset version on behalf of the caller's collaborator. The caller
+   * must have the MODIFY CLEAN ROOM privilege. The review etag must match the latest version;
+   * reviews of earlier versions are rejected.
+   */
   public CreateCleanRoomAssetReviewResponse createCleanRoomAssetReview(
       CreateCleanRoomAssetReviewRequest request) {
     return impl.createCleanRoomAssetReview(request);

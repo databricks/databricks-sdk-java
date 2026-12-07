@@ -37,6 +37,9 @@ final class FilesExtUploadPlan {
 
   static final int DEFAULT_PARALLELISM = 10;
 
+  /** The most bytes of parts the default parallelism holds at once; see {@code FilesExt}. */
+  static final long MAX_DEFAULT_BYTES_IN_FLIGHT = 1024L * MIB;
+
   static final int TARGET_PART_COUNT = 100;
 
   /** What an endpoint client can take, as the planning sees it. */

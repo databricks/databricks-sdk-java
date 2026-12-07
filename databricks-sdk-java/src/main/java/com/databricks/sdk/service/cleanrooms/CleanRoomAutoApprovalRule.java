@@ -7,18 +7,22 @@ import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
+/**
+ * An auto-approval rule approves matching notebooks on behalf of its owner without a manual review.
+ * A notebook matches when its author and designated runner match the rule.
+ */
 @Generated
 public class CleanRoomAutoApprovalRule {
   /**
-   * Collaborator alias of the author covered by the rule. Only one of `author_collaborator_alias`
-   * and `author_scope` can be set.
+   * The alias identifies the notebook author covered by the rule. The author must be a different
+   * collaborator from the rule owner. Set either author_collaborator_alias or author_scope.
    */
   @JsonProperty("author_collaborator_alias")
   private String authorCollaboratorAlias;
 
   /**
-   * Scope of authors covered by the rule. Only one of `author_collaborator_alias` and
-   * `author_scope` can be set.
+   * The scope determines which authors the rule covers. ANY_AUTHOR covers all other collaborators
+   * and requires a clean room with at least three collaborators.
    */
   @JsonProperty("author_scope")
   private CleanRoomAutoApprovalRuleAuthorScope authorScope;
@@ -35,11 +39,11 @@ public class CleanRoomAutoApprovalRule {
   @JsonProperty("rule_id")
   private String ruleId;
 
-  /** The owner of the rule to whom the rule applies. */
+  /** The alias identifies the caller's collaborator, on whose behalf the rule creates approvals. */
   @JsonProperty("rule_owner_collaborator_alias")
   private String ruleOwnerCollaboratorAlias;
 
-  /** Collaborator alias of the runner covered by the rule. */
+  /** The alias identifies the single collaborator designated to run matching notebooks. */
   @JsonProperty("runner_collaborator_alias")
   private String runnerCollaboratorAlias;
 

@@ -11,6 +11,7 @@ public enum ConnectionType {
   BIGQUERY,
   CONFLUENCE,
   DATABRICKS,
+  DBT_PLATFORM,
   DYNAMICS365,
   GA4_RAW_DATA,
   GITHUB,

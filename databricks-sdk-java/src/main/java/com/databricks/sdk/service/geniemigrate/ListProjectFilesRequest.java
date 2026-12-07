@@ -12,8 +12,7 @@ import java.util.Objects;
 public class ListProjectFilesRequest {
   /**
    * The maximum number of files to return, at most 500. If omitted, zero, or negative, the server
-   * chooses. The server can return a different number of files than requested, so keep requesting
-   * pages until `next_page_token` is empty.
+   * chooses.
    */
   @JsonIgnore
   @QueryParam("page_size")

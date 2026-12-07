@@ -19,9 +19,8 @@ public class RemoveProjectFilesRequest {
   @JsonIgnore private String name;
 
   /**
-   * The files to remove, by `ProjectFile.name`. For example, `projects/123/files/789`. Every file
-   * must belong to the project in `name`. An empty list changes nothing. Send at most 10 files per
-   * request, the default limit. Requests over a project's limit return `INVALID_PARAMETER_VALUE`.
+   * The files to remove, by `ProjectFile.name`, at most 10 per request. For example,
+   * `projects/123/files/789`. Every file must belong to the project in `name`.
    */
   @JsonProperty("names")
   private Collection<String> names;

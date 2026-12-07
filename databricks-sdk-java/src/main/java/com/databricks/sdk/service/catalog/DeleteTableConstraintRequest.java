@@ -23,7 +23,10 @@ public class DeleteTableConstraintRequest {
   @QueryParam("constraint_name")
   private String constraintName;
 
-  /** Full name of the table referenced by the constraint. */
+  /**
+   * The full name of the table that the constraint is declared on, in the form
+   * `catalog.schema.table`.
+   */
   @JsonIgnore private String fullName;
 
   public DeleteTableConstraintRequest setCascade(Boolean cascade) {

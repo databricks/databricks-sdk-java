@@ -10,6 +10,14 @@ import java.util.Objects;
 @Generated
 public class SqlConditionConfiguration {
   /**
+   * A SQL file to evaluate as the trigger condition. The file is read at every evaluation, as the
+   * job's run-as identity, and must contain exactly one SQL statement. Exactly one of
+   * `sql_query_id` or `file` must be set.
+   */
+  @JsonProperty("file")
+  private SqlConditionFile file;
+
+  /**
    * The ID of the SQL query to evaluate as the trigger condition. Exactly one of `sql_query_id` or
    * `file` must be set.
    */
@@ -29,6 +37,15 @@ public class SqlConditionConfiguration {
   /** The canonical identifier of the SQL warehouse to run the condition query against. */
   @JsonProperty("warehouse_id")
   private String warehouseId;
+
+  public SqlConditionConfiguration setFile(SqlConditionFile file) {
+    this.file = file;
+    return this;
+  }
+
+  public SqlConditionFile getFile() {
+    return file;
+  }
 
   public SqlConditionConfiguration setSqlQueryId(String sqlQueryId) {
     this.sqlQueryId = sqlQueryId;
@@ -62,19 +79,21 @@ public class SqlConditionConfiguration {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     SqlConditionConfiguration that = (SqlConditionConfiguration) o;
-    return Objects.equals(sqlQueryId, that.sqlQueryId)
+    return Objects.equals(file, that.file)
+        && Objects.equals(sqlQueryId, that.sqlQueryId)
         && Objects.equals(triggerMode, that.triggerMode)
         && Objects.equals(warehouseId, that.warehouseId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sqlQueryId, triggerMode, warehouseId);
+    return Objects.hash(file, sqlQueryId, triggerMode, warehouseId);
   }
 
   @Override
   public String toString() {
     return new ToStringer(SqlConditionConfiguration.class)
+        .add("file", file)
         .add("sqlQueryId", sqlQueryId)
         .add("triggerMode", triggerMode)
         .add("warehouseId", warehouseId)

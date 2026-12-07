@@ -23,8 +23,8 @@ public class EndpointScalingInfo {
   /**
    * Estimated time at which the in-progress scaling change will complete, in milliseconds since the
    * Unix epoch. The estimate may change as the scaling change progresses. Unset when no scaling
-   * change is in progress, when no estimate is available, or when the change is delayed (see
-   * `delayed_reason`).
+   * change is in progress, when no current estimate is available, or when the change is delayed
+   * (see `delayed_reason`).
    */
   @JsonProperty("estimated_completion_timestamp")
   private Long estimatedCompletionTimestamp;

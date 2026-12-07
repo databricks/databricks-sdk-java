@@ -13,10 +13,16 @@ import com.databricks.sdk.support.Generated;
  */
 @Generated
 public interface CleanRoomAssetRevisionsService {
-  /** Get a specific revision of an asset */
+  /**
+   * Retrieve an asset as it was stored at the revision identified by the etag. The request returns
+   * NOT_FOUND if the asset or etag does not exist.
+   */
   CleanRoomAsset get(GetCleanRoomAssetRevisionRequest getCleanRoomAssetRevisionRequest);
 
-  /** List revisions for an asset */
+  /**
+   * List the stored versions of an asset, ordered from newest to oldest. Each notebook version is
+   * identified by its etag, which can be used to retrieve that revision.
+   */
   ListCleanRoomAssetRevisionsResponse list(
       ListCleanRoomAssetRevisionsRequest listCleanRoomAssetRevisionsRequest);
 }

@@ -12,14 +12,20 @@ import java.util.Objects;
 
 @Generated
 public class UpdateToolRequest {
-  /** Full resource name: supervisor-agents/{supervisor_agent_id}/tools/{tool_id} */
+  /**
+   * The resource name of the Tool. Format: supervisor-agents/{supervisor_agent_id}/tools/{tool_id}
+   * The server builds the name from the parent agent and the tool ID.
+   */
   @JsonIgnore private String name;
 
   /** The Tool to update. */
   @JsonProperty("tool")
   private Tool tool;
 
-  /** Field mask for fields to be updated. */
+  /**
+   * Comma-separated list of fields to update. The only supported value is `description`. The
+   * request fails if the mask is empty or names any other field.
+   */
   @JsonIgnore
   @QueryParam("update_mask")
   private FieldMask updateMask;

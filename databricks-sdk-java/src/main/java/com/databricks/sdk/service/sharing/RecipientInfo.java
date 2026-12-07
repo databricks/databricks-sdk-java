@@ -8,6 +8,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
+/**
+ * A recipient is the party that a provider shares data with through Delta Sharing. A recipient with
+ * the **DATABRICKS** authentication type is identified by the global metastore ID of its Unity
+ * Catalog metastore (Databricks-to-Databricks sharing). A recipient with the **TOKEN**
+ * authentication type receives an activation link to download a credential file with a bearer token
+ * (open sharing). A recipient with the **OIDC_FEDERATION** authentication type authenticates with
+ * short-lived OIDC tokens from its own identity provider, validated by the recipient's federation
+ * policies (open sharing).
+ */
 @Generated
 public class RecipientInfo {
   /**
@@ -24,7 +33,10 @@ public class RecipientInfo {
   @JsonProperty("activation_url")
   private String activationUrl;
 
-  /** */
+  /**
+   * Authentication type that the recipient uses to access shared data. The type is set when the
+   * recipient is created and cannot be changed afterwards.
+   */
   @JsonProperty("authentication_type")
   private AuthenticationType authenticationType;
 
@@ -59,11 +71,17 @@ public class RecipientInfo {
   @JsonProperty("expiration_time")
   private Long expirationTime;
 
-  /** [Create,Update:IGN] common - id of the recipient */
+  /** Unique identifier of the recipient. */
   @JsonProperty("id")
   private String id;
 
-  /** IP Access List */
+  /**
+   * IP addresses from which a recipient with the **TOKEN** or **OIDC_FEDERATION** authentication
+   * type can access shared data. For a **TOKEN** recipient, the list also restricts where the token
+   * can be activated. Access is allowed from any IP address when the list is not set. On update,
+   * the provided list replaces the existing one, and an empty list removes the restriction. The
+   * list cannot be set when the __authentication_type__ is **DATABRICKS**.
+   */
   @JsonProperty("ip_access_list")
   private IpAccessList ipAccessList;
 
@@ -78,7 +96,7 @@ public class RecipientInfo {
   @JsonProperty("name")
   private String name;
 
-  /** Username of the recipient owner. */
+  /** Username of the recipient owner. When omitted on create, the caller becomes the owner. */
   @JsonProperty("owner")
   private String owner;
 
@@ -104,7 +122,10 @@ public class RecipientInfo {
   @JsonProperty("sharing_code")
   private String sharingCode;
 
-  /** This field is only present when the __authentication_type__ is **TOKEN**. */
+  /**
+   * Bearer tokens issued to the recipient. This field is only present when the
+   * __authentication_type__ is **TOKEN**.
+   */
   @JsonProperty("tokens")
   private Collection<RecipientTokenInfo> tokens;
 

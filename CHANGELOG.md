@@ -1,5 +1,38 @@
 # Version changelog
 
+## Release v0.189.0 (2026-12-07)
+
+### API Changes
+* Add `cancelIssueDetectionRun()`, `deleteIssue()`, `detectIssues()` and `getIssueDetectionRun()` methods for `workspaceClient.experiments()` service.
+* Add `secretStorage` field for `com.databricks.sdk.service.catalog.CreateSchema`.
+* Add `secretStorage` field for `com.databricks.sdk.service.catalog.SchemaInfo`.
+* Add `secretStorage` field for `com.databricks.sdk.service.catalog.UpdateSchema`.
+* Add `skillSelection` field for `com.databricks.sdk.service.geniemigrate.ConvertProjectFilesRequest`.
+* Add `appliedSkills` field for `com.databricks.sdk.service.geniemigrate.ProjectFile`.
+* Add `acceleratorPoolId` field for `com.databricks.sdk.service.jobs.ComputeSpec`.
+* Add `file` field for `com.databricks.sdk.service.jobs.SqlConditionConfiguration`.
+* Add `datePartition` field for `com.databricks.sdk.service.ml.DeltaTableSource`.
+* Add `datePartition` field for `com.databricks.sdk.service.ml.IcebergTableSource`.
+* Add `onDurationWarning` field for `com.databricks.sdk.service.ml.MaterializationNotifications`.
+* Add `datePartition` field for `com.databricks.sdk.service.ml.SdpSource`.
+* Add `datePartition` field for `com.databricks.sdk.service.ml.StreamSource`.
+* Add `materializationTime` field for `com.databricks.sdk.service.ml.TriggerMaterializationSetRequest`.
+* Add `maxReplicas` and `minReplicas` fields for `com.databricks.sdk.service.serving.ServedEntityInput`.
+* Add `maxReplicas` and `minReplicas` fields for `com.databricks.sdk.service.serving.ServedEntityOutput`.
+* Add `eventBridge` field for `com.databricks.sdk.service.settings.Config`.
+* Add `disableAutoscoping` field for `com.databricks.sdk.service.settings.CreateOboTokenRequest`.
+* Add `disableAutoscoping` field for `com.databricks.sdk.service.settings.CreateTokenRequest`.
+* Add `disableAutoscoping` and `effectiveScopes` fields for `com.databricks.sdk.service.settings.PublicTokenInfo`.
+* Add `disableAutoscoping` and `effectiveScopes` fields for `com.databricks.sdk.service.settings.TokenInfo`.
+* Add `disableAutoscoping` field for `com.databricks.sdk.service.settings.UpdateTokenManagementRequest`.
+* Add `disableAutoscoping` field for `com.databricks.sdk.service.settings.UpdateTokenRequest`.
+* Add `DBT_PLATFORM` enum value for `com.databricks.sdk.service.catalog.ConnectionType`.
+* Add `OUTLOOK` enum value for `com.databricks.sdk.service.pipelines.IngestionSourceType`.
+* Add `EVENT_BRIDGE` enum value for `com.databricks.sdk.service.settings.DestinationType`.
+* [Breaking] Change `phases` field for `com.databricks.sdk.service.catalog.ServiceOptions` to no longer be required.
+* Change `phases` field for `com.databricks.sdk.service.catalog.ServiceOptions` to no longer be required.
+* [Breaking] Remove `skillPaths` field for `com.databricks.sdk.service.geniemigrate.ConvertProjectFilesRequest`.
+
 ## Release v0.188.0 (2026-12-03)
 
 ### API Changes

@@ -20,10 +20,17 @@ public class ServiceOptions {
   private ServiceOptionsBuiltin builtin;
 
   /**
-   * Conversation history supplied to the policy evaluator. Supported only for policies on model
-   * services and model provider services, and requires the PRE_CALL phase unless the policy is
-   * external. Not supported for sensitive-data or HALLUCINATION policies. If unset, the entire
-   * conversation is supplied.
+   * Conversation history made available to the policy evaluator. Supported only for policies on
+   * model services and model provider services, and requires the PRE_CALL phase unless the policy
+   * is external. Not supported for sensitive-data or HALLUCINATION policies.
+   *
+   * <p>How the window applies depends on the policy: - LLM judges (built-in and custom) evaluate
+   * the windowed conversation in PRE_CALL. In POST_CALL they evaluate only the response. - External
+   * policies receive the model request trimmed to the window, in both phases. - SQL and Python
+   * functions receive the windowed conversation in `event.context.conversation`, in both phases.
+   * The rest of `event` is not trimmed.
+   *
+   * <p>If unset, the entire conversation is made available, the same as an empty window.
    */
   @JsonProperty("conversation_window")
   private ServiceOptionsConversationWindow conversationWindow;
@@ -41,8 +48,9 @@ public class ServiceOptions {
   private ServiceOptionsMode mode;
 
   /**
-   * Invocation phases in which the policy runs. SQL and Python function policies must specify both
-   * PRE_CALL and POST_CALL; the function distinguishes them with `event.type`.
+   * Invocation phases in which the policy runs. Required for every policy except SQL and Python
+   * function policies, which always run in both PRE_CALL and POST_CALL and distinguish them with
+   * `event.type`; for those, leave it unset or specify both.
    */
   @JsonProperty("phases")
   private Collection<ServiceOptionsExecutionPhase> phases;

@@ -25,8 +25,8 @@ public class ConversionRun {
   private ConversionRunErrorCode errorCode;
 
   /**
-   * The files in this run, at most 500, each with its status in this run. Later conversions and
-   * reviews can change `ProjectFile.status` but don't change this list.
+   * The files in this run, each with its status in this run. Later conversions and reviews change
+   * `ProjectFile.status`, not this list.
    */
   @JsonProperty("files")
   private Collection<ConversionRunFile> files;
@@ -36,11 +36,11 @@ public class ConversionRun {
   private String project;
 
   /**
-   * The skill folders that the run was started with. Empty if the run discovers skills
-   * automatically.
+   * The custom skill selection for this run. `EXPLICIT` with no `paths` means the run used no
+   * custom skills.
    */
-  @JsonProperty("skill_paths")
-  private Collection<String> skillPaths;
+  @JsonProperty("skill_selection")
+  private SkillSelection skillSelection;
 
   /** The state of the run. */
   @JsonProperty("state")
@@ -91,13 +91,13 @@ public class ConversionRun {
     return project;
   }
 
-  public ConversionRun setSkillPaths(Collection<String> skillPaths) {
-    this.skillPaths = skillPaths;
+  public ConversionRun setSkillSelection(SkillSelection skillSelection) {
+    this.skillSelection = skillSelection;
     return this;
   }
 
-  public Collection<String> getSkillPaths() {
-    return skillPaths;
+  public SkillSelection getSkillSelection() {
+    return skillSelection;
   }
 
   public ConversionRun setState(ConversionRunState state) {
@@ -119,13 +119,13 @@ public class ConversionRun {
         && Objects.equals(errorCode, that.errorCode)
         && Objects.equals(files, that.files)
         && Objects.equals(project, that.project)
-        && Objects.equals(skillPaths, that.skillPaths)
+        && Objects.equals(skillSelection, that.skillSelection)
         && Objects.equals(state, that.state);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(createTime, endTime, errorCode, files, project, skillPaths, state);
+    return Objects.hash(createTime, endTime, errorCode, files, project, skillSelection, state);
   }
 
   @Override
@@ -136,7 +136,7 @@ public class ConversionRun {
         .add("errorCode", errorCode)
         .add("files", files)
         .add("project", project)
-        .add("skillPaths", skillPaths)
+        .add("skillSelection", skillSelection)
         .add("state", state)
         .toString();
   }

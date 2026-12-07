@@ -17,12 +17,13 @@ public class CreateToolRequest {
    */
   @JsonIgnore private String parent;
 
-  /** */
+  /** The tool to create. */
   @JsonProperty("tool")
   private Tool tool;
 
   /**
-   * The ID to use for the tool, which will become the final component of the tool's resource name.
+   * The ID to use for the tool. It becomes the final component of the tool's resource name. It can
+   * contain letters, digits, underscores, periods and hyphens, and must be 4 to 63 characters long.
    */
   @JsonIgnore
   @QueryParam("tool_id")

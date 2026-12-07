@@ -13,7 +13,7 @@ public class NetworkHealth {
   @JsonProperty("error_message")
   private String errorMessage;
 
-  /** */
+  /** The type of the network validation error. */
   @JsonProperty("error_type")
   private ErrorType errorType;
 

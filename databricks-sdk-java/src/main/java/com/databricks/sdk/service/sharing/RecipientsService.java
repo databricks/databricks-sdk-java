@@ -54,7 +54,10 @@ public interface RecipientsService {
 
   /**
    * Refreshes the specified recipient's delta sharing authentication token with the provided token
-   * info. The caller must be the owner of the recipient.
+   * info. The caller must be the owner of the recipient. Rotation issues a new token with a new
+   * activation URL and is only supported for recipients with the **TOKEN** authentication type.
+   * Rotation fails with **INVALID_PARAMETER_VALUE** when the recipient already has two activated
+   * tokens.
    */
   RecipientInfo rotateToken(RotateRecipientToken rotateRecipientToken);
 

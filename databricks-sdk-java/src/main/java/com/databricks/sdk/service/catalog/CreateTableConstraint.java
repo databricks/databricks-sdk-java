@@ -9,11 +9,13 @@ import java.util.Objects;
 
 @Generated
 public class CreateTableConstraint {
-  /** */
+  /** The constraint to create. Set either `primary_key_constraint` or `foreign_key_constraint`. */
   @JsonProperty("constraint")
   private TableConstraint constraint;
 
-  /** The full name of the table referenced by the constraint. */
+  /**
+   * The full name of the table to declare the constraint on, in the form `catalog.schema.table`.
+   */
   @JsonProperty("full_name_arg")
   private String fullNameArg;
 

@@ -14,8 +14,8 @@ import java.util.Objects;
 @Generated
 public class SourceFileRef {
   /**
-   * The location of the asset that this file was derived from, if any. Used only by
-   * `AddProjectFiles`, and can't be changed after the file is added.
+   * The location of the asset that this file was derived from, if any. Can't be changed after the
+   * file is added.
    */
   @JsonProperty("derived_from")
   private Location derivedFrom;

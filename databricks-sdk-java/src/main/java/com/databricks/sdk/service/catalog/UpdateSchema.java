@@ -50,6 +50,24 @@ public class UpdateSchema {
   @JsonProperty("properties")
   private Map<String, String> properties;
 
+  /**
+   * Secret storage for a schema directly under a catalog. Create returns the resolved storage,
+   * defaulting to managed when omitted. Nested schemas reject this setting and omit it on Create. A
+   * full GetSchema returns the external binding or a recorded explicit MANAGED selection. It omits
+   * an implicit managed default.
+   *
+   * <p>On update, omitting this field preserves the binding. An empty object or
+   * STORAGE_TYPE_UNSPECIFIED without a connection name resets storage to the managed default. To
+   * request managed storage explicitly, set storage_type to STORAGE_TYPE_MANAGED. Switching from
+   * managed to external checks that the schema's secret store is empty. After switching between
+   * external connections, earlier imports can remain visible until reconciliation. Switching to
+   * managed hides imported Unity Catalog entries. Reads can remove those entries, and remaining
+   * entries can prevent switching back. Reimport creates new entries with new IDs, so direct grants
+   * must be reapplied. Values remain in the external secret manager.
+   */
+  @JsonProperty("secret_storage")
+  private SchemaInfoSchemaSecretStorage secretStorage;
+
   public UpdateSchema setComment(String comment) {
     this.comment = comment;
     return this;
@@ -114,6 +132,15 @@ public class UpdateSchema {
     return properties;
   }
 
+  public UpdateSchema setSecretStorage(SchemaInfoSchemaSecretStorage secretStorage) {
+    this.secretStorage = secretStorage;
+    return this;
+  }
+
+  public SchemaInfoSchemaSecretStorage getSecretStorage() {
+    return secretStorage;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -125,7 +152,8 @@ public class UpdateSchema {
         && Objects.equals(fullName, that.fullName)
         && Objects.equals(newName, that.newName)
         && Objects.equals(owner, that.owner)
-        && Objects.equals(properties, that.properties);
+        && Objects.equals(properties, that.properties)
+        && Objects.equals(secretStorage, that.secretStorage);
   }
 
   @Override
@@ -137,7 +165,8 @@ public class UpdateSchema {
         fullName,
         newName,
         owner,
-        properties);
+        properties,
+        secretStorage);
   }
 
   @Override
@@ -150,6 +179,7 @@ public class UpdateSchema {
         .add("newName", newName)
         .add("owner", owner)
         .add("properties", properties)
+        .add("secretStorage", secretStorage)
         .toString();
   }
 }

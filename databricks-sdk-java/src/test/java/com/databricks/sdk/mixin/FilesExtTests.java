@@ -44,6 +44,10 @@ final class FilesExtTests {
 
   static final class Presigned extends FilesExtPresignedTest {}
 
+  static final class UploadApi extends FilesExtUploadApiTest {}
+
+  static final class Download extends FilesExtDownloadTest {}
+
   static final class FakeServer extends FilesExtFakeServerTest {}
 
   static final class Contract extends FilesExtContractTest {}

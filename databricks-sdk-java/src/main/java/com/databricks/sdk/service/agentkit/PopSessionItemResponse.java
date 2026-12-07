@@ -10,7 +10,7 @@ import java.util.Objects;
 /** Response containing the popped item. */
 @Generated
 public class PopSessionItemResponse {
-  /** Removed item, if any. */
+  /** Removed item, if any. Unset when the session has no items. */
   @JsonProperty("item")
   private SessionItem item;
 

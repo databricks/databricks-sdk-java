@@ -10,6 +10,13 @@ import java.util.Objects;
 /** Notifications for the jobs and pipelines that materialize features, one field per trigger. */
 @Generated
 public class MaterializationNotifications {
+  /**
+   * Who to notify when a run takes longer than a threshold. Not supported for streaming
+   * materialized features.
+   */
+  @JsonProperty("on_duration_warning")
+  private MaterializationDurationWarningNotification onDurationWarning;
+
   /** Who to notify when a run fails. */
   @JsonProperty("on_failure")
   private MaterializationFailureNotification onFailure;
@@ -17,6 +24,16 @@ public class MaterializationNotifications {
   /** Who to notify when a run succeeds. */
   @JsonProperty("on_success")
   private MaterializationSuccessNotification onSuccess;
+
+  public MaterializationNotifications setOnDurationWarning(
+      MaterializationDurationWarningNotification onDurationWarning) {
+    this.onDurationWarning = onDurationWarning;
+    return this;
+  }
+
+  public MaterializationDurationWarningNotification getOnDurationWarning() {
+    return onDurationWarning;
+  }
 
   public MaterializationNotifications setOnFailure(MaterializationFailureNotification onFailure) {
     this.onFailure = onFailure;
@@ -41,17 +58,20 @@ public class MaterializationNotifications {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     MaterializationNotifications that = (MaterializationNotifications) o;
-    return Objects.equals(onFailure, that.onFailure) && Objects.equals(onSuccess, that.onSuccess);
+    return Objects.equals(onDurationWarning, that.onDurationWarning)
+        && Objects.equals(onFailure, that.onFailure)
+        && Objects.equals(onSuccess, that.onSuccess);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(onFailure, onSuccess);
+    return Objects.hash(onDurationWarning, onFailure, onSuccess);
   }
 
   @Override
   public String toString() {
     return new ToStringer(MaterializationNotifications.class)
+        .add("onDurationWarning", onDurationWarning)
         .add("onFailure", onFailure)
         .add("onSuccess", onSuccess)
         .toString();

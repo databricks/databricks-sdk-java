@@ -16,8 +16,8 @@ public class CreateOboTokenRequest {
   private String applicationId;
 
   /**
-   * Whether to enable autoscoping for this token. `disable_autoscoping` supersedes this field and
-   * is the one read when both are set.
+   * Deprecated: use `disable_autoscoping` instead. True enables autoscoping for this token (the
+   * inverse of `disable_autoscoping`). When both are set, `disable_autoscoping` is the one read.
    */
   @JsonProperty("autoscope_enabled")
   private Boolean autoscopeEnabled;
@@ -25,6 +25,17 @@ public class CreateOboTokenRequest {
   /** Comment that describes the purpose of the token. */
   @JsonProperty("comment")
   private String comment;
+
+  /**
+   * Whether to opt this token out of autoscoping. When false, the token collects inferred API path
+   * scopes as it is used; when unset, the workspace default applies. Setting `scopes` also disables
+   * autoscoping, whatever this field's value. When `autoscope_enabled` is also set, this field
+   * wins. Applies only in workspaces with the PAT autoscoping preview enabled and to tokens whose
+   * lifetime is at least the scope-collection period; otherwise the field is ignored and the token
+   * is not autoscoped.
+   */
+  @JsonProperty("disable_autoscoping")
+  private Boolean disableAutoscoping;
 
   /** The number of seconds before the token expires. */
   @JsonProperty("lifetime_seconds")
@@ -61,6 +72,15 @@ public class CreateOboTokenRequest {
     return comment;
   }
 
+  public CreateOboTokenRequest setDisableAutoscoping(Boolean disableAutoscoping) {
+    this.disableAutoscoping = disableAutoscoping;
+    return this;
+  }
+
+  public Boolean getDisableAutoscoping() {
+    return disableAutoscoping;
+  }
+
   public CreateOboTokenRequest setLifetimeSeconds(Long lifetimeSeconds) {
     this.lifetimeSeconds = lifetimeSeconds;
     return this;
@@ -87,13 +107,15 @@ public class CreateOboTokenRequest {
     return Objects.equals(applicationId, that.applicationId)
         && Objects.equals(autoscopeEnabled, that.autoscopeEnabled)
         && Objects.equals(comment, that.comment)
+        && Objects.equals(disableAutoscoping, that.disableAutoscoping)
         && Objects.equals(lifetimeSeconds, that.lifetimeSeconds)
         && Objects.equals(scopes, that.scopes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicationId, autoscopeEnabled, comment, lifetimeSeconds, scopes);
+    return Objects.hash(
+        applicationId, autoscopeEnabled, comment, disableAutoscoping, lifetimeSeconds, scopes);
   }
 
   @Override
@@ -102,6 +124,7 @@ public class CreateOboTokenRequest {
         .add("applicationId", applicationId)
         .add("autoscopeEnabled", autoscopeEnabled)
         .add("comment", comment)
+        .add("disableAutoscoping", disableAutoscoping)
         .add("lifetimeSeconds", lifetimeSeconds)
         .add("scopes", scopes)
         .toString();

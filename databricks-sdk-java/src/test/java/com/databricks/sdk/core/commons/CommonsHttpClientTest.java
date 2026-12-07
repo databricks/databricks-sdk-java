@@ -69,6 +69,65 @@ class CommonsHttpClientTest {
     }
   }
 
+  // Test that a request with an InputStream body and a Content-Length header is sent with that
+  // length, the exact bytes and no Transfer-Encoding.
+  @Test
+  public void testInputStreamBodyWithContentLength() throws IOException {
+    for (String name : Arrays.asList("Content-Length", "content-length")) {
+      FixtureServer.FixtureMapping fixture =
+          new FixtureServer.FixtureMapping.Builder()
+              .validatePath("/foo")
+              .validateMethod("PUT")
+              .validateHeadersPresent(
+                  Collections.singletonMap("Content-Length", Collections.singletonList("3")))
+              .validateHeadersAbsent(Collections.singletonList("Transfer-Encoding"))
+              .validateBody("bar")
+              .withResponse("quux", 200)
+              .build();
+      try (FixtureServer fixtures = new FixtureServer().with(fixture)) {
+        HttpClient httpClient = new CommonsHttpClient.Builder().withTimeoutSeconds(30).build();
+        Request in =
+            new Request("PUT", fixtures.getUrl() + "/foo", IOUtils.toInputStream("bar", "UTF-8"))
+                .withHeader(name, "3");
+        Response out = httpClient.execute(in);
+        assertEquals("quux", out.getDebugBody().trim(), name);
+      }
+    }
+  }
+
+  // Test that an InputStream body with a Content-Length that is not a length keeps the behaviour
+  // from before lengths were honoured: HttpCore rejects a request that sets the header itself.
+  @Test
+  public void testInputStreamBodyWithAnInvalidContentLength() throws IOException {
+    for (String value : Arrays.asList("three", "-1", null)) {
+      try (FixtureServer fixtures = new FixtureServer().with("PUT", "/foo", "quux", 200)) {
+        HttpClient httpClient = new CommonsHttpClient.Builder().withTimeoutSeconds(30).build();
+        Request in =
+            new Request("PUT", fixtures.getUrl() + "/foo", IOUtils.toInputStream("bar", "UTF-8"))
+                .withHeader("Content-Length", value);
+        IOException e = assertThrows(IOException.class, () -> httpClient.execute(in), value);
+        assertTrue(
+            String.valueOf(e.getCause()).contains("Content-Length header already present"),
+            value + ": " + e);
+      }
+    }
+  }
+
+  // Test that a String body with a Content-Length header keeps the behaviour from before lengths
+  // were honoured: only a stream body takes its length from the header.
+  @Test
+  public void testStringBodyWithContentLength() throws IOException {
+    try (FixtureServer fixtures = new FixtureServer().with("PUT", "/foo", "quux", 200)) {
+      HttpClient httpClient = new CommonsHttpClient.Builder().withTimeoutSeconds(30).build();
+      Request in =
+          new Request("PUT", fixtures.getUrl() + "/foo", "bar").withHeader("Content-Length", "3");
+      IOException e = assertThrows(IOException.class, () -> httpClient.execute(in));
+      assertTrue(
+          String.valueOf(e.getCause()).contains("Content-Length header already present"),
+          String.valueOf(e));
+    }
+  }
+
   @Test
   public void testNoRedirection() throws IOException {
     FixtureServer.FixtureMapping fixture =

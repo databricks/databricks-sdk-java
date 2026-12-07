@@ -21,6 +21,7 @@ public enum IngestionSourceType {
   NETSUITE,
   ONEDRIVE,
   ORACLE,
+  OUTLOOK,
   POSTGRESQL,
   RABBITMQ,
   SALESFORCE,

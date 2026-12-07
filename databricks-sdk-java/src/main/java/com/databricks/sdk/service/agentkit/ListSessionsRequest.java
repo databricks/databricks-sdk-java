@@ -11,8 +11,8 @@ import java.util.Objects;
 @Generated
 public class ListSessionsRequest {
   /**
-   * Filter expression. Supported fields include `actor_id` and `metadata`; for example, `actor_id =
-   * "support-customer-123"`.
+   * Filter expression. The only supported expression is `actor_id` equality; for example, `actor_id
+   * = "support-customer-123"`.
    */
   @JsonIgnore
   @QueryParam("filter")

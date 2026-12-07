@@ -9,23 +9,23 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * A source file in a migration project, with its latest conversion results. The service sets the
- * conversion results. To accept the converted output, call `ReviewProjectFiles`; to undo that, call
- * `UnreviewProjectFiles`. Neither method changes the conversion results.
+ * A source file in a migration project, with its latest conversion results. To accept the converted
+ * output, call `ReviewProjectFiles`.
  */
 @Generated
 public class ProjectFile {
   /**
-   * Issues that block the conversion. Returned only by `GetProjectFile`, which reads them from the
-   * converted file.
+   * The custom skill files that the conversion read for this file, in the order they were first
+   * read.
    */
+  @JsonProperty("applied_skills")
+  private Collection<AppliedSkill> appliedSkills;
+
+  /** Issues that block the conversion. Returned only by `GetProjectFile`. */
   @JsonProperty("blockers")
   private Collection<String> blockers;
 
-  /**
-   * The changes made during conversion. Returned only by `GetProjectFile`, which reads them from
-   * the converted file.
-   */
+  /** The changes made during conversion. Returned only by `GetProjectFile`. */
   @JsonProperty("changes")
   private Collection<String> changes;
 
@@ -40,7 +40,7 @@ public class ProjectFile {
   @JsonProperty("destination")
   private Location destination;
 
-  /** The kind of the converted file, when recorded. */
+  /** The kind of the converted file. */
   @JsonProperty("destination_kind")
   private DestinationKind destinationKind;
 
@@ -49,8 +49,8 @@ public class ProjectFile {
   private DestinationResource destinationResource;
 
   /**
-   * The error reported for this file, if any. `GetProjectFile` returns the error stored with the
-   * converted file when available, and otherwise the latest error recorded for the project file.
+   * The error reported for this file, if any. `GetProjectFile` returns the error saved with the
+   * converted file when there is one.
    */
   @JsonProperty("error_message")
   private String errorMessage;
@@ -64,15 +64,14 @@ public class ProjectFile {
 
   /**
    * The resource name of the file, in the format `projects/{project_id}/files/{file_id}`. For
-   * example, `projects/123/files/789`. The server assigns `file_id`, an opaque value of at most 63
-   * characters.
+   * example, `projects/123/files/789`. The server assigns `file_id`; treat it as opaque.
    */
   @JsonProperty("name")
   private String name;
 
   /**
    * Informational notes about the conversion that need no decision. Returned only by
-   * `GetProjectFile`, which reads them from the converted file.
+   * `GetProjectFile`.
    */
   @JsonProperty("notes")
   private Collection<String> notes;
@@ -89,11 +88,19 @@ public class ProjectFile {
   private FileStatus status;
 
   /**
-   * Follow-up work (to-do items) identified during conversion. Returned only by `GetProjectFile`,
-   * which reads them from the converted file.
+   * Follow-up work (to-do items) identified during conversion. Returned only by `GetProjectFile`.
    */
   @JsonProperty("todos")
   private Collection<String> todos;
+
+  public ProjectFile setAppliedSkills(Collection<AppliedSkill> appliedSkills) {
+    this.appliedSkills = appliedSkills;
+    return this;
+  }
+
+  public Collection<AppliedSkill> getAppliedSkills() {
+    return appliedSkills;
+  }
 
   public ProjectFile setBlockers(Collection<String> blockers) {
     this.blockers = blockers;
@@ -217,7 +224,8 @@ public class ProjectFile {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     ProjectFile that = (ProjectFile) o;
-    return Objects.equals(blockers, that.blockers)
+    return Objects.equals(appliedSkills, that.appliedSkills)
+        && Objects.equals(blockers, that.blockers)
         && Objects.equals(changes, that.changes)
         && Objects.equals(derivedFrom, that.derivedFrom)
         && Objects.equals(destination, that.destination)
@@ -235,6 +243,7 @@ public class ProjectFile {
   @Override
   public int hashCode() {
     return Objects.hash(
+        appliedSkills,
         blockers,
         changes,
         derivedFrom,
@@ -253,6 +262,7 @@ public class ProjectFile {
   @Override
   public String toString() {
     return new ToStringer(ProjectFile.class)
+        .add("appliedSkills", appliedSkills)
         .add("blockers", blockers)
         .add("changes", changes)
         .add("derivedFrom", derivedFrom)

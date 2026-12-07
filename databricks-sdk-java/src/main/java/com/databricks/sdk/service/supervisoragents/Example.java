@@ -9,24 +9,28 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * An example associated with a Supervisor Agent. Contains a question and guidelines for how the
- * agent should respond.
+ * An example associated with a Supervisor Agent. An example is a sample question with guidelines
+ * for answering it. The agent uses its examples to steer how it answers matching questions.
  */
 @Generated
 public class Example {
-  /** The universally unique identifier (UUID) of the example. */
+  /** The universally unique identifier (UUID) of the example. It is the last segment of `name`. */
   @JsonProperty("example_id")
   private String exampleId;
 
-  /** Guidelines for answering the question. */
+  /** Guidelines for answering the question, such as which tool to use or how to cite sources. */
   @JsonProperty("guidelines")
   private Collection<String> guidelines;
 
-  /** Full resource name: supervisor-agents/{supervisor_agent_id}/examples/{example_id} */
+  /**
+   * The resource name of the example. Format:
+   * supervisor-agents/{supervisor_agent_id}/examples/{example_id} The server assigns the name when
+   * the example is created.
+   */
   @JsonProperty("name")
   private String name;
 
-  /** The example question. */
+  /** The sample question the example teaches the agent to answer. */
   @JsonProperty("question")
   private String question;
 

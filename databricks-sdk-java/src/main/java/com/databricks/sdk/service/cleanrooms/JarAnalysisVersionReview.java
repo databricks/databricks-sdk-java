@@ -9,18 +9,15 @@ import java.util.Objects;
 
 @Generated
 public class JarAnalysisVersionReview {
-  /** Review comment */
+  /** The comment explains the review decision. */
   @JsonProperty("comment")
   private String comment;
 
-  /**
-   * Etag identifying the jar analysis version, with its value being a hash of an
-   * internally-generated UUID
-   */
+  /** The etag identifies the latest JAR analysis version to review. */
   @JsonProperty("etag")
   private String etag;
 
-  /** Review outcome */
+  /** The decision is APPROVED to approve the JAR analysis or REJECTED to reject it. */
   @JsonProperty("review_state")
   private CleanRoomJarAnalysisReviewJarAnalysisReviewState reviewState;
 

@@ -10,7 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class CreateCleanRoomAutoApprovalRuleRequest {
-  /** */
+  /** The rule specifies the author selector and designated runner alias for automatic approvals. */
   @JsonProperty("auto_approval_rule")
   private CleanRoomAutoApprovalRule autoApprovalRule;
 

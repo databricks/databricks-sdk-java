@@ -42,9 +42,9 @@ public class ListManagedMemoryEntriesRequest {
   private String pathPrefix;
 
   /**
-   * Deprecated: the service will ignore this filter. Until then, when set, only entries with this
-   * exact `session_id` are returned, and omitted-session (cross-session) entries are not included.
-   * Ignored when path is set.
+   * Deprecated: ignored where the service ignores `session_id`. Otherwise, when set, only entries
+   * with this exact `session_id` are returned, and omitted-session (cross-session) entries are not
+   * included. Ignored when path is set.
    */
   @JsonIgnore
   @QueryParam("session_id")
