@@ -1315,28 +1315,28 @@
             {
               "groupId": "net.bytebuddy",
               "artifactId": "byte-buddy",
-              "version": "1.12.19",
+              "version": "1.18.17",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "030704139e46f32c38d27060edee9e0676b0a0fff8a8be53461515154ba8a7be",
+              "checksum": "bb78cc9d290d13e27e86fe89fb171521516a33c9822a528c0f151bece5790276",
               "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.12.19/byte-buddy-1.12.19.jar",
-              "selectedVersion": "1.12.19",
+              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar",
+              "selectedVersion": "1.18.17",
               "included": true,
-              "id": "net.bytebuddy:byte-buddy:1.12.19",
+              "id": "net.bytebuddy:byte-buddy:1.18.17",
               "parent": "org.mockito:mockito-core:4.11.0",
               "children": []
             },
             {
               "groupId": "net.bytebuddy",
               "artifactId": "byte-buddy-agent",
-              "version": "1.12.19",
+              "version": "1.18.17",
               "checksumAlgorithm": "SHA-256",
-              "checksum": "3a70240de7cdcde04e7c504c2327d7035b9c25ae0206881e3bf4e6798a273ed8",
+              "checksum": "4d72f491b272f461d9476018aada019fa366ddb07a6feece9340bb5b5ab64bdd",
               "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.12.19/byte-buddy-agent-1.12.19.jar",
-              "selectedVersion": "1.12.19",
+              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar",
+              "selectedVersion": "1.18.17",
               "included": true,
-              "id": "net.bytebuddy:byte-buddy-agent:1.12.19",
+              "id": "net.bytebuddy:byte-buddy-agent:1.18.17",
               "parent": "org.mockito:mockito-core:4.11.0",
               "children": []
             },
@@ -1461,7 +1461,7 @@
     "environment": {
       "osName": "Linux",
       "mavenVersion": "3.9.6",
-      "javaVersion": "21.0.12.1"
+      "javaVersion": "17.0.21.1"
     },
     "config": {
       "includeMavenPlugins": false,
