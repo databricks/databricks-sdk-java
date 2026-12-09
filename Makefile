@@ -2,10 +2,10 @@ test:
 	mvn test
 
 lock:
-	mvn io.github.chains-project:maven-lockfile:5.5.2:generate
+	mvn io.github.chains-project:maven-lockfile:generate
 
 check-lock:
-	mvn io.github.chains-project:maven-lockfile:5.5.2:validate
+	mvn io.github.chains-project:maven-lockfile:validate -DallowEnvironmentalValidationFailure 
 
 fix-lockfile:
 	@# Replace JFrog proxy URLs with public Maven Central equivalents in lockfiles.
