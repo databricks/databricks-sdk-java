@@ -7,6 +7,7 @@ import com.databricks.sdk.support.Generated;
 /** Permission level */
 @Generated
 public enum JobPermissionLevel {
+  CAN_EDIT,
   CAN_MANAGE,
   CAN_MANAGE_RUN,
   CAN_VIEW,

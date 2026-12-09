@@ -10,7 +10,11 @@ import java.util.Objects;
 
 @Generated
 public class DownloadFileRequest {
-  /** A single byte range, such as bytes=0-1023 or bytes=-1024. Equivalent to the Range header. */
+  /**
+   * A single byte range, such as `bytes=0-1023` or `bytes=-1024`. Equivalent to the Range header.
+   * Returns 206 for a partial download, 416 for an unsatisfiable range, or 400 for multiple ranges.
+   * Invalid ranges and ranges for empty files are ignored.
+   */
   @JsonIgnore
   @QueryParam("byte_range")
   private String byteRange;

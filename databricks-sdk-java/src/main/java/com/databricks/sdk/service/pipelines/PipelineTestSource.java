@@ -10,7 +10,7 @@ import java.util.Objects;
 /** A workspace location that holds pipeline tests. */
 @Generated
 public class PipelineTestSource {
-  /** An absolute workspace path to a test file, or to a folder followed by `/**`. */
+  /** An absolute workspace path to a `.py` test file, or to a folder followed by `/**`. */
   @JsonProperty("glob")
   private PathPattern glob;
 

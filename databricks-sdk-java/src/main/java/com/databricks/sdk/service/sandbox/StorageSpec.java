@@ -11,10 +11,9 @@ import java.util.Objects;
 @Generated
 public class StorageSpec {
   /**
-   * Whether sandbox files persist across stop and start. If omitted, the service selects a default
-   * for the workspace and sandbox creator. This setting is fixed when the sandbox is created. When
-   * false, no persistent volume is allocated, and StopSandbox and StartSandbox are unavailable. Use
-   * CreateSandbox and DeleteSandbox for these sandboxes.
+   * Whether the home directory persists when the sandbox stops. Set at creation. See [storage].
+   *
+   * <p>[storage]: https://docs.databricks.com/en/compute/serverless/sandbox#storage
    */
   @JsonProperty("persistence_enabled")
   private Boolean persistenceEnabled;

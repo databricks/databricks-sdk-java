@@ -11,8 +11,9 @@ import java.util.Objects;
 @Generated
 public class ListCommandsRequest {
   /**
-   * Maximum number of commands to return. The server may return fewer. If unspecified, the server
-   * returns all commands.
+   * Maximum number of commands to return. The server may return fewer, even when more commands
+   * remain. If unspecified or 0, the server chooses a default. The server coerces larger values to
+   * its maximum. Must not be negative.
    */
   @JsonIgnore
   @QueryParam("page_size")

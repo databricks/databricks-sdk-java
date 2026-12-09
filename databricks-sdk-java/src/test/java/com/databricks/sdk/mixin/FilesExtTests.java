@@ -48,6 +48,10 @@ final class FilesExtTests {
 
   static final class Download extends FilesExtDownloadTest {}
 
+  static final class DownloadDestination extends FilesExtDownloadDestinationTest {}
+
+  static final class DownloadClients extends FilesExtDownloadClientsTest {}
+
   static final class FakeServer extends FilesExtFakeServerTest {}
 
   static final class Contract extends FilesExtContractTest {}

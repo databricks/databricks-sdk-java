@@ -406,34 +406,16 @@ final class FilesExtEndpoints {
     }
     String scheme = schemeNode.textValue();
     String hostname = hostnameNode.textValue();
+    // Either scheme is used as listed, for every kind and host: the workspace's endpoint list is
+    // the trust root, as it already is for which hosts get the token at all.
     if (!(scheme.equals("http") || scheme.equals("https")) || hostname.isEmpty()) {
-      return null;
-    }
-    // A Files API 3.0 host is reached over the internet with workspace credentials: it needs TLS.
-    if (kind == Kind.FILES_API_V3 && !scheme.equals("https")) {
       return null;
     }
     String baseUrl = scheme + "://" + hostname;
     // Only a bare host and port. Transfers route by the host parsed here, so it must be the host
     // the request reaches, and an address that fails to parse mid-transfer must not get that far.
-    String host = bareHost(baseUrl, hostname);
-    if (host == null) {
+    if (bareHost(baseUrl, hostname) == null) {
       return null;
-    }
-    // Plain HTTP carries workspace credentials in the clear. The workspace host may use it only if
-    // the SDK is configured to reach the workspace that way; another host only for Files API 2.0,
-    // i.e. the in-cluster storage proxy.
-    if (scheme.equals("http")) {
-      URI workspace = URI.create(workspaceHost(config));
-      String workspaceHost =
-          workspace.getHost() == null ? "" : workspace.getHost().toLowerCase(Locale.ROOT);
-      if (host.equals(workspaceHost)) {
-        if (!"http".equalsIgnoreCase(workspace.getScheme())) {
-          return null;
-        }
-      } else if (kind != Kind.FILES_API_V2) {
-        return null;
-      }
     }
     // Mirrors the proto getter: an unset optional bool reads as false.
     JsonNode multipart = entry.path("multipart_upload_supported");

@@ -5,6 +5,7 @@ package com.databricks.sdk.service.oauth2;
 import com.databricks.sdk.support.Generated;
 import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.protobuf.Timestamp;
 import java.util.Objects;
 
 @Generated
@@ -20,9 +21,17 @@ public class CreateCustomAppIntegrationOutput {
   @JsonProperty("client_secret")
   private String clientSecret;
 
+  /** The expiration time of the client secret. If not present, the secret does not expire. */
+  @JsonProperty("client_secret_expire_time")
+  private Timestamp clientSecretExpireTime;
+
   /** Unique integration id for the custom OAuth app */
   @JsonProperty("integration_id")
   private String integrationId;
+
+  /** The principal id of the service principal associated with this OAuth app. */
+  @JsonProperty("principal_id")
+  private Long principalId;
 
   public CreateCustomAppIntegrationOutput setClientId(String clientId) {
     this.clientId = clientId;
@@ -42,6 +51,16 @@ public class CreateCustomAppIntegrationOutput {
     return clientSecret;
   }
 
+  public CreateCustomAppIntegrationOutput setClientSecretExpireTime(
+      Timestamp clientSecretExpireTime) {
+    this.clientSecretExpireTime = clientSecretExpireTime;
+    return this;
+  }
+
+  public Timestamp getClientSecretExpireTime() {
+    return clientSecretExpireTime;
+  }
+
   public CreateCustomAppIntegrationOutput setIntegrationId(String integrationId) {
     this.integrationId = integrationId;
     return this;
@@ -51,6 +70,15 @@ public class CreateCustomAppIntegrationOutput {
     return integrationId;
   }
 
+  public CreateCustomAppIntegrationOutput setPrincipalId(Long principalId) {
+    this.principalId = principalId;
+    return this;
+  }
+
+  public Long getPrincipalId() {
+    return principalId;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -58,12 +86,14 @@ public class CreateCustomAppIntegrationOutput {
     CreateCustomAppIntegrationOutput that = (CreateCustomAppIntegrationOutput) o;
     return Objects.equals(clientId, that.clientId)
         && Objects.equals(clientSecret, that.clientSecret)
-        && Objects.equals(integrationId, that.integrationId);
+        && Objects.equals(clientSecretExpireTime, that.clientSecretExpireTime)
+        && Objects.equals(integrationId, that.integrationId)
+        && Objects.equals(principalId, that.principalId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, clientSecret, integrationId);
+    return Objects.hash(clientId, clientSecret, clientSecretExpireTime, integrationId, principalId);
   }
 
   @Override
@@ -71,7 +101,9 @@ public class CreateCustomAppIntegrationOutput {
     return new ToStringer(CreateCustomAppIntegrationOutput.class)
         .add("clientId", clientId)
         .add("clientSecret", clientSecret)
+        .add("clientSecretExpireTime", clientSecretExpireTime)
         .add("integrationId", integrationId)
+        .add("principalId", principalId)
         .toString();
   }
 }

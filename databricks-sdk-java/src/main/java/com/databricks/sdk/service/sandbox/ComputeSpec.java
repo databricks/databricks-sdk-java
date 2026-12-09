@@ -11,11 +11,9 @@ import java.util.Objects;
 @Generated
 public class ComputeSpec {
   /**
-   * Requested vCPUs, for example 8. If this is unset and memory_mib is set, the sandbox gets one
-   * vCPU per 4096 MiB. Currently, CPU must be a whole number and CPU and memory must match a
-   * supported regional configuration at this ratio. Supported only for Lakebox MicroVM sandboxes.
-   * Cannot be combined with sandbox_size. Both fields are create-only. Reads return both resolved
-   * values for explicitly sized sandboxes.
+   * Number of vCPUs, set at creation. See [compute sizes].
+   *
+   * <p>[compute sizes]: https://docs.databricks.com/en/compute/serverless/sandbox#compute-size
    */
   @JsonProperty("cpu")
   private Double cpu;
@@ -29,8 +27,9 @@ public class ComputeSpec {
   private Duration inactivityTimeout;
 
   /**
-   * Requested memory in MiB. If this is unset and cpu is set, the sandbox gets 4096 MiB per vCPU.
-   * The same restrictions apply as for cpu.
+   * Memory in MiB, set at creation. See [compute sizes].
+   *
+   * <p>[compute sizes]: https://docs.databricks.com/en/compute/serverless/sandbox#compute-size
    */
   @JsonProperty("memory_mib")
   private Long memoryMib;

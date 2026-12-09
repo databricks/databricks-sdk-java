@@ -30,9 +30,8 @@ public class ExecuteCommandSyncRequest {
   private Map<String, String> envs;
 
   /**
-   * Maximum time to wait for the command to finish. When it elapses the command is terminated and
-   * the response carries status `TIMED_OUT`. The server applies a default when unset and clamps to
-   * an upper bound; negative or otherwise invalid durations are rejected with `INVALID_ARGUMENT`.
+   * Maximum time to wait for the command to finish; expiration returns TIMED_OUT. Zero, negative or
+   * invalid durations are rejected with INVALID_ARGUMENT.
    */
   @JsonProperty("execution_timeout")
   private Duration executionTimeout;

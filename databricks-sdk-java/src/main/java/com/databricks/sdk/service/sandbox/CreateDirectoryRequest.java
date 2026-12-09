@@ -14,7 +14,10 @@ public class CreateDirectoryRequest {
   /** */
   @JsonIgnore private String parent;
 
-  /** Defaults to true, which also succeeds when the directory already exists. */
+  /**
+   * Whether to create missing parent directories. Defaults to true. When true, succeeds if the
+   * directory already exists.
+   */
   @JsonProperty("parents")
   private Boolean parents;
 

@@ -7,6 +7,7 @@ import com.databricks.sdk.support.Generated;
 /** Permission level */
 @Generated
 public enum PipelinePermissionLevel {
+  CAN_EDIT,
   CAN_MANAGE,
   CAN_RUN,
   CAN_VIEW,

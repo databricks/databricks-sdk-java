@@ -11,8 +11,9 @@ import java.util.Objects;
 @Generated
 public class NetworkSpec {
   /**
-   * Whether the sandbox can reach the public internet. Defaults to true. Control-plane,
-   * PrivateLink, and workspace/UC/Delta-shared storage stay reachable either way.
+   * Whether the sandbox can access the public internet. Defaults to true. See [networking].
+   *
+   * <p>[networking]: https://docs.databricks.com/en/compute/serverless/sandbox#networking
    */
   @JsonProperty("internet_access")
   private Boolean internetAccess;

@@ -22,14 +22,6 @@ public class SawtoothWindow {
   private Duration delay;
 
   /**
-   * How often the batch-computed part of the window refreshes. The served window covers between
-   * window_duration - step and window_duration of data. Must be one of 1h, 2h, 3h, 4h, 6h, 8h, 12h
-   * or 24h, and window_duration must be more than twice the step. Defaults to 24h.
-   */
-  @JsonProperty("step")
-  private Duration step;
-
-  /**
    * The duration of the window. Must be positive and span more than twice the step (two days at the
    * default 24h step) when set, so that both the batch (N-1 day) and stale-path (N-2 day) partial
    * aggregates are well defined. The duration need not be a whole number of days (e.g. 3 days 15
@@ -47,15 +39,6 @@ public class SawtoothWindow {
     return delay;
   }
 
-  public SawtoothWindow setStep(Duration step) {
-    this.step = step;
-    return this;
-  }
-
-  public Duration getStep() {
-    return step;
-  }
-
   public SawtoothWindow setWindowDuration(Duration windowDuration) {
     this.windowDuration = windowDuration;
     return this;
@@ -70,21 +53,18 @@ public class SawtoothWindow {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     SawtoothWindow that = (SawtoothWindow) o;
-    return Objects.equals(delay, that.delay)
-        && Objects.equals(step, that.step)
-        && Objects.equals(windowDuration, that.windowDuration);
+    return Objects.equals(delay, that.delay) && Objects.equals(windowDuration, that.windowDuration);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(delay, step, windowDuration);
+    return Objects.hash(delay, windowDuration);
   }
 
   @Override
   public String toString() {
     return new ToStringer(SawtoothWindow.class)
         .add("delay", delay)
-        .add("step", step)
         .add("windowDuration", windowDuration)
         .toString();
   }

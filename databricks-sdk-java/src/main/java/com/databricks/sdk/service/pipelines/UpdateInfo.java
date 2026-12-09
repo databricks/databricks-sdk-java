@@ -77,7 +77,7 @@ public class UpdateInfo {
   @JsonProperty("state")
   private UpdateInfoState state;
 
-  /** If true, this update is a test-only update. Absent for other updates. */
+  /** If true, this update is a test-only update. False or absent for other updates. */
   @JsonProperty("test_only")
   private Boolean testOnly;
 

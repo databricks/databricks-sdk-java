@@ -29,7 +29,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -112,13 +111,13 @@ public class FilesExtEndpointsTest {
             body(Arrays.asList(IO_OFFLOAD_WS, FILES_V3, FILES_V2_WORKSPACE)),
             Arrays.asList(PARSED_IO_OFFLOAD_WS, PARSED_FILES_V3, PARSED_FILES_V2_WORKSPACE)),
         Arguments.of(
-            // Presigned URLs are coordinated by the workspace; plain HTTP to another host would
-            // expose credentials.
-            "IO_OFFLOAD over plain HTTP to another host is skipped",
+            // The server's list is the trust root, so its scheme is used as listed for every kind.
+            "IO_OFFLOAD over plain HTTP to another host is kept",
             body(Arrays.asList(with(IO_OFFLOAD_WS, "scheme", "http"), FILES_V2_WORKSPACE)),
-            Collections.singletonList(PARSED_FILES_V2_WORKSPACE)),
+            Arrays.asList(
+                new FilesExtEndpoint(Kind.IO_OFFLOAD, "http://ws.example.com", true),
+                PARSED_FILES_V2_WORKSPACE)),
         Arguments.of(
-            // The SDK reaches this workspace over plain HTTP, so its own host may use it too.
             "IO_OFFLOAD over plain HTTP to a plain-HTTP workspace's host is kept",
             body(
                 Arrays.asList(
@@ -128,10 +127,16 @@ public class FilesExtEndpointsTest {
                 new FilesExtEndpoint(Kind.IO_OFFLOAD, HOST, true),
                 new FilesExtEndpoint(Kind.IO_OFFLOAD, "http://LOCALHOST", true))),
         Arguments.of(
-            // Workspace credentials go to a Files API 3.0 host, so it must use TLS.
-            "Files API 3.0 over plain HTTP is skipped",
+            "Files API 3.0 over plain HTTP to another host is kept",
             body(Arrays.asList(with(FILES_V3, "scheme", "http"), FILES_V2_WORKSPACE)),
-            Collections.singletonList(PARSED_FILES_V2_WORKSPACE)),
+            Arrays.asList(
+                new FilesExtEndpoint(
+                    Kind.FILES_API_V3, "http://123.storage.us-west-2.example.com", true),
+                PARSED_FILES_V2_WORKSPACE)),
+        Arguments.of(
+            "Files API 3.0 over plain HTTP to a plain-HTTP workspace's host is kept",
+            body(Collections.singletonList(entry("FILES_API", "3.0", "http", "localhost", true))),
+            Collections.singletonList(new FilesExtEndpoint(Kind.FILES_API_V3, HOST, true))),
         Arguments.of(
             "unknown and unspecified api values are skipped",
             body(
@@ -431,9 +436,8 @@ public class FilesExtEndpointsTest {
   }
 
   @Test
-  void plainHttpToATlsWorkspace_isSkipped() {
-    // Workspace credentials must not leave over plain HTTP when the SDK reaches the workspace
-    // over TLS.
+  void plainHttpToATlsWorkspace_isKept() {
+    // The scheme is used as listed even when the SDK reaches the workspace over TLS.
     server.plan(
         with(FILES_V2_WORKSPACE, "scheme", "http"),
         with(IO_OFFLOAD_WS, "scheme", "http"),
@@ -442,7 +446,12 @@ public class FilesExtEndpointsTest {
         new FilesExtEndpoints(
             config("https://ws.example.com"), true, clock, FilesExtEndpoints.RESOLVE_TIMEOUT);
 
-    assertEquals(Collections.singletonList(PARSED_FILES_V2_WORKSPACE), endpoints.resolve());
+    assertEquals(
+        Arrays.asList(
+            new FilesExtEndpoint(Kind.FILES_API_V2, "http://ws.example.com", false),
+            new FilesExtEndpoint(Kind.IO_OFFLOAD, "http://ws.example.com", true),
+            PARSED_FILES_V2_WORKSPACE),
+        endpoints.resolve());
   }
 
   static Stream<Arguments> malformedAddresses() {
@@ -563,7 +572,7 @@ public class FilesExtEndpointsTest {
   }
 
   @Test
-  void randomHostnames_giveOnlyBareOriginsAndNeverPlainHttpToAnotherHost() {
+  void randomHostnames_giveOnlyBareOrigins() {
     // A property test over random addresses. The seed is fixed so a failure reproduces.
     Random random = new Random(20261112);
     String alphabet = "abcz019.-:[]@/?#%\\_* \u00fc\uff45\u00a0";
@@ -571,6 +580,7 @@ public class FilesExtEndpointsTest {
     Pattern bareOrigin =
         Pattern.compile("^https?://(\\[[0-9a-fA-F:.%]+\\]|[A-Za-z0-9.-]+)(:[0-9]{0,5})?$");
     int checked = 0;
+    Set<String> kindsAndSchemes = new HashSet<>();
     for (int batch = 0; batch < 100; batch++) {
       List<Object> entries = new ArrayList<>();
       for (int i = 0; i < 200; i++) {
@@ -598,25 +608,18 @@ public class FilesExtEndpointsTest {
       for (FilesExtEndpoint endpoint : resolved) {
         checked++;
         String url = endpoint.baseUrl();
+        kindsAndSchemes.add(endpoint.kind() + " " + url.substring(0, url.indexOf(':')));
         assertTrue(bareOrigin.matcher(url).matches(), "not a bare origin: " + url);
         Matcher port = Pattern.compile(":([0-9]+)$").matcher(url);
         if (port.find() && !url.endsWith("]")) {
           assertTrue(Integer.parseInt(port.group(1)) <= 65535, "port out of range: " + url);
         }
-        if (url.startsWith("http://")) {
-          boolean workspace =
-              url.equals(HOST) || url.toLowerCase(Locale.ROOT).startsWith(HOST + ":");
-          assertTrue(
-              workspace || endpoint.kind() == Kind.FILES_API_V2,
-              "plain http to a non-workspace host for " + endpoint);
-        }
-        if (endpoint.kind() == Kind.FILES_API_V3) {
-          assertTrue(url.startsWith("https://"), "Files API 3.0 without TLS: " + endpoint);
-        }
       }
     }
     // Otherwise the properties above were never checked.
     assertTrue(checked > 200, "only " + checked + " random addresses were accepted");
+    // Every kind is used over either scheme, on whatever host the server lists.
+    assertEquals(6, kindsAndSchemes.size(), "kinds and schemes accepted: " + kindsAndSchemes);
     System.out.println("random addresses accepted and checked: " + checked);
   }
 

@@ -83,10 +83,12 @@ public class StartUpdate {
 
   /**
    * If true, this is a test-only update: it runs the pipeline's tests and does not update the
-   * pipeline's datasets. A failing test does not stop the other tests. The update is `COMPLETED` if
-   * at least one test runs and no test fails or errors. Otherwise the update is `FAILED`, including
-   * when no tests are found. Cannot be combined with `validate_only`, `explore_only`, or
-   * `rewind_spec`.
+   * pipeline's datasets. Requires a triggered pipeline with `testing.sources` declared. A failing
+   * test does not stop the other tests. The update is `COMPLETED` if at least one test is collected
+   * and no test fails or errors (skipped tests count as collected). Otherwise the update is
+   * `FAILED`, including when no tests are collected. Cannot be combined with `full_refresh`,
+   * `refresh_selection`, `full_refresh_selection`, `validate_only`, or `explore_only`. Use
+   * `test_options.test_selection` to select tests rather than pipeline tables.
    */
   @JsonProperty("test_only")
   private Boolean testOnly;

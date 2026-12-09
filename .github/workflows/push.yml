@@ -13,8 +13,8 @@ permissions:
 jobs:
   fmt:
     runs-on:
-      group: databricks-protected-runner-group
-      labels: linux-ubuntu-latest
+      group: databricks-ghec-untrusted-runner-group
+      labels: linux-ubuntu-latest-untrusted-2core-8gb
 
     steps:
       - name: Checkout
@@ -39,8 +39,8 @@ jobs:
         include:
           - os: ubuntu-latest
             runner:
-              group: databricks-protected-runner-group
-              labels: linux-ubuntu-latest
+              group: databricks-ghec-untrusted-runner-group
+              labels: linux-ubuntu-latest-untrusted-2core-8gb
           - os: macos-latest
             runner: macos-latest
 
@@ -60,8 +60,8 @@ jobs:
 
   check-lock:
     runs-on:
-      group: databricks-protected-runner-group
-      labels: linux-ubuntu-latest
+      group: databricks-ghec-untrusted-runner-group
+      labels: linux-ubuntu-latest-untrusted-2core-8gb
 
     steps:
       - name: Checkout

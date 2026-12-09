@@ -10,10 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class ListProjectFilesRequest {
-  /**
-   * The maximum number of files to return, at most 500. If omitted, zero, or negative, the server
-   * chooses.
-   */
+  /** The maximum number of files to return. Defaults to 500 if omitted, zero, or negative. */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;

@@ -9,10 +9,7 @@ import com.google.protobuf.Timestamp;
 import java.util.Objects;
 
 /**
- * An isolated, pre-configured, low-latency Serverless compute environment for running code. Create
- * a sandbox, wait until its state is `SANDBOX_STATE_RUNNING`, then run commands in it with
- * ExecuteCommandSync. The data in its home directory persists across stop and start and is removed
- * when the sandbox is deleted. See [Databricks Sandbox].
+ * An isolated environment for running code. See [Databricks Sandbox].
  *
  * <p>[Databricks Sandbox]: https://docs.databricks.com/en/compute/serverless/sandbox
  */

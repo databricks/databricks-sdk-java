@@ -12,10 +12,12 @@ import java.util.Objects;
 @Generated
 public class PipelineTestEnvironment {
   /**
-   * A list of files that declare the packages the tests need: a project folder, a requirements
-   * file, or a wheel, in the workspace or a UC volume. A project folder can take `--editable` and
-   * an extra, for example `--editable /Workspace/Users/someone@example.com/orders[test]`. Package
-   * names, such as `faker==33.0`, and URLs are rejected.
+   * A list of files that declare the packages the tests need, each an absolute path that starts
+   * with `/Workspace/` or `/Volumes/`: a project folder, a wheel, or a requirements file after
+   * `-r`, for example `-r /Workspace/Users/someone@example.com/orders/requirements-test.txt`. A
+   * project folder can take `--editable` and an extra, for example `--editable
+   * /Workspace/Users/someone@example.com/orders[test]`. Package names, such as `faker==33.0`, URLs,
+   * and other pip options are rejected.
    */
   @JsonProperty("dependencies")
   private Collection<String> dependencies;
