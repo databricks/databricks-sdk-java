@@ -2,1461 +2,2745 @@
   "artifactId": "databricks-sdk-java",
   "groupId": "com.databricks",
   "version": "0.190.0",
-  "lockFileVersion": 1,
+  "pom": {
+    "artifact": "pkg:maven/com.databricks/databricks-sdk-java@0.190.0?type=pom",
+    "relativePath": "pom.xml",
+    "parent": {
+      "artifact": "pkg:maven/com.databricks/databricks-sdk-parent@0.190.0?type=pom",
+      "relativePath": "../pom.xml"
+    },
+    "boms": [
+      {
+        "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+      }
+    ]
+  },
+  "lockFileVersion": 2,
   "dependencies": [
     {
+      "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+      "scope": "provided",
+      "parentPom": {
+        "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+        }
+      },
+      "selectedVersion": "2.22",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.3",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+            }
+          }
+        },
+        "boms": [
+          {
+            "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "2.22.3",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+            }
+          },
+          "selectedVersion": "2.22",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": true,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-guava@2.22.3",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatypes-collections@2.22.3?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+              }
+            }
+          },
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+            }
+          ]
+        }
+      },
+      "selectedVersion": "2.22.3",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+            }
+          },
+          "selectedVersion": "2.22",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.guava/guava@25.1-jre",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.guava/guava-parent@25.1-jre?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.sonatype.oss/oss-parent@9?type=pom"
+            }
+          },
+          "selectedVersion": "33.6.0-jre",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.22.3",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.fasterxml.jackson.module/jackson-modules-java8@2.22.3?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+              }
+            }
+          },
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+            }
+          ]
+        }
+      },
+      "selectedVersion": "2.22.3",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.3",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.fasterxml.jackson.module/jackson-modules-java8@2.22.3?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+              }
+            }
+          },
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+            }
+          ]
+        }
+      },
+      "selectedVersion": "2.22.3",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+            }
+          },
+          "selectedVersion": "2.22",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.3",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.fasterxml/oss-parent@79?type=pom"
+                }
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.3",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.google.auth/google-auth-library-oauth2-http@1.54.0",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.google.auth/google-auth-library-parent@1.54.0?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/com.google.cloud/google-cloud-shared-config@1.17.0?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom"
+          }
+        },
+        "boms": [
+          {
+            "artifact": "pkg:maven/com.google.guava/guava-bom@33.6.0-jre?type=pom"
+          },
+          {
+            "artifact": "pkg:maven/com.google.http-client/google-http-client-bom@2.2.0?type=pom"
+          },
+          {
+            "artifact": "pkg:maven/com.google.protobuf/protobuf-bom@4.33.6?type=pom"
+          },
+          {
+            "artifact": "pkg:maven/org.junit/junit-bom@5.11.4?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "1.54.0",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.google.api/api-common@2.70.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.api/gapic-generator-java-pom-parent@2.79.0?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.google.cloud/google-cloud-shared-config@1.23.0?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.23.0?type=pom"
+              }
+            }
+          },
+          "selectedVersion": "2.70.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.auto.value/auto-value-parent@1.11.0?type=pom"
+              },
+              "selectedVersion": "1.11.1",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+              },
+              "selectedVersion": "3.0.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.50.0?type=pom"
+              },
+              "selectedVersion": "2.50.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.guava/guava@33.6.0-jre",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.guava/guava-parent@33.6.0-jre?type=pom"
+              },
+              "selectedVersion": "33.6.0-jre",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.auth/google-auth-library-credentials@1.54.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.auth/google-auth-library-parent@1.54.0?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.google.cloud/google-cloud-shared-config@1.17.0?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom"
+              }
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/com.google.guava/guava-bom@33.6.0-jre?type=pom"
+              },
+              {
+                "artifact": "pkg:maven/com.google.http-client/google-http-client-bom@2.2.0?type=pom"
+              },
+              {
+                "artifact": "pkg:maven/com.google.protobuf/protobuf-bom@4.33.6?type=pom"
+              },
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.11.4?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "1.54.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/org.jspecify/jspecify@1.0.0",
+              "scope": "compile",
+              "selectedVersion": "1.0.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.auto.value/auto-value-parent@1.11.0?type=pom"
+          },
+          "selectedVersion": "1.11.1",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+          },
+          "selectedVersion": "3.0.2",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.code.gson/gson@2.14.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.code.gson/gson-parent@2.14.0?type=pom"
+          },
+          "selectedVersion": "2.14.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.48.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.48.0?type=pom"
+              },
+              "selectedVersion": "2.50.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.50.0?type=pom"
+          },
+          "selectedVersion": "2.50.0",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.guava/guava@33.6.0-jre",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.guava/guava-parent@33.6.0-jre?type=pom"
+          },
+          "selectedVersion": "33.6.0-jre",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.47.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.47.0?type=pom"
+              },
+              "selectedVersion": "2.50.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.guava/guava-parent@33.4.0-android?type=pom"
+              },
+              "selectedVersion": "1.0.3",
+              "included": true,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.guava/guava-parent@26.0-android?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/org.sonatype.oss/oss-parent@9?type=pom"
+                }
+              },
+              "selectedVersion": "9999.0-empty-to-avoid-conflict-with-guava",
+              "included": true,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+              "scope": "compile",
+              "selectedVersion": "2.8",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.jspecify/jspecify@1.0.0",
+              "scope": "compile",
+              "selectedVersion": "1.0.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.http-client/google-http-client@2.2.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.http-client/google-http-client-parent@2.2.0?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom"
+            }
+          },
+          "selectedVersion": "2.2.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+              },
+              "selectedVersion": "3.0.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.36.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.36.0?type=pom"
+              },
+              "selectedVersion": "2.50.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.guava/guava@33.4.8-android",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.guava/guava-parent@33.4.8-android?type=pom"
+              },
+              "selectedVersion": "33.6.0-jre",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+              "scope": "compile",
+              "selectedVersion": "2.8",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/io.grpc/grpc-context@1.70.0",
+              "scope": "compile",
+              "selectedVersion": "1.70.0",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/io.grpc/grpc-api@1.70.0",
+                  "scope": "runtime",
+                  "selectedVersion": "1.70.0",
+                  "included": true,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/io.opencensus/opencensus-api@0.31.1",
+              "scope": "compile",
+              "selectedVersion": "0.31.1",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/io.grpc/grpc-context@1.27.2",
+                  "scope": "compile",
+                  "selectedVersion": "1.70.0",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/io.opencensus/opencensus-contrib-http-util@0.31.1",
+              "scope": "compile",
+              "selectedVersion": "0.31.1",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/com.google.guava/guava@29.0-android",
+                  "scope": "compile",
+                  "parentPom": {
+                    "artifact": "pkg:maven/com.google.guava/guava-parent@29.0-android?type=pom"
+                  },
+                  "selectedVersion": "33.6.0-jre",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                },
+                {
+                  "artifact": "pkg:maven/io.opencensus/opencensus-api@0.31.1",
+                  "scope": "compile",
+                  "selectedVersion": "0.31.1",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-client@4.5.14?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-parent@11?type=pom",
+                  "parent": {
+                    "artifact": "pkg:maven/org.apache/apache@21?type=pom"
+                  }
+                }
+              },
+              "selectedVersion": "4.5.14",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-core@4.4.16?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-parent@11?type=pom",
+                  "parent": {
+                    "artifact": "pkg:maven/org.apache/apache@21?type=pom"
+                  }
+                }
+              },
+              "selectedVersion": "4.4.16",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.http-client/google-http-client-gson@2.2.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.http-client/google-http-client-parent@2.2.0?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom"
+            }
+          },
+          "selectedVersion": "2.2.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/com.google.code.gson/gson@2.11.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.code.gson/gson-parent@2.11.0?type=pom"
+              },
+              "selectedVersion": "2.14.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/com.google.http-client/google-http-client@2.2.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/com.google.http-client/google-http-client-parent@2.2.0?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom"
+                }
+              },
+              "selectedVersion": "2.2.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.jspecify/jspecify@1.0.0",
+          "scope": "compile",
+          "selectedVersion": "1.0.0",
+          "included": true,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.google.auto.value/auto-value@1.11.1",
+      "scope": "provided",
+      "parentPom": {
+        "artifact": "pkg:maven/com.google.auto.value/auto-value-parent@1.11.1?type=pom"
+      },
+      "selectedVersion": "1.11.1",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.1",
+      "scope": "provided",
+      "parentPom": {
+        "artifact": "pkg:maven/com.google.auto.value/auto-value-parent@1.11.1?type=pom"
+      },
+      "selectedVersion": "1.11.1",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.google.protobuf/protobuf-java@3.25.9",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.google.protobuf/protobuf-parent@3.25.9?type=pom",
+        "boms": [
+          {
+            "artifact": "pkg:maven/com.google.protobuf/protobuf-bom@3.25.9?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "3.25.9",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/com.google.protobuf/protobuf-java-util@3.25.9",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/com.google.protobuf/protobuf-parent@3.25.9?type=pom",
+        "boms": [
+          {
+            "artifact": "pkg:maven/com.google.protobuf/protobuf-bom@3.25.9?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "3.25.9",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+          },
+          "selectedVersion": "3.0.2",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.code.gson/gson@2.8.9",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.code.gson/gson-parent@2.8.9?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom"
+            }
+          },
+          "selectedVersion": "2.14.0",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.errorprone/error_prone_annotations@2.18.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.errorprone/error_prone_parent@2.18.0?type=pom"
+          },
+          "selectedVersion": "2.50.0",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.guava/guava@32.0.1-jre",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.guava/guava-parent@32.0.1-jre?type=pom"
+          },
+          "selectedVersion": "33.6.0-jre",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.j2objc/j2objc-annotations@2.8",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.sonatype.oss/oss-parent@9?type=pom"
+          },
+          "selectedVersion": "2.8",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/com.google.protobuf/protobuf-java@3.25.9",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/com.google.protobuf/protobuf-parent@3.25.9?type=pom",
+            "boms": [
+              {
+                "artifact": "pkg:maven/com.google.protobuf/protobuf-bom@3.25.9?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "3.25.9",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/commons-io/commons-io@2.22.0",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/org.apache.commons/commons-parent@98?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/org.apache/apache@37?type=pom"
+        },
+        "boms": [
+          {
+            "artifact": "pkg:maven/org.junit/junit-bom@5.14.2?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "2.22.0",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.apache.commons/commons-configuration2@2.15.1",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/org.apache.commons/commons-parent@100?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/org.apache/apache@38?type=pom"
+        },
+        "boms": [
+          {
+            "artifact": "pkg:maven/org.junit/junit-bom@5.14.3?type=pom"
+          },
+          {
+            "artifact": "pkg:maven/org.mockito/mockito-bom@4.11.0?type=pom"
+          }
+        ]
+      },
+      "selectedVersion": "2.15.1",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/commons-io/commons-io@2.22.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@98?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@37?type=pom"
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.2?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "2.22.0",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/commons-logging/commons-logging@1.3.6",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@97?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@37?type=pom"
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.2?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "1.3.6",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.apache.commons/commons-lang3@3.20.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@92?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@35?type=pom"
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.13.4?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "3.20.0",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.apache.commons/commons-text@1.15.0",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@93?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@35?type=pom"
+            },
+            "boms": [
+              {
+                "artifact": "pkg:maven/org.junit/junit-bom@5.14.1?type=pom"
+              }
+            ]
+          },
+          "selectedVersion": "1.15.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/org.apache.commons/commons-lang3@3.20.0",
+              "scope": "compile",
+              "parentPom": {
+                "artifact": "pkg:maven/org.apache.commons/commons-parent@92?type=pom",
+                "parent": {
+                  "artifact": "pkg:maven/org.apache/apache@35?type=pom"
+                },
+                "boms": [
+                  {
+                    "artifact": "pkg:maven/org.junit/junit-bom@5.13.4?type=pom"
+                  }
+                ]
+              },
+              "selectedVersion": "3.20.0",
+              "included": false,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-client@4.5.14?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-parent@11?type=pom",
+          "parent": {
+            "artifact": "pkg:maven/org.apache/apache@21?type=pom"
+          }
+        }
+      },
+      "selectedVersion": "4.5.14",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/commons-codec/commons-codec@1.11",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@42?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@18?type=pom"
+            }
+          },
+          "selectedVersion": "1.11",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/commons-logging/commons-logging@1.2",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.commons/commons-parent@34?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache/apache@13?type=pom"
+            }
+          },
+          "selectedVersion": "1.3.6",
+          "included": false,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16",
+          "scope": "compile",
+          "parentPom": {
+            "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-core@4.4.16?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.apache.httpcomponents/httpcomponents-parent@11?type=pom",
+              "parent": {
+                "artifact": "pkg:maven/org.apache/apache@21?type=pom"
+              }
+            }
+          },
+          "selectedVersion": "4.4.16",
+          "included": true,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.json/json@20260814",
+      "scope": "compile",
+      "selectedVersion": "20260814",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter@5.14.4",
+      "scope": "test",
+      "selectedVersion": "5.14.4",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.14.4",
+          "scope": "test",
+          "selectedVersion": "5.14.4",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2",
+              "scope": "test",
+              "selectedVersion": "1.1.2",
+              "included": true,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.junit.platform/junit-platform-commons@1.14.4",
+              "scope": "test",
+              "selectedVersion": "1.14.4",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2",
+                  "scope": "test",
+                  "selectedVersion": "1.1.2",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": [
+                {
+                  "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+                }
+              ]
+            },
+            {
+              "artifact": "pkg:maven/org.opentest4j/opentest4j@1.3.0",
+              "scope": "test",
+              "selectedVersion": "1.3.0",
+              "included": true,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+            }
+          ]
+        },
+        {
+          "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-engine@5.14.4",
+          "scope": "test",
+          "selectedVersion": "5.14.4",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2",
+              "scope": "test",
+              "selectedVersion": "1.1.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.14.4",
+              "scope": "test",
+              "selectedVersion": "5.14.4",
+              "included": false,
+              "children": [],
+              "boms": [
+                {
+                  "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+                }
+              ]
+            },
+            {
+              "artifact": "pkg:maven/org.junit.platform/junit-platform-engine@1.14.4",
+              "scope": "test",
+              "selectedVersion": "1.14.4",
+              "included": true,
+              "children": [
+                {
+                  "artifact": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2",
+                  "scope": "test",
+                  "selectedVersion": "1.1.2",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                },
+                {
+                  "artifact": "pkg:maven/org.junit.platform/junit-platform-commons@1.14.4",
+                  "scope": "test",
+                  "selectedVersion": "1.14.4",
+                  "included": false,
+                  "children": [],
+                  "boms": [
+                    {
+                      "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+                    }
+                  ]
+                },
+                {
+                  "artifact": "pkg:maven/org.opentest4j/opentest4j@1.3.0",
+                  "scope": "test",
+                  "selectedVersion": "1.3.0",
+                  "included": false,
+                  "children": [],
+                  "boms": []
+                }
+              ],
+              "boms": [
+                {
+                  "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+                }
+              ]
+            }
+          ],
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+            }
+          ]
+        },
+        {
+          "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-params@5.14.4",
+          "scope": "test",
+          "selectedVersion": "5.14.4",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/org.apiguardian/apiguardian-api@1.1.2",
+              "scope": "test",
+              "selectedVersion": "1.1.2",
+              "included": false,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.14.4",
+              "scope": "test",
+              "selectedVersion": "5.14.4",
+              "included": false,
+              "children": [],
+              "boms": [
+                {
+                  "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+                }
+              ]
+            }
+          ],
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+            }
+          ]
+        }
+      ],
+      "boms": [
+        {
+          "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+        }
+      ]
+    },
+    {
+      "artifact": "pkg:maven/org.mockito/mockito-inline@4.11.0",
+      "scope": "test",
+      "selectedVersion": "4.11.0",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/org.mockito/mockito-core@4.11.0",
+          "scope": "test",
+          "selectedVersion": "4.11.0",
+          "included": true,
+          "children": [
+            {
+              "artifact": "pkg:maven/net.bytebuddy/byte-buddy@1.12.19",
+              "scope": "test",
+              "parentPom": {
+                "artifact": "pkg:maven/net.bytebuddy/byte-buddy-parent@1.12.19?type=pom"
+              },
+              "selectedVersion": "1.12.19",
+              "included": true,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/net.bytebuddy/byte-buddy-agent@1.12.19",
+              "scope": "test",
+              "parentPom": {
+                "artifact": "pkg:maven/net.bytebuddy/byte-buddy-parent@1.12.19?type=pom"
+              },
+              "selectedVersion": "1.12.19",
+              "included": true,
+              "children": [],
+              "boms": []
+            },
+            {
+              "artifact": "pkg:maven/org.objenesis/objenesis@3.3",
+              "scope": "test",
+              "parentPom": {
+                "artifact": "pkg:maven/org.objenesis/objenesis-parent@3.3?type=pom"
+              },
+              "selectedVersion": "3.3",
+              "included": true,
+              "children": [],
+              "boms": []
+            }
+          ],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.mockito/mockito-junit-jupiter@4.11.0",
+      "scope": "test",
+      "selectedVersion": "4.11.0",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.14.4",
+          "scope": "test",
+          "selectedVersion": "5.14.4",
+          "included": false,
+          "children": [],
+          "boms": [
+            {
+              "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+            }
+          ]
+        },
+        {
+          "artifact": "pkg:maven/org.mockito/mockito-core@4.11.0",
+          "scope": "test",
+          "selectedVersion": "4.11.0",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
+      "scope": "compile",
+      "parentPom": {
+        "artifact": "pkg:maven/org.slf4j/slf4j-parent@2.0.20?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/org.slf4j/slf4j-bom@2.0.20?type=pom"
+        }
+      },
+      "selectedVersion": "2.0.20",
+      "included": true,
+      "children": [],
+      "boms": []
+    },
+    {
+      "artifact": "pkg:maven/org.slf4j/slf4j-reload4j@2.0.20",
+      "scope": "test",
+      "parentPom": {
+        "artifact": "pkg:maven/org.slf4j/slf4j-parent@2.0.20?type=pom",
+        "parent": {
+          "artifact": "pkg:maven/org.slf4j/slf4j-bom@2.0.20?type=pom"
+        }
+      },
+      "selectedVersion": "2.0.20",
+      "included": true,
+      "children": [
+        {
+          "artifact": "pkg:maven/ch.qos.reload4j/reload4j@1.2.22",
+          "scope": "test",
+          "selectedVersion": "1.2.22",
+          "included": true,
+          "children": [],
+          "boms": []
+        },
+        {
+          "artifact": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
+          "scope": "test",
+          "parentPom": {
+            "artifact": "pkg:maven/org.slf4j/slf4j-parent@2.0.20?type=pom",
+            "parent": {
+              "artifact": "pkg:maven/org.slf4j/slf4j-bom@2.0.20?type=pom"
+            }
+          },
+          "selectedVersion": "2.0.20",
+          "included": false,
+          "children": [],
+          "boms": []
+        }
+      ],
+      "boms": []
+    }
+  ],
+  "mavenPlugins": [],
+  "mavenExtensions": [],
+  "artifacts": {
+    "pkg:maven/ch.qos.reload4j/reload4j@1.2.22": {
+      "groupId": "ch.qos.reload4j",
+      "artifactId": "reload4j",
+      "version": "1.2.22",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "222f90d3e69541218ef6e70547749d693bd4c1846817e5bd7949b3e28950f99f",
+      "resolved": "https://repo.maven.apache.org/maven2/ch/qos/reload4j/reload4j/1.2.22/reload4j-1.2.22.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.databricks/databricks-sdk-java@0.190.0?type=pom": {
+      "groupId": "com.databricks",
+      "artifactId": "databricks-sdk-java",
+      "version": "0.190.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "52b4e52a7a87c4646d51531006dbf045cd7e7ad4607af6375de53368439abbbb"
+    },
+    "pkg:maven/com.databricks/databricks-sdk-parent@0.190.0?type=pom": {
+      "groupId": "com.databricks",
+      "artifactId": "databricks-sdk-parent",
+      "version": "0.190.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3e25d8480c2c6dc247b1449dd5044882580d8cd096e1350d7c7633496910cf49"
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.22": {
       "groupId": "com.fasterxml.jackson.core",
       "artifactId": "jackson-annotations",
       "version": "2.22",
       "checksumAlgorithm": "SHA-256",
       "checksum": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
-      "scope": "provided",
       "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
-      "selectedVersion": "2.22",
-      "included": true,
-      "id": "com.fasterxml.jackson.core:jackson-annotations:2.22",
-      "children": []
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.3": {
+      "groupId": "com.fasterxml.jackson.core",
+      "artifactId": "jackson-core",
+      "version": "2.22.3",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.3": {
       "groupId": "com.fasterxml.jackson.core",
       "artifactId": "jackson-databind",
       "version": "2.22.3",
       "checksumAlgorithm": "SHA-256",
       "checksum": "556db5439e206114346043f68d200497dc96a0bca62a360a81784092ebd0e0a9",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
-      "selectedVersion": "2.22.3",
-      "included": true,
-      "id": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-      "children": [
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-annotations",
-          "version": "2.22",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
-          "selectedVersion": "2.22",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-annotations:2.22",
-          "parent": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-core",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": true,
-          "id": "com.fasterxml.jackson.core:jackson-core:2.22.3",
-          "parent": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-guava@2.22.3": {
       "groupId": "com.fasterxml.jackson.datatype",
       "artifactId": "jackson-datatype-guava",
       "version": "2.22.3",
       "checksumAlgorithm": "SHA-256",
       "checksum": "30d44f810bd73264f2b8e46c799f5a5dc933acf827493d73bfba5525c647d6c0",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-guava/2.22.3/jackson-datatype-guava-2.22.3.jar",
-      "selectedVersion": "2.22.3",
-      "included": true,
-      "id": "com.fasterxml.jackson.datatype:jackson-datatype-guava:2.22.3",
-      "children": [
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-annotations",
-          "version": "2.22",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
-          "selectedVersion": "2.22",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-annotations:2.22",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-guava:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-core",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-core:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-guava:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-databind",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "556db5439e206114346043f68d200497dc96a0bca62a360a81784092ebd0e0a9",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-guava:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.google.guava",
-          "artifactId": "guava",
-          "version": "25.1-jre",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "6db0c3a244c397429c2e362ea2837c3622d5b68bb95105d37c21c36e5bc70abf",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/25.1-jre/guava-25.1-jre.jar",
-          "selectedVersion": "33.6.0-jre",
-          "included": false,
-          "id": "com.google.guava:guava:25.1-jre",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-guava:2.22.3",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.22.3": {
       "groupId": "com.fasterxml.jackson.datatype",
       "artifactId": "jackson-datatype-jdk8",
       "version": "2.22.3",
       "checksumAlgorithm": "SHA-256",
       "checksum": "f223061a5aaecdc9506458143807c73bcd1a744d6b3bbb8da4703a0abc408f7d",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.22.3/jackson-datatype-jdk8-2.22.3.jar",
-      "selectedVersion": "2.22.3",
-      "included": true,
-      "id": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.22.3",
-      "children": [
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-core",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-core:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-databind",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "556db5439e206114346043f68d200497dc96a0bca62a360a81784092ebd0e0a9",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.22.3",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.22.3": {
       "groupId": "com.fasterxml.jackson.datatype",
       "artifactId": "jackson-datatype-jsr310",
       "version": "2.22.3",
       "checksumAlgorithm": "SHA-256",
       "checksum": "ec7052ee48c9d873bb8148338a643f02cf89c01d035dd219411473030d6d2b22",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.3/jackson-datatype-jsr310-2.22.3.jar",
-      "selectedVersion": "2.22.3",
-      "included": true,
-      "id": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.3",
-      "children": [
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-annotations",
-          "version": "2.22",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
-          "selectedVersion": "2.22",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-annotations:2.22",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-core",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "8a501126a385b25841915d839508f8a66e2a0dbc8a6709d055ef3b3e852b094c",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-core:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.3",
-          "children": []
-        },
-        {
-          "groupId": "com.fasterxml.jackson.core",
-          "artifactId": "jackson-databind",
-          "version": "2.22.3",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "556db5439e206114346043f68d200497dc96a0bca62a360a81784092ebd0e0a9",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
-          "selectedVersion": "2.22.3",
-          "included": false,
-          "id": "com.fasterxml.jackson.core:jackson-databind:2.22.3",
-          "parent": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.3",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatypes-collections@2.22.3?type=pom": {
+      "groupId": "com.fasterxml.jackson.datatype",
+      "artifactId": "jackson-datatypes-collections",
+      "version": "2.22.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "65ed3877e344771fb90b085389bd6c3015821281bd4fa9669a008b7336493d4e",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatypes-collections/2.22.3/jackson-datatypes-collections-2.22.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml.jackson.module/jackson-modules-java8@2.22.3?type=pom": {
+      "groupId": "com.fasterxml.jackson.module",
+      "artifactId": "jackson-modules-java8",
+      "version": "2.22.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "19aa2e1fa4a541bd20815f110f80e9232bc3dee87d2492bb04e56cdfc4f28bb6",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-modules-java8/2.22.3/jackson-modules-java8-2.22.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml.jackson/jackson-base@2.22.3?type=pom": {
+      "groupId": "com.fasterxml.jackson",
+      "artifactId": "jackson-base",
+      "version": "2.22.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "1991ff35885b389eb29c23ae318c8eca66562915205bdeea53c722a5bd1b3bcb",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.22.3/jackson-base-2.22.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml.jackson/jackson-bom@2.22.3?type=pom": {
+      "groupId": "com.fasterxml.jackson",
+      "artifactId": "jackson-bom",
+      "version": "2.22.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "8f499c6a8c017bb987a1a73b91f705c22fe24ec2777e7055c7a2a913f14b5440",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.22.3/jackson-bom-2.22.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml.jackson/jackson-parent@2.22?type=pom": {
+      "groupId": "com.fasterxml.jackson",
+      "artifactId": "jackson-parent",
+      "version": "2.22",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "7d45a7efb69df207bed7cc54b87a0bb012f10952c095570a273b49485da0d129",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.22/jackson-parent-2.22.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.fasterxml/oss-parent@79?type=pom": {
+      "groupId": "com.fasterxml",
+      "artifactId": "oss-parent",
+      "version": "79",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "9206b7dd67fb138036576c3dfca947a2a8f3e2c4d2d9c1f2d1dea519b3a4dae1",
+      "resolved": "https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/79/oss-parent-79.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.api/api-common@2.70.0": {
+      "groupId": "com.google.api",
+      "artifactId": "api-common",
+      "version": "2.70.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "18477eead80b20e0c3a747f084d8a0b10cd123d6349b7e989ae176c7854efaf5",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/api/api-common/2.70.0/api-common-2.70.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.api/gapic-generator-java-pom-parent@2.79.0?type=pom": {
+      "groupId": "com.google.api",
+      "artifactId": "gapic-generator-java-pom-parent",
+      "version": "2.79.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "fa49ef2c83d0da7efdc911c5d0c906a7bf007e62575171e378cdfacb00e9fab5",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/api/gapic-generator-java-pom-parent/2.79.0/gapic-generator-java-pom-parent-2.79.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.auth/google-auth-library-credentials@1.54.0": {
+      "groupId": "com.google.auth",
+      "artifactId": "google-auth-library-credentials",
+      "version": "1.54.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "47c36c6201c4c0336e0275aecfbba155a46d63aa07d416176a790774c9ecdca9",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-credentials/1.54.0/google-auth-library-credentials-1.54.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.auth/google-auth-library-oauth2-http@1.54.0": {
       "groupId": "com.google.auth",
       "artifactId": "google-auth-library-oauth2-http",
       "version": "1.54.0",
       "checksumAlgorithm": "SHA-256",
       "checksum": "03cb8e07cd40b20307494b640abb08c0a91d455b96681e55bc7cf817634d91d4",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-oauth2-http/1.54.0/google-auth-library-oauth2-http-1.54.0.jar",
-      "selectedVersion": "1.54.0",
-      "included": true,
-      "id": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-      "children": [
-        {
-          "groupId": "com.google.api",
-          "artifactId": "api-common",
-          "version": "2.70.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "18477eead80b20e0c3a747f084d8a0b10cd123d6349b7e989ae176c7854efaf5",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/api/api-common/2.70.0/api-common-2.70.0.jar",
-          "selectedVersion": "2.70.0",
-          "included": true,
-          "id": "com.google.api:api-common:2.70.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "com.google.auto.value",
-              "artifactId": "auto-value-annotations",
-              "version": "1.11.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
-              "selectedVersion": "1.11.1",
-              "included": false,
-              "id": "com.google.auto.value:auto-value-annotations:1.11.0",
-              "parent": "com.google.api:api-common:2.70.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.code.findbugs",
-              "artifactId": "jsr305",
-              "version": "3.0.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
-              "selectedVersion": "3.0.2",
-              "included": false,
-              "id": "com.google.code.findbugs:jsr305:3.0.2",
-              "parent": "com.google.api:api-common:2.70.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.errorprone",
-              "artifactId": "error_prone_annotations",
-              "version": "2.50.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
-              "selectedVersion": "2.50.0",
-              "included": false,
-              "id": "com.google.errorprone:error_prone_annotations:2.50.0",
-              "parent": "com.google.api:api-common:2.70.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.guava",
-              "artifactId": "guava",
-              "version": "33.6.0-jre",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar",
-              "selectedVersion": "33.6.0-jre",
-              "included": false,
-              "id": "com.google.guava:guava:33.6.0-jre",
-              "parent": "com.google.api:api-common:2.70.0",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.google.auth",
-          "artifactId": "google-auth-library-credentials",
-          "version": "1.54.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "47c36c6201c4c0336e0275aecfbba155a46d63aa07d416176a790774c9ecdca9",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-credentials/1.54.0/google-auth-library-credentials-1.54.0.jar",
-          "selectedVersion": "1.54.0",
-          "included": true,
-          "id": "com.google.auth:google-auth-library-credentials:1.54.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "org.jspecify",
-              "artifactId": "jspecify",
-              "version": "1.0.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
-              "selectedVersion": "1.0.0",
-              "included": false,
-              "id": "org.jspecify:jspecify:1.0.0",
-              "parent": "com.google.auth:google-auth-library-credentials:1.54.0",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.google.auto.value",
-          "artifactId": "auto-value-annotations",
-          "version": "1.11.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
-          "selectedVersion": "1.11.1",
-          "included": false,
-          "id": "com.google.auto.value:auto-value-annotations:1.11.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": []
-        },
-        {
-          "groupId": "com.google.code.findbugs",
-          "artifactId": "jsr305",
-          "version": "3.0.2",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
-          "selectedVersion": "3.0.2",
-          "included": true,
-          "id": "com.google.code.findbugs:jsr305:3.0.2",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": []
-        },
-        {
-          "groupId": "com.google.code.gson",
-          "artifactId": "gson",
-          "version": "2.14.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
-          "selectedVersion": "2.14.0",
-          "included": true,
-          "id": "com.google.code.gson:gson:2.14.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "com.google.errorprone",
-              "artifactId": "error_prone_annotations",
-              "version": "2.48.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
-              "selectedVersion": "2.50.0",
-              "included": false,
-              "id": "com.google.errorprone:error_prone_annotations:2.48.0",
-              "parent": "com.google.code.gson:gson:2.14.0",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.google.errorprone",
-          "artifactId": "error_prone_annotations",
-          "version": "2.50.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
-          "selectedVersion": "2.50.0",
-          "included": true,
-          "id": "com.google.errorprone:error_prone_annotations:2.50.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": []
-        },
-        {
-          "groupId": "com.google.guava",
-          "artifactId": "guava",
-          "version": "33.6.0-jre",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar",
-          "selectedVersion": "33.6.0-jre",
-          "included": true,
-          "id": "com.google.guava:guava:33.6.0-jre",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "com.google.errorprone",
-              "artifactId": "error_prone_annotations",
-              "version": "2.47.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar",
-              "selectedVersion": "2.50.0",
-              "included": false,
-              "id": "com.google.errorprone:error_prone_annotations:2.47.0",
-              "parent": "com.google.guava:guava:33.6.0-jre",
-              "children": []
-            },
-            {
-              "groupId": "com.google.guava",
-              "artifactId": "failureaccess",
-              "version": "1.0.3",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
-              "selectedVersion": "1.0.3",
-              "included": true,
-              "id": "com.google.guava:failureaccess:1.0.3",
-              "parent": "com.google.guava:guava:33.6.0-jre",
-              "children": []
-            },
-            {
-              "groupId": "com.google.guava",
-              "artifactId": "listenablefuture",
-              "version": "9999.0-empty-to-avoid-conflict-with-guava",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
-              "selectedVersion": "9999.0-empty-to-avoid-conflict-with-guava",
-              "included": true,
-              "id": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
-              "parent": "com.google.guava:guava:33.6.0-jre",
-              "children": []
-            },
-            {
-              "groupId": "com.google.j2objc",
-              "artifactId": "j2objc-annotations",
-              "version": "3.1",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
-              "selectedVersion": "2.8",
-              "included": false,
-              "id": "com.google.j2objc:j2objc-annotations:3.1",
-              "parent": "com.google.guava:guava:33.6.0-jre",
-              "children": []
-            },
-            {
-              "groupId": "org.jspecify",
-              "artifactId": "jspecify",
-              "version": "1.0.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
-              "selectedVersion": "1.0.0",
-              "included": false,
-              "id": "org.jspecify:jspecify:1.0.0",
-              "parent": "com.google.guava:guava:33.6.0-jre",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.google.http-client",
-          "artifactId": "google-http-client",
-          "version": "2.2.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "36cea7079c550aeb12fa7366a1ae65d503eaf15bcfc4f50124fde2a8f784e568",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client/2.2.0/google-http-client-2.2.0.jar",
-          "selectedVersion": "2.2.0",
-          "included": true,
-          "id": "com.google.http-client:google-http-client:2.2.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "com.google.code.findbugs",
-              "artifactId": "jsr305",
-              "version": "3.0.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
-              "selectedVersion": "3.0.2",
-              "included": false,
-              "id": "com.google.code.findbugs:jsr305:3.0.2",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.errorprone",
-              "artifactId": "error_prone_annotations",
-              "version": "2.36.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "77440e270b0bc9a249903c5a076c36a722c4886ca4f42675f2903a1c53ed61a5",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar",
-              "selectedVersion": "2.50.0",
-              "included": false,
-              "id": "com.google.errorprone:error_prone_annotations:2.36.0",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.guava",
-              "artifactId": "guava",
-              "version": "33.4.8-android",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "a1f8a4bafe5a77232d333356843e194599b30837574a7f4be1063daaaaab102c",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.8-android/guava-33.4.8-android.jar",
-              "selectedVersion": "33.6.0-jre",
-              "included": false,
-              "id": "com.google.guava:guava:33.4.8-android",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.j2objc",
-              "artifactId": "j2objc-annotations",
-              "version": "3.0.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar",
-              "selectedVersion": "2.8",
-              "included": false,
-              "id": "com.google.j2objc:j2objc-annotations:3.0.0",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "io.grpc",
-              "artifactId": "grpc-context",
-              "version": "1.70.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "eb2824831c0ac03e741efda86b141aa863a481ebc4aaf5a5c1f13a481dbb40ff",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.70.0/grpc-context-1.70.0.jar",
-              "selectedVersion": "1.70.0",
-              "included": true,
-              "id": "io.grpc:grpc-context:1.70.0",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": [
-                {
-                  "groupId": "io.grpc",
-                  "artifactId": "grpc-api",
-                  "version": "1.70.0",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "45faf2ac1bf2791e8fdabce53684a86b62c99b84cba26fb13a5ba3f4abf80d6c",
-                  "scope": "runtime",
-                  "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-api/1.70.0/grpc-api-1.70.0.jar",
-                  "selectedVersion": "1.70.0",
-                  "included": true,
-                  "id": "io.grpc:grpc-api:1.70.0",
-                  "parent": "io.grpc:grpc-context:1.70.0",
-                  "children": []
-                }
-              ]
-            },
-            {
-              "groupId": "io.opencensus",
-              "artifactId": "opencensus-api",
-              "version": "0.31.1",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar",
-              "selectedVersion": "0.31.1",
-              "included": true,
-              "id": "io.opencensus:opencensus-api:0.31.1",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": [
-                {
-                  "groupId": "io.grpc",
-                  "artifactId": "grpc-context",
-                  "version": "1.27.2",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "bcbf9055dff453fd6508bd7cca2a0aa2d5f059a9c94beed1f5fda1dc015607b8",
-                  "scope": "compile",
-                  "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.27.2/grpc-context-1.27.2.jar",
-                  "selectedVersion": "1.70.0",
-                  "included": false,
-                  "id": "io.grpc:grpc-context:1.27.2",
-                  "parent": "io.opencensus:opencensus-api:0.31.1",
-                  "children": []
-                }
-              ]
-            },
-            {
-              "groupId": "io.opencensus",
-              "artifactId": "opencensus-contrib-http-util",
-              "version": "0.31.1",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-contrib-http-util/0.31.1/opencensus-contrib-http-util-0.31.1.jar",
-              "selectedVersion": "0.31.1",
-              "included": true,
-              "id": "io.opencensus:opencensus-contrib-http-util:0.31.1",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": [
-                {
-                  "groupId": "com.google.guava",
-                  "artifactId": "guava",
-                  "version": "29.0-android",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "00ba22cb0e32610db7cf8ab4c20017c85d11788600734ff1d86995345eb5bc3b",
-                  "scope": "compile",
-                  "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/29.0-android/guava-29.0-android.jar",
-                  "selectedVersion": "33.6.0-jre",
-                  "included": false,
-                  "id": "com.google.guava:guava:29.0-android",
-                  "parent": "io.opencensus:opencensus-contrib-http-util:0.31.1",
-                  "children": []
-                },
-                {
-                  "groupId": "io.opencensus",
-                  "artifactId": "opencensus-api",
-                  "version": "0.31.1",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
-                  "scope": "compile",
-                  "resolved": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar",
-                  "selectedVersion": "0.31.1",
-                  "included": false,
-                  "id": "io.opencensus:opencensus-api:0.31.1",
-                  "parent": "io.opencensus:opencensus-contrib-http-util:0.31.1",
-                  "children": []
-                }
-              ]
-            },
-            {
-              "groupId": "org.apache.httpcomponents",
-              "artifactId": "httpclient",
-              "version": "4.5.14",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.jar",
-              "selectedVersion": "4.5.14",
-              "included": false,
-              "id": "org.apache.httpcomponents:httpclient:4.5.14",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "org.apache.httpcomponents",
-              "artifactId": "httpcore",
-              "version": "4.4.16",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
-              "selectedVersion": "4.4.16",
-              "included": false,
-              "id": "org.apache.httpcomponents:httpcore:4.4.16",
-              "parent": "com.google.http-client:google-http-client:2.2.0",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "com.google.http-client",
-          "artifactId": "google-http-client-gson",
-          "version": "2.2.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "3242dc7e91d355d118a355c5d586271bedfeb84c3f2f6fa2f3b9b42503a4dc59",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client-gson/2.2.0/google-http-client-gson-2.2.0.jar",
-          "selectedVersion": "2.2.0",
-          "included": true,
-          "id": "com.google.http-client:google-http-client-gson:2.2.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": [
-            {
-              "groupId": "com.google.code.gson",
-              "artifactId": "gson",
-              "version": "2.11.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar",
-              "selectedVersion": "2.14.0",
-              "included": false,
-              "id": "com.google.code.gson:gson:2.11.0",
-              "parent": "com.google.http-client:google-http-client-gson:2.2.0",
-              "children": []
-            },
-            {
-              "groupId": "com.google.http-client",
-              "artifactId": "google-http-client",
-              "version": "2.2.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "36cea7079c550aeb12fa7366a1ae65d503eaf15bcfc4f50124fde2a8f784e568",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client/2.2.0/google-http-client-2.2.0.jar",
-              "selectedVersion": "2.2.0",
-              "included": false,
-              "id": "com.google.http-client:google-http-client:2.2.0",
-              "parent": "com.google.http-client:google-http-client-gson:2.2.0",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "org.jspecify",
-          "artifactId": "jspecify",
-          "version": "1.0.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
-          "selectedVersion": "1.0.0",
-          "included": true,
-          "id": "org.jspecify:jspecify:1.0.0",
-          "parent": "com.google.auth:google-auth-library-oauth2-http:1.54.0",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
-      "groupId": "com.google.auto.value",
-      "artifactId": "auto-value",
-      "version": "1.11.1",
+    "pkg:maven/com.google.auth/google-auth-library-parent@1.54.0?type=pom": {
+      "groupId": "com.google.auth",
+      "artifactId": "google-auth-library-parent",
+      "version": "1.54.0",
+      "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "0c556370ca3d072ba7dec6b37751ccad0e4804b6f3390cc9acb800d821dd9c0a",
-      "scope": "provided",
-      "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value/1.11.1/auto-value-1.11.1.jar",
-      "selectedVersion": "1.11.1",
-      "included": true,
-      "id": "com.google.auto.value:auto-value:1.11.1",
-      "children": []
+      "checksum": "3692ab14af84a1915b79cc07253914e791a3a6b5a6444c43e91b13f1effe9279",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auth/google-auth-library-parent/1.54.0/google-auth-library-parent-1.54.0.pom",
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.0": {
+      "groupId": "com.google.auto.value",
+      "artifactId": "auto-value-annotations",
+      "version": "1.11.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.1": {
       "groupId": "com.google.auto.value",
       "artifactId": "auto-value-annotations",
       "version": "1.11.1",
       "checksumAlgorithm": "SHA-256",
       "checksum": "6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859",
-      "scope": "provided",
       "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.11.1/auto-value-annotations-1.11.1.jar",
-      "selectedVersion": "1.11.1",
-      "included": true,
-      "id": "com.google.auto.value:auto-value-annotations:1.11.1",
-      "children": []
+      "repositoryId": "central"
     },
-    {
-      "groupId": "com.google.protobuf",
-      "artifactId": "protobuf-java",
-      "version": "3.25.9",
+    "pkg:maven/com.google.auto.value/auto-value-parent@1.11.0?type=pom": {
+      "groupId": "com.google.auto.value",
+      "artifactId": "auto-value-parent",
+      "version": "1.11.0",
+      "type": "pom",
       "checksumAlgorithm": "SHA-256",
-      "checksum": "df18b719cd0c5a11e569013216cc9de47a0a954adeede685c0f98ce4c42d4d1a",
-      "scope": "compile",
-      "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.9/protobuf-java-3.25.9.jar",
-      "selectedVersion": "3.25.9",
-      "included": true,
-      "id": "com.google.protobuf:protobuf-java:3.25.9",
-      "children": []
+      "checksum": "5a0d1d718552e8a45dcce0128d1b6b9623fa971a82cd245753233ba7208cb29d",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-parent/1.11.0/auto-value-parent-1.11.0.pom",
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.google.auto.value/auto-value-parent@1.11.1?type=pom": {
+      "groupId": "com.google.auto.value",
+      "artifactId": "auto-value-parent",
+      "version": "1.11.1",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "76996ca8c9dec171fd59b42f5a73a74d18ec3ac933a31697cc192e52d5a6e02e",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-parent/1.11.1/auto-value-parent-1.11.1.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.auto.value/auto-value@1.11.1": {
+      "groupId": "com.google.auto.value",
+      "artifactId": "auto-value",
+      "version": "1.11.1",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "0c556370ca3d072ba7dec6b37751ccad0e4804b6f3390cc9acb800d821dd9c0a",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value/1.11.1/auto-value-1.11.1.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.cloud/google-cloud-shared-config@1.17.0?type=pom": {
+      "groupId": "com.google.cloud",
+      "artifactId": "google-cloud-shared-config",
+      "version": "1.17.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "1bafae72e2be7950d5956b39385cb967b23ae1e9d6f52f28a46a5fa44b2f83b0",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/cloud/google-cloud-shared-config/1.17.0/google-cloud-shared-config-1.17.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.cloud/google-cloud-shared-config@1.23.0?type=pom": {
+      "groupId": "com.google.cloud",
+      "artifactId": "google-cloud-shared-config",
+      "version": "1.23.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "382653904d34d660bcf566e1e84199523803f566e7cd4ea11327ca6986be5c3d",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/cloud/google-cloud-shared-config/1.23.0/google-cloud-shared-config-1.23.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.cloud/native-image-shared-config@1.17.0?type=pom": {
+      "groupId": "com.google.cloud",
+      "artifactId": "native-image-shared-config",
+      "version": "1.17.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "a08fbd84730027fc754ae28d027386fae8728064dd4a1b6428f9e821fe1129fb",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/cloud/native-image-shared-config/1.17.0/native-image-shared-config-1.17.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.cloud/native-image-shared-config@1.23.0?type=pom": {
+      "groupId": "com.google.cloud",
+      "artifactId": "native-image-shared-config",
+      "version": "1.23.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "905296d9051c70d80efefb52a9a2ba8aff23f98da74764dbd68333b40b6c3271",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/cloud/native-image-shared-config/1.23.0/native-image-shared-config-1.23.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.findbugs/jsr305@3.0.2": {
+      "groupId": "com.google.code.findbugs",
+      "artifactId": "jsr305",
+      "version": "3.0.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson-parent@2.11.0?type=pom": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson-parent",
+      "version": "2.11.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "8acb1f3b72a6f026916ac0735bad9aab0293d527edb7b365327def13a9367b7a",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.11.0/gson-parent-2.11.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson-parent@2.14.0?type=pom": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson-parent",
+      "version": "2.14.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "82b0f6694c5758ab8bb07e05630208d50f589d4b5e04fd0a046d59cdf7ba3d1d",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.14.0/gson-parent-2.14.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson-parent@2.8.9?type=pom": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson-parent",
+      "version": "2.8.9",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b16e026e63427c1972ad0fc68703ec379b1576e411ba49c32fa9a31ab0bbcffb",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson-parent/2.8.9/gson-parent-2.8.9.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson@2.11.0": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson",
+      "version": "2.11.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson@2.14.0": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson",
+      "version": "2.14.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.code.gson/gson@2.8.9": {
+      "groupId": "com.google.code.gson",
+      "artifactId": "gson",
+      "version": "2.8.9",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.18.0": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_annotations",
+      "version": "2.18.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.36.0": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_annotations",
+      "version": "2.36.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "77440e270b0bc9a249903c5a076c36a722c4886ca4f42675f2903a1c53ed61a5",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_annotations-2.36.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.47.0": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_annotations",
+      "version": "2.47.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.48.0": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_annotations",
+      "version": "2.48.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_annotations",
+      "version": "2.50.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_parent@2.18.0?type=pom": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_parent",
+      "version": "2.18.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "47f22e99c7bf466391def16f8377985e5d3ba6f5bbcf65853644805513e15fad",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.18.0/error_prone_parent-2.18.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_parent@2.36.0?type=pom": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_parent",
+      "version": "2.36.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3a4cfc8a6bed61eb48e969796fc31ea0d270b63e670599946a61883adb7094dc",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.36.0/error_prone_parent-2.36.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_parent@2.47.0?type=pom": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_parent",
+      "version": "2.47.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "2368a990c7a63095e1d0d44459d5a4092f0eb31f8562bd12cdf0e1c877b6a685",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.47.0/error_prone_parent-2.47.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_parent@2.48.0?type=pom": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_parent",
+      "version": "2.48.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b33fa8a45c9f1794a5008c0b2d83a84eb28b5d0117a6d156f003f9f09be7410f",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.48.0/error_prone_parent-2.48.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.errorprone/error_prone_parent@2.50.0?type=pom": {
+      "groupId": "com.google.errorprone",
+      "artifactId": "error_prone_parent",
+      "version": "2.50.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "abf45a019db125b50ff55134ec2af94ae3519761038adf0a60b9bd7b4b8b6254",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_parent/2.50.0/error_prone_parent-2.50.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/failureaccess@1.0.3": {
+      "groupId": "com.google.guava",
+      "artifactId": "failureaccess",
+      "version": "1.0.3",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-bom@33.6.0-jre?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-bom",
+      "version": "33.6.0-jre",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "fcf27543dea4c4757d3b7648b2fd17d9fea536fd8655a8ebf1201df50940d73c",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-bom/33.6.0-jre/guava-bom-33.6.0-jre.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@25.1-jre?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "25.1-jre",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "c0d16762dc9bfc77ecc598b8e65907d85b345508a5f7f9556df943c2c47f968e",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/25.1-jre/guava-parent-25.1-jre.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@26.0-android?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "26.0-android",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f8698ab46ca996ce889c1afc8ca4f25eb8ac6b034dc898d4583742360016cc04",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@29.0-android?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "29.0-android",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "8c2f939c8e5c60a5ac40aaef03e498cc5cbbc0f0f4314d13b63f1d5824c844f7",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/29.0-android/guava-parent-29.0-android.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@32.0.1-jre?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "32.0.1-jre",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "43ed0e36b353f41e5eb75cd756667c9e2df97cef06eb16066967158a1d034d2a",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/32.0.1-jre/guava-parent-32.0.1-jre.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@33.4.0-android?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "33.4.0-android",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "7220ede61026596fbc720ee4b93246fa2d14f328058532b59ef053de397c7d83",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@33.4.8-android?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "33.4.8-android",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "297e815c21907da2994a00743191709e0abbe5e9d204eb106ec0b88bfaa963db",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.8-android/guava-parent-33.4.8-android.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava-parent@33.6.0-jre?type=pom": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava-parent",
+      "version": "33.6.0-jre",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "374bd31f61b1cf612bee9ab2e4d70bbdf77dd85a49b431f809d4fbdc901f2dd4",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.6.0-jre/guava-parent-33.6.0-jre.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava@25.1-jre": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava",
+      "version": "25.1-jre",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "6db0c3a244c397429c2e362ea2837c3622d5b68bb95105d37c21c36e5bc70abf",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/25.1-jre/guava-25.1-jre.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava@29.0-android": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava",
+      "version": "29.0-android",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "00ba22cb0e32610db7cf8ab4c20017c85d11788600734ff1d86995345eb5bc3b",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/29.0-android/guava-29.0-android.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava@32.0.1-jre": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava",
+      "version": "32.0.1-jre",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava@33.4.8-android": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava",
+      "version": "33.4.8-android",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "a1f8a4bafe5a77232d333356843e194599b30837574a7f4be1063daaaaab102c",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.8-android/guava-33.4.8-android.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/guava@33.6.0-jre": {
+      "groupId": "com.google.guava",
+      "artifactId": "guava",
+      "version": "33.6.0-jre",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.6.0-jre/guava-33.6.0-jre.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava": {
+      "groupId": "com.google.guava",
+      "artifactId": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.http-client/google-http-client-bom@2.2.0?type=pom": {
+      "groupId": "com.google.http-client",
+      "artifactId": "google-http-client-bom",
+      "version": "2.2.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "c22d6a9382391ab1c09c82ba13ab5f4611fb6cff36c6a595a50b06c538563f59",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client-bom/2.2.0/google-http-client-bom-2.2.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.http-client/google-http-client-gson@2.2.0": {
+      "groupId": "com.google.http-client",
+      "artifactId": "google-http-client-gson",
+      "version": "2.2.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3242dc7e91d355d118a355c5d586271bedfeb84c3f2f6fa2f3b9b42503a4dc59",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client-gson/2.2.0/google-http-client-gson-2.2.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.http-client/google-http-client-parent@2.2.0?type=pom": {
+      "groupId": "com.google.http-client",
+      "artifactId": "google-http-client-parent",
+      "version": "2.2.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "c9bba4ecf38b0e7c0c20da48fb3a5b249cdab781669734e612c215088ee8860c",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client-parent/2.2.0/google-http-client-parent-2.2.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.http-client/google-http-client@2.2.0": {
+      "groupId": "com.google.http-client",
+      "artifactId": "google-http-client",
+      "version": "2.2.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "36cea7079c550aeb12fa7366a1ae65d503eaf15bcfc4f50124fde2a8f784e568",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/http-client/google-http-client/2.2.0/google-http-client-2.2.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.j2objc/j2objc-annotations@2.8": {
+      "groupId": "com.google.j2objc",
+      "artifactId": "j2objc-annotations",
+      "version": "2.8",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0": {
+      "groupId": "com.google.j2objc",
+      "artifactId": "j2objc-annotations",
+      "version": "3.0.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.0.0/j2objc-annotations-3.0.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.j2objc/j2objc-annotations@3.1": {
+      "groupId": "com.google.j2objc",
+      "artifactId": "j2objc-annotations",
+      "version": "3.1",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.protobuf/protobuf-bom@3.25.9?type=pom": {
+      "groupId": "com.google.protobuf",
+      "artifactId": "protobuf-bom",
+      "version": "3.25.9",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f1854333f37366fc8c0d9bcdaedb25b9ddb35c4194bcb207ad1577a703709994",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-bom/3.25.9/protobuf-bom-3.25.9.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.protobuf/protobuf-bom@4.33.6?type=pom": {
+      "groupId": "com.google.protobuf",
+      "artifactId": "protobuf-bom",
+      "version": "4.33.6",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "186a6810d415e1861455331308b075c7f9a6a73968c346321e2bfacad3e9b15b",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-bom/4.33.6/protobuf-bom-4.33.6.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.protobuf/protobuf-java-util@3.25.9": {
       "groupId": "com.google.protobuf",
       "artifactId": "protobuf-java-util",
       "version": "3.25.9",
       "checksumAlgorithm": "SHA-256",
       "checksum": "805da7926a7615f2e26b66634ed352d50364550052163a50c3759d8ac075dc25",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.9/protobuf-java-util-3.25.9.jar",
-      "selectedVersion": "3.25.9",
-      "included": true,
-      "id": "com.google.protobuf:protobuf-java-util:3.25.9",
-      "children": [
-        {
-          "groupId": "com.google.code.findbugs",
-          "artifactId": "jsr305",
-          "version": "3.0.2",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
-          "selectedVersion": "3.0.2",
-          "included": false,
-          "id": "com.google.code.findbugs:jsr305:3.0.2",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        },
-        {
-          "groupId": "com.google.code.gson",
-          "artifactId": "gson",
-          "version": "2.8.9",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar",
-          "selectedVersion": "2.14.0",
-          "included": false,
-          "id": "com.google.code.gson:gson:2.8.9",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        },
-        {
-          "groupId": "com.google.errorprone",
-          "artifactId": "error_prone_annotations",
-          "version": "2.18.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.18.0/error_prone_annotations-2.18.0.jar",
-          "selectedVersion": "2.50.0",
-          "included": false,
-          "id": "com.google.errorprone:error_prone_annotations:2.18.0",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        },
-        {
-          "groupId": "com.google.guava",
-          "artifactId": "guava",
-          "version": "32.0.1-jre",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.jar",
-          "selectedVersion": "33.6.0-jre",
-          "included": false,
-          "id": "com.google.guava:guava:32.0.1-jre",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        },
-        {
-          "groupId": "com.google.j2objc",
-          "artifactId": "j2objc-annotations",
-          "version": "2.8",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar",
-          "selectedVersion": "2.8",
-          "included": true,
-          "id": "com.google.j2objc:j2objc-annotations:2.8",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        },
-        {
-          "groupId": "com.google.protobuf",
-          "artifactId": "protobuf-java",
-          "version": "3.25.9",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "df18b719cd0c5a11e569013216cc9de47a0a954adeede685c0f98ce4c42d4d1a",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.9/protobuf-java-3.25.9.jar",
-          "selectedVersion": "3.25.9",
-          "included": false,
-          "id": "com.google.protobuf:protobuf-java:3.25.9",
-          "parent": "com.google.protobuf:protobuf-java-util:3.25.9",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/com.google.protobuf/protobuf-java@3.25.9": {
+      "groupId": "com.google.protobuf",
+      "artifactId": "protobuf-java",
+      "version": "3.25.9",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "df18b719cd0c5a11e569013216cc9de47a0a954adeede685c0f98ce4c42d4d1a",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.9/protobuf-java-3.25.9.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/com.google.protobuf/protobuf-parent@3.25.9?type=pom": {
+      "groupId": "com.google.protobuf",
+      "artifactId": "protobuf-parent",
+      "version": "3.25.9",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "282901964ad02fb63f29fefbd963457c2a5dd48cff0008aef7b29a77676e2804",
+      "resolved": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-parent/3.25.9/protobuf-parent-3.25.9.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/commons-codec/commons-codec@1.11": {
+      "groupId": "commons-codec",
+      "artifactId": "commons-codec",
+      "version": "1.11",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d",
+      "resolved": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.11/commons-codec-1.11.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/commons-io/commons-io@2.22.0": {
       "groupId": "commons-io",
       "artifactId": "commons-io",
       "version": "2.22.0",
       "checksumAlgorithm": "SHA-256",
       "checksum": "2b9a7b1f726fb86216dbd2c8321eabe0221dbd5b1be81c18e1cb53811b104758",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
-      "selectedVersion": "2.22.0",
-      "included": true,
-      "id": "commons-io:commons-io:2.22.0",
-      "children": []
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/commons-logging/commons-logging@1.2": {
+      "groupId": "commons-logging",
+      "artifactId": "commons-logging",
+      "version": "1.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+      "resolved": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/commons-logging/commons-logging@1.3.6": {
+      "groupId": "commons-logging",
+      "artifactId": "commons-logging",
+      "version": "1.3.6",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f8ead8943401081dea0aa824b5b1ba40a0e4ed297a572a0f02258150a0b62357",
+      "resolved": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.3.6/commons-logging-1.3.6.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.grpc/grpc-api@1.70.0": {
+      "groupId": "io.grpc",
+      "artifactId": "grpc-api",
+      "version": "1.70.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "45faf2ac1bf2791e8fdabce53684a86b62c99b84cba26fb13a5ba3f4abf80d6c",
+      "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-api/1.70.0/grpc-api-1.70.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.grpc/grpc-context@1.27.2": {
+      "groupId": "io.grpc",
+      "artifactId": "grpc-context",
+      "version": "1.27.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "bcbf9055dff453fd6508bd7cca2a0aa2d5f059a9c94beed1f5fda1dc015607b8",
+      "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.27.2/grpc-context-1.27.2.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.grpc/grpc-context@1.70.0": {
+      "groupId": "io.grpc",
+      "artifactId": "grpc-context",
+      "version": "1.70.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "eb2824831c0ac03e741efda86b141aa863a481ebc4aaf5a5c1f13a481dbb40ff",
+      "resolved": "https://repo.maven.apache.org/maven2/io/grpc/grpc-context/1.70.0/grpc-context-1.70.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.opencensus/opencensus-api@0.31.1": {
+      "groupId": "io.opencensus",
+      "artifactId": "opencensus-api",
+      "version": "0.31.1",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
+      "resolved": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/io.opencensus/opencensus-contrib-http-util@0.31.1": {
+      "groupId": "io.opencensus",
+      "artifactId": "opencensus-contrib-http-util",
+      "version": "0.31.1",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a",
+      "resolved": "https://repo.maven.apache.org/maven2/io/opencensus/opencensus-contrib-http-util/0.31.1/opencensus-contrib-http-util-0.31.1.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/net.bytebuddy/byte-buddy-agent@1.12.19": {
+      "groupId": "net.bytebuddy",
+      "artifactId": "byte-buddy-agent",
+      "version": "1.12.19",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3a70240de7cdcde04e7c504c2327d7035b9c25ae0206881e3bf4e6798a273ed8",
+      "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.12.19/byte-buddy-agent-1.12.19.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/net.bytebuddy/byte-buddy-parent@1.12.19?type=pom": {
+      "groupId": "net.bytebuddy",
+      "artifactId": "byte-buddy-parent",
+      "version": "1.12.19",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "72ab6fef409e812921f4728b3c4b6ef4fa53bc25fabb0488fc2cae367368b54d",
+      "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-parent/1.12.19/byte-buddy-parent-1.12.19.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/net.bytebuddy/byte-buddy@1.12.19": {
+      "groupId": "net.bytebuddy",
+      "artifactId": "byte-buddy",
+      "version": "1.12.19",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "030704139e46f32c38d27060edee9e0676b0a0fff8a8be53461515154ba8a7be",
+      "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.12.19/byte-buddy-1.12.19.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-configuration2@2.15.1": {
       "groupId": "org.apache.commons",
       "artifactId": "commons-configuration2",
       "version": "2.15.1",
       "checksumAlgorithm": "SHA-256",
       "checksum": "61ba5eaab8a17087042fe3d6811573bb85ccbdd6bd9d21ad464e6e20559dd1e8",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-configuration2/2.15.1/commons-configuration2-2.15.1.jar",
-      "selectedVersion": "2.15.1",
-      "included": true,
-      "id": "org.apache.commons:commons-configuration2:2.15.1",
-      "children": [
-        {
-          "groupId": "commons-io",
-          "artifactId": "commons-io",
-          "version": "2.22.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "2b9a7b1f726fb86216dbd2c8321eabe0221dbd5b1be81c18e1cb53811b104758",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
-          "selectedVersion": "2.22.0",
-          "included": false,
-          "id": "commons-io:commons-io:2.22.0",
-          "parent": "org.apache.commons:commons-configuration2:2.15.1",
-          "children": []
-        },
-        {
-          "groupId": "commons-logging",
-          "artifactId": "commons-logging",
-          "version": "1.3.6",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "f8ead8943401081dea0aa824b5b1ba40a0e4ed297a572a0f02258150a0b62357",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.3.6/commons-logging-1.3.6.jar",
-          "selectedVersion": "1.3.6",
-          "included": true,
-          "id": "commons-logging:commons-logging:1.3.6",
-          "parent": "org.apache.commons:commons-configuration2:2.15.1",
-          "children": []
-        },
-        {
-          "groupId": "org.apache.commons",
-          "artifactId": "commons-lang3",
-          "version": "3.20.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
-          "selectedVersion": "3.20.0",
-          "included": true,
-          "id": "org.apache.commons:commons-lang3:3.20.0",
-          "parent": "org.apache.commons:commons-configuration2:2.15.1",
-          "children": []
-        },
-        {
-          "groupId": "org.apache.commons",
-          "artifactId": "commons-text",
-          "version": "1.15.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "58d2da30f058512a1e7f914e39241deca4dff5c27a085b4ed2faa9e7208067f6",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.15.0/commons-text-1.15.0.jar",
-          "selectedVersion": "1.15.0",
-          "included": true,
-          "id": "org.apache.commons:commons-text:1.15.0",
-          "parent": "org.apache.commons:commons-configuration2:2.15.1",
-          "children": [
-            {
-              "groupId": "org.apache.commons",
-              "artifactId": "commons-lang3",
-              "version": "3.20.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
-              "scope": "compile",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
-              "selectedVersion": "3.20.0",
-              "included": false,
-              "id": "org.apache.commons:commons-lang3:3.20.0",
-              "parent": "org.apache.commons:commons-text:1.15.0",
-              "children": []
-            }
-          ]
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.apache.commons/commons-lang3@3.20.0": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-lang3",
+      "version": "3.20.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.20.0/commons-lang3-3.20.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@100?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "100",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "cc4c5f7938254d178f178bbbd5dca1fa601e1d507ecf0c09898f92bea2406da9",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/100/commons-parent-100.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@34?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "34",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3a2e69d06d641d1f3b293126dc9e2e4ea6563bf8c36c87e0ab6fa4292d04b79c",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/34/commons-parent-34.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@42?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "42",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "cd313494c670b483ec256972af1698b330e598f807002354eb765479f604b09c",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/42/commons-parent-42.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@92?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "92",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "94f6c027b15f6402995dd1b2c7ea35bfe1ebc88b6832b3134368b41998721953",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/92/commons-parent-92.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@93?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "93",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "a88b5f6165a659bf835441837bcc5c53e99fde79b92cfbb86988ce2954cd5267",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/93/commons-parent-93.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@97?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "97",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "14366dcbef67a69bb2a8fe9ca7289c215381c5c25093542a499f9d523a2cad7b",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/97/commons-parent-97.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-parent@98?type=pom": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-parent",
+      "version": "98",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "d40318527f56033e0ff0789971cc38c856aa99a685eea11270814e7f1eda9fba",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/98/commons-parent-98.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.commons/commons-text@1.15.0": {
+      "groupId": "org.apache.commons",
+      "artifactId": "commons-text",
+      "version": "1.15.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "58d2da30f058512a1e7f914e39241deca4dff5c27a085b4ed2faa9e7208067f6",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.15.0/commons-text-1.15.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14": {
       "groupId": "org.apache.httpcomponents",
       "artifactId": "httpclient",
       "version": "4.5.14",
       "checksumAlgorithm": "SHA-256",
       "checksum": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.jar",
-      "selectedVersion": "4.5.14",
-      "included": true,
-      "id": "org.apache.httpcomponents:httpclient:4.5.14",
-      "children": [
-        {
-          "groupId": "commons-codec",
-          "artifactId": "commons-codec",
-          "version": "1.11",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.11/commons-codec-1.11.jar",
-          "selectedVersion": "1.11",
-          "included": true,
-          "id": "commons-codec:commons-codec:1.11",
-          "parent": "org.apache.httpcomponents:httpclient:4.5.14",
-          "children": []
-        },
-        {
-          "groupId": "commons-logging",
-          "artifactId": "commons-logging",
-          "version": "1.2",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
-          "selectedVersion": "1.3.6",
-          "included": false,
-          "id": "commons-logging:commons-logging:1.2",
-          "parent": "org.apache.httpcomponents:httpclient:4.5.14",
-          "children": []
-        },
-        {
-          "groupId": "org.apache.httpcomponents",
-          "artifactId": "httpcore",
-          "version": "4.4.16",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
-          "scope": "compile",
-          "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
-          "selectedVersion": "4.4.16",
-          "included": true,
-          "id": "org.apache.httpcomponents:httpcore:4.4.16",
-          "parent": "org.apache.httpcomponents:httpclient:4.5.14",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.apache.httpcomponents/httpcomponents-client@4.5.14?type=pom": {
+      "groupId": "org.apache.httpcomponents",
+      "artifactId": "httpcomponents-client",
+      "version": "4.5.14",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "5bad1de4f101447659f89d089868ccbad64a68cc503d2d65410b51f6904aa061",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.14/httpcomponents-client-4.5.14.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.httpcomponents/httpcomponents-core@4.4.16?type=pom": {
+      "groupId": "org.apache.httpcomponents",
+      "artifactId": "httpcomponents-core",
+      "version": "4.4.16",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "f2d75a2c2d423ad18539bf21656d56f88a4091944a662fcaf159d5ae283db7f7",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-core/4.4.16/httpcomponents-core-4.4.16.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.httpcomponents/httpcomponents-parent@11?type=pom": {
+      "groupId": "org.apache.httpcomponents",
+      "artifactId": "httpcomponents-parent",
+      "version": "11",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "a901f87b115c55070c7ee43efff63e20e7b02d30af2443ae292bf1f4e532d3aa",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16": {
+      "groupId": "org.apache.httpcomponents",
+      "artifactId": "httpcore",
+      "version": "4.4.16",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@13?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "13",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "ff513db0361fd41237bef4784968bc15aae478d4ec0a9496f811072ccaf3841d",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/13/apache-13.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@18?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "18",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "7831307285fd475bbc36b20ae38e7882f11c3153b1d5930f852d44eda8f33c17",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/18/apache-18.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@21?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "21",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "af10c108da014f17cafac7b52b2b4b5a3a1c18265fa2af97a325d9143537b380",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@35?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "35",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "ea297dcd114136e8b8e8b630230d52a76c2fc69f6c5db25d672b1857000728b8",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@37?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "37",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "524ec4787aff73af6b3a9fafa154c7f1881b648299b663fdbfcadda1286f2353",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/37/apache-37.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apache/apache@38?type=pom": {
+      "groupId": "org.apache",
+      "artifactId": "apache",
+      "version": "38",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "9b0a5f28ddfb4b7500a37022bee8245efdd044fb9a3d79fb827550923eccc4b5",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apache/apache/38/apache-38.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.apiguardian/apiguardian-api@1.1.2": {
+      "groupId": "org.apiguardian",
+      "artifactId": "apiguardian-api",
+      "version": "1.1.2",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
+      "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.json/json@20260814": {
       "groupId": "org.json",
       "artifactId": "json",
       "version": "20260814",
       "checksumAlgorithm": "SHA-256",
       "checksum": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/org/json/json/20260814/json-20260814.jar",
-      "selectedVersion": "20260814",
-      "included": true,
-      "id": "org.json:json:20260814",
-      "children": []
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.jspecify/jspecify@1.0.0": {
+      "groupId": "org.jspecify",
+      "artifactId": "jspecify",
+      "version": "1.0.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "resolved": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.14.4": {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-api",
+      "version": "5.14.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit.jupiter/junit-jupiter-engine@5.14.4": {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-engine",
+      "version": "5.14.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "e1e35cf651ae1635638d431ea4412d5c65938be54150444f07ba659586042b11",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit.jupiter/junit-jupiter-params@5.14.4": {
+      "groupId": "org.junit.jupiter",
+      "artifactId": "junit-jupiter-params",
+      "version": "5.14.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "28f2a8dab5b9d259b18fa6b0ba5a6f302cbc70dd875f42032ea9e3afea09a870",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.14.4/junit-jupiter-params-5.14.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit.jupiter/junit-jupiter@5.14.4": {
       "groupId": "org.junit.jupiter",
       "artifactId": "junit-jupiter",
       "version": "5.14.4",
       "checksumAlgorithm": "SHA-256",
       "checksum": "a573c9a99af73e1889d1d3ed7e12067c85cff6a821b96a1916e5ccccc375ae58",
-      "scope": "test",
       "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/5.14.4/junit-jupiter-5.14.4.jar",
-      "selectedVersion": "5.14.4",
-      "included": true,
-      "id": "org.junit.jupiter:junit-jupiter:5.14.4",
-      "children": [
-        {
-          "groupId": "org.junit.jupiter",
-          "artifactId": "junit-jupiter-api",
-          "version": "5.14.4",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar",
-          "selectedVersion": "5.14.4",
-          "included": true,
-          "id": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-          "parent": "org.junit.jupiter:junit-jupiter:5.14.4",
-          "children": [
-            {
-              "groupId": "org.apiguardian",
-              "artifactId": "apiguardian-api",
-              "version": "1.1.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
-              "selectedVersion": "1.1.2",
-              "included": true,
-              "id": "org.apiguardian:apiguardian-api:1.1.2",
-              "parent": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-              "children": []
-            },
-            {
-              "groupId": "org.junit.platform",
-              "artifactId": "junit-platform-commons",
-              "version": "1.14.4",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "55c8a0c069ac1bc4e1f8bbb26b5eae95cbd10e4ff1b23248441ab61a607381e1",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar",
-              "selectedVersion": "1.14.4",
-              "included": true,
-              "id": "org.junit.platform:junit-platform-commons:1.14.4",
-              "parent": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-              "children": [
-                {
-                  "groupId": "org.apiguardian",
-                  "artifactId": "apiguardian-api",
-                  "version": "1.1.2",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
-                  "scope": "test",
-                  "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
-                  "selectedVersion": "1.1.2",
-                  "included": false,
-                  "id": "org.apiguardian:apiguardian-api:1.1.2",
-                  "parent": "org.junit.platform:junit-platform-commons:1.14.4",
-                  "children": []
-                }
-              ]
-            },
-            {
-              "groupId": "org.opentest4j",
-              "artifactId": "opentest4j",
-              "version": "1.3.0",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
-              "selectedVersion": "1.3.0",
-              "included": true,
-              "id": "org.opentest4j:opentest4j:1.3.0",
-              "parent": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-              "children": []
-            }
-          ]
-        },
-        {
-          "groupId": "org.junit.jupiter",
-          "artifactId": "junit-jupiter-engine",
-          "version": "5.14.4",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "e1e35cf651ae1635638d431ea4412d5c65938be54150444f07ba659586042b11",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.jar",
-          "selectedVersion": "5.14.4",
-          "included": true,
-          "id": "org.junit.jupiter:junit-jupiter-engine:5.14.4",
-          "parent": "org.junit.jupiter:junit-jupiter:5.14.4",
-          "children": [
-            {
-              "groupId": "org.apiguardian",
-              "artifactId": "apiguardian-api",
-              "version": "1.1.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
-              "selectedVersion": "1.1.2",
-              "included": false,
-              "id": "org.apiguardian:apiguardian-api:1.1.2",
-              "parent": "org.junit.jupiter:junit-jupiter-engine:5.14.4",
-              "children": []
-            },
-            {
-              "groupId": "org.junit.jupiter",
-              "artifactId": "junit-jupiter-api",
-              "version": "5.14.4",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar",
-              "selectedVersion": "5.14.4",
-              "included": false,
-              "id": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-              "parent": "org.junit.jupiter:junit-jupiter-engine:5.14.4",
-              "children": []
-            },
-            {
-              "groupId": "org.junit.platform",
-              "artifactId": "junit-platform-engine",
-              "version": "1.14.4",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "3c7f3f84a6747aef0db6bd5fdd2a6c8fe37132e653c939bd67387377af66d91c",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar",
-              "selectedVersion": "1.14.4",
-              "included": true,
-              "id": "org.junit.platform:junit-platform-engine:1.14.4",
-              "parent": "org.junit.jupiter:junit-jupiter-engine:5.14.4",
-              "children": [
-                {
-                  "groupId": "org.apiguardian",
-                  "artifactId": "apiguardian-api",
-                  "version": "1.1.2",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
-                  "scope": "test",
-                  "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
-                  "selectedVersion": "1.1.2",
-                  "included": false,
-                  "id": "org.apiguardian:apiguardian-api:1.1.2",
-                  "parent": "org.junit.platform:junit-platform-engine:1.14.4",
-                  "children": []
-                },
-                {
-                  "groupId": "org.junit.platform",
-                  "artifactId": "junit-platform-commons",
-                  "version": "1.14.4",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "55c8a0c069ac1bc4e1f8bbb26b5eae95cbd10e4ff1b23248441ab61a607381e1",
-                  "scope": "test",
-                  "resolved": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar",
-                  "selectedVersion": "1.14.4",
-                  "included": false,
-                  "id": "org.junit.platform:junit-platform-commons:1.14.4",
-                  "parent": "org.junit.platform:junit-platform-engine:1.14.4",
-                  "children": []
-                },
-                {
-                  "groupId": "org.opentest4j",
-                  "artifactId": "opentest4j",
-                  "version": "1.3.0",
-                  "checksumAlgorithm": "SHA-256",
-                  "checksum": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
-                  "scope": "test",
-                  "resolved": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
-                  "selectedVersion": "1.3.0",
-                  "included": false,
-                  "id": "org.opentest4j:opentest4j:1.3.0",
-                  "parent": "org.junit.platform:junit-platform-engine:1.14.4",
-                  "children": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "groupId": "org.junit.jupiter",
-          "artifactId": "junit-jupiter-params",
-          "version": "5.14.4",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "28f2a8dab5b9d259b18fa6b0ba5a6f302cbc70dd875f42032ea9e3afea09a870",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-params/5.14.4/junit-jupiter-params-5.14.4.jar",
-          "selectedVersion": "5.14.4",
-          "included": true,
-          "id": "org.junit.jupiter:junit-jupiter-params:5.14.4",
-          "parent": "org.junit.jupiter:junit-jupiter:5.14.4",
-          "children": [
-            {
-              "groupId": "org.apiguardian",
-              "artifactId": "apiguardian-api",
-              "version": "1.1.2",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
-              "selectedVersion": "1.1.2",
-              "included": false,
-              "id": "org.apiguardian:apiguardian-api:1.1.2",
-              "parent": "org.junit.jupiter:junit-jupiter-params:5.14.4",
-              "children": []
-            },
-            {
-              "groupId": "org.junit.jupiter",
-              "artifactId": "junit-jupiter-api",
-              "version": "5.14.4",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar",
-              "selectedVersion": "5.14.4",
-              "included": false,
-              "id": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-              "parent": "org.junit.jupiter:junit-jupiter-params:5.14.4",
-              "children": []
-            }
-          ]
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.junit.platform/junit-platform-commons@1.14.4": {
+      "groupId": "org.junit.platform",
+      "artifactId": "junit-platform-commons",
+      "version": "1.14.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "55c8a0c069ac1bc4e1f8bbb26b5eae95cbd10e4ff1b23248441ab61a607381e1",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit.platform/junit-platform-engine@1.14.4": {
+      "groupId": "org.junit.platform",
+      "artifactId": "junit-platform-engine",
+      "version": "1.14.4",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3c7f3f84a6747aef0db6bd5fdd2a6c8fe37132e653c939bd67387377af66d91c",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.11.4?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.11.4",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "19d4b747b204805325b6334553296f986562277a4ac1cb5e593a5e4c4f5e4115",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.4/junit-bom-5.11.4.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.13.4?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.13.4",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "d7a08a99b2502f0bb68cd4e1f984f0bf69324aaa208bd0f73366c03fc3548a42",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.13.4/junit-bom-5.13.4.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.14.1?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.14.1",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "01b01dfa366550b40ac5760548a7d728b6109d17c451e83864d1e5e0ce862c94",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.1/junit-bom-5.14.1.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.14.2?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.14.2",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "ed2dcc7855bd460bccc93a1bf0c962e63b566ff7d8f1ded0f1f2593ba8183aaf",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.2/junit-bom-5.14.2.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.14.3?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.14.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "08a02856e487c9357f9b29e38745f8ae805848111e72d15aad0352338f1632e1",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.3/junit-bom-5.14.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.junit/junit-bom@5.14.4?type=pom": {
+      "groupId": "org.junit",
+      "artifactId": "junit-bom",
+      "version": "5.14.4",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "5706e8f29a0a07f56efbbea4a0670793414194bb8d24d8143ba1e787a2f32856",
+      "resolved": "https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.mockito/mockito-bom@4.11.0?type=pom": {
+      "groupId": "org.mockito",
+      "artifactId": "mockito-bom",
+      "version": "4.11.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "d8531a746c988f7f68ed5f188cdea945006aea993ec5df9e524e0d27d61491da",
+      "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.mockito/mockito-core@4.11.0": {
+      "groupId": "org.mockito",
+      "artifactId": "mockito-core",
+      "version": "4.11.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "4b909690cab288c761eb94c0bf0e814496cf3921d8affac84cd87774530351e5",
+      "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-core/4.11.0/mockito-core-4.11.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.mockito/mockito-inline@4.11.0": {
       "groupId": "org.mockito",
       "artifactId": "mockito-inline",
       "version": "4.11.0",
       "checksumAlgorithm": "SHA-256",
       "checksum": "ee52e1c299a632184fba274a9370993e09140429f5e516e6c5570fd6574b297f",
-      "scope": "test",
       "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-inline/4.11.0/mockito-inline-4.11.0.jar",
-      "selectedVersion": "4.11.0",
-      "included": true,
-      "id": "org.mockito:mockito-inline:4.11.0",
-      "children": [
-        {
-          "groupId": "org.mockito",
-          "artifactId": "mockito-core",
-          "version": "4.11.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "4b909690cab288c761eb94c0bf0e814496cf3921d8affac84cd87774530351e5",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-core/4.11.0/mockito-core-4.11.0.jar",
-          "selectedVersion": "4.11.0",
-          "included": true,
-          "id": "org.mockito:mockito-core:4.11.0",
-          "parent": "org.mockito:mockito-inline:4.11.0",
-          "children": [
-            {
-              "groupId": "net.bytebuddy",
-              "artifactId": "byte-buddy",
-              "version": "1.12.19",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "030704139e46f32c38d27060edee9e0676b0a0fff8a8be53461515154ba8a7be",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy/1.12.19/byte-buddy-1.12.19.jar",
-              "selectedVersion": "1.12.19",
-              "included": true,
-              "id": "net.bytebuddy:byte-buddy:1.12.19",
-              "parent": "org.mockito:mockito-core:4.11.0",
-              "children": []
-            },
-            {
-              "groupId": "net.bytebuddy",
-              "artifactId": "byte-buddy-agent",
-              "version": "1.12.19",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "3a70240de7cdcde04e7c504c2327d7035b9c25ae0206881e3bf4e6798a273ed8",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/net/bytebuddy/byte-buddy-agent/1.12.19/byte-buddy-agent-1.12.19.jar",
-              "selectedVersion": "1.12.19",
-              "included": true,
-              "id": "net.bytebuddy:byte-buddy-agent:1.12.19",
-              "parent": "org.mockito:mockito-core:4.11.0",
-              "children": []
-            },
-            {
-              "groupId": "org.objenesis",
-              "artifactId": "objenesis",
-              "version": "3.3",
-              "checksumAlgorithm": "SHA-256",
-              "checksum": "02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb",
-              "scope": "test",
-              "resolved": "https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.jar",
-              "selectedVersion": "3.3",
-              "included": true,
-              "id": "org.objenesis:objenesis:3.3",
-              "parent": "org.mockito:mockito-core:4.11.0",
-              "children": []
-            }
-          ]
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.mockito/mockito-junit-jupiter@4.11.0": {
       "groupId": "org.mockito",
       "artifactId": "mockito-junit-jupiter",
       "version": "4.11.0",
       "checksumAlgorithm": "SHA-256",
       "checksum": "f4b3694f60fccc7b520d8aea9b6c827d8e9949b652cad09fce10b546bf3ac537",
-      "scope": "test",
       "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-junit-jupiter/4.11.0/mockito-junit-jupiter-4.11.0.jar",
-      "selectedVersion": "4.11.0",
-      "included": true,
-      "id": "org.mockito:mockito-junit-jupiter:4.11.0",
-      "children": [
-        {
-          "groupId": "org.junit.jupiter",
-          "artifactId": "junit-jupiter-api",
-          "version": "5.14.4",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "aa1ae085fd92dfdbf85d867e60e59adc599bac183b46fc7e0698198bf426ad3f",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar",
-          "selectedVersion": "5.14.4",
-          "included": false,
-          "id": "org.junit.jupiter:junit-jupiter-api:5.14.4",
-          "parent": "org.mockito:mockito-junit-jupiter:4.11.0",
-          "children": []
-        },
-        {
-          "groupId": "org.mockito",
-          "artifactId": "mockito-core",
-          "version": "4.11.0",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "4b909690cab288c761eb94c0bf0e814496cf3921d8affac84cd87774530351e5",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/mockito/mockito-core/4.11.0/mockito-core-4.11.0.jar",
-          "selectedVersion": "4.11.0",
-          "included": false,
-          "id": "org.mockito:mockito-core:4.11.0",
-          "parent": "org.mockito:mockito-junit-jupiter:4.11.0",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.objenesis/objenesis-parent@3.3?type=pom": {
+      "groupId": "org.objenesis",
+      "artifactId": "objenesis-parent",
+      "version": "3.3",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "305c384aa2f1e1c7fe53a96da41c3ec35243b97d428d24a8f779818cc10be4ff",
+      "resolved": "https://repo.maven.apache.org/maven2/org/objenesis/objenesis-parent/3.3/objenesis-parent-3.3.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.objenesis/objenesis@3.3": {
+      "groupId": "org.objenesis",
+      "artifactId": "objenesis",
+      "version": "3.3",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb",
+      "resolved": "https://repo.maven.apache.org/maven2/org/objenesis/objenesis/3.3/objenesis-3.3.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.opentest4j/opentest4j@1.3.0": {
+      "groupId": "org.opentest4j",
+      "artifactId": "opentest4j",
+      "version": "1.3.0",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+      "resolved": "https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.slf4j/slf4j-api@2.0.20": {
       "groupId": "org.slf4j",
       "artifactId": "slf4j-api",
       "version": "2.0.20",
       "checksumAlgorithm": "SHA-256",
       "checksum": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
-      "scope": "compile",
       "resolved": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
-      "selectedVersion": "2.0.20",
-      "included": true,
-      "id": "org.slf4j:slf4j-api:2.0.20",
-      "children": []
+      "repositoryId": "central"
     },
-    {
+    "pkg:maven/org.slf4j/slf4j-bom@2.0.20?type=pom": {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-bom",
+      "version": "2.0.20",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "351a3d34f0886942268efcf291708c48dfadce7f2643837efdb4a6954d4e6c62",
+      "resolved": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.20/slf4j-bom-2.0.20.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.slf4j/slf4j-parent@2.0.20?type=pom": {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-parent",
+      "version": "2.0.20",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "d931cf99cfd3554d322809df03c43ef897082cd480d6ff91b44d8f067ca324c8",
+      "resolved": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.20/slf4j-parent-2.0.20.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.slf4j/slf4j-reload4j@2.0.20": {
       "groupId": "org.slf4j",
       "artifactId": "slf4j-reload4j",
       "version": "2.0.20",
       "checksumAlgorithm": "SHA-256",
       "checksum": "194277130731fe0ef2a7237759f31a71dc62c116aa4fce26effeb371576ee85b",
-      "scope": "test",
       "resolved": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-reload4j/2.0.20/slf4j-reload4j-2.0.20.jar",
-      "selectedVersion": "2.0.20",
-      "included": true,
-      "id": "org.slf4j:slf4j-reload4j:2.0.20",
-      "children": [
-        {
-          "groupId": "ch.qos.reload4j",
-          "artifactId": "reload4j",
-          "version": "1.2.22",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "222f90d3e69541218ef6e70547749d693bd4c1846817e5bd7949b3e28950f99f",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/ch/qos/reload4j/reload4j/1.2.22/reload4j-1.2.22.jar",
-          "selectedVersion": "1.2.22",
-          "included": true,
-          "id": "ch.qos.reload4j:reload4j:1.2.22",
-          "parent": "org.slf4j:slf4j-reload4j:2.0.20",
-          "children": []
-        },
-        {
-          "groupId": "org.slf4j",
-          "artifactId": "slf4j-api",
-          "version": "2.0.20",
-          "checksumAlgorithm": "SHA-256",
-          "checksum": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
-          "scope": "test",
-          "resolved": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
-          "selectedVersion": "2.0.20",
-          "included": false,
-          "id": "org.slf4j:slf4j-api:2.0.20",
-          "parent": "org.slf4j:slf4j-reload4j:2.0.20",
-          "children": []
-        }
-      ]
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.sonatype.oss/oss-parent@7?type=pom": {
+      "groupId": "org.sonatype.oss",
+      "artifactId": "oss-parent",
+      "version": "7",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "b51f8867c92b6a722499557fc3a1fdea77bdf9ef574722fe90ce436a29559454",
+      "resolved": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom",
+      "repositoryId": "central"
+    },
+    "pkg:maven/org.sonatype.oss/oss-parent@9?type=pom": {
+      "groupId": "org.sonatype.oss",
+      "artifactId": "oss-parent",
+      "version": "9",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+      "resolved": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom",
+      "repositoryId": "central"
     }
-  ],
-  "mavenPlugins": [],
+  },
   "metaData": {
     "environment": {
       "osName": "Linux",
@@ -1466,11 +2750,27 @@
     "config": {
       "includeMavenPlugins": false,
       "allowValidationFailure": false,
+      "allowPomValidationFailure": false,
+      "allowMavenPluginValidationFailure": false,
+      "allowEnvironmentalValidationFailure": false,
       "includeEnvironment": true,
       "reduced": false,
-      "mavenLockfileVersion": "5.5.2",
+      "mavenLockfileVersion": "5.19.2",
+      "mavenLockfileChecksum": "b2b099e2f5b39c4cf50ddd63dae22d1fcf501481fb07cbb78527c0af5cfd090d",
       "checksumMode": "local",
-      "checksumAlgorithm": "SHA-256"
+      "checksumAlgorithm": "SHA-256",
+      "includeBoms": true,
+      "allowBomValidationFailure": false,
+      "includeParentPom": true,
+      "allowParentPomValidationFailure": false,
+      "includeMavenExtensions": false,
+      "allowMavenExtensionsValidationFailure": false,
+      "hermetic": false
     }
-  }
+  },
+  "boms": [
+    {
+      "artifact": "pkg:maven/org.junit/junit-bom@5.14.4?type=pom"
+    }
+  ]
 }

@@ -2,9 +2,24 @@
   "artifactId": "databricks-sdk-parent",
   "groupId": "com.databricks",
   "version": "0.190.0",
-  "lockFileVersion": 1,
+  "pom": {
+    "artifact": "pkg:maven/com.databricks/databricks-sdk-parent@0.190.0?type=pom",
+    "relativePath": "pom.xml"
+  },
+  "lockFileVersion": 2,
   "dependencies": [],
   "mavenPlugins": [],
+  "mavenExtensions": [],
+  "artifacts": {
+    "pkg:maven/com.databricks/databricks-sdk-parent@0.190.0?type=pom": {
+      "groupId": "com.databricks",
+      "artifactId": "databricks-sdk-parent",
+      "version": "0.190.0",
+      "type": "pom",
+      "checksumAlgorithm": "SHA-256",
+      "checksum": "3e25d8480c2c6dc247b1449dd5044882580d8cd096e1350d7c7633496910cf49"
+    }
+  },
   "metaData": {
     "environment": {
       "osName": "Linux",
@@ -14,11 +29,23 @@
     "config": {
       "includeMavenPlugins": false,
       "allowValidationFailure": false,
+      "allowPomValidationFailure": false,
+      "allowMavenPluginValidationFailure": false,
+      "allowEnvironmentalValidationFailure": false,
       "includeEnvironment": true,
       "reduced": false,
-      "mavenLockfileVersion": "5.5.2",
+      "mavenLockfileVersion": "5.19.2",
+      "mavenLockfileChecksum": "b2b099e2f5b39c4cf50ddd63dae22d1fcf501481fb07cbb78527c0af5cfd090d",
       "checksumMode": "local",
-      "checksumAlgorithm": "SHA-256"
+      "checksumAlgorithm": "SHA-256",
+      "includeBoms": true,
+      "allowBomValidationFailure": false,
+      "includeParentPom": true,
+      "allowParentPomValidationFailure": false,
+      "includeMavenExtensions": false,
+      "allowMavenExtensionsValidationFailure": false,
+      "hermetic": false
     }
-  }
+  },
+  "boms": []
 }
