@@ -11,7 +11,7 @@ import com.databricks.sdk.support.Generated;
  * Catalog documentation].
  *
  * <p>[Unity Catalog documentation]:
- * https://docs.databricks.com/en/data-governance/unity-catalog/index.html#resource-quotas
+ * https://docs.databricks.com/aws/en/resources/manage-resource-quotas
  *
  * <p>This is the high-level interface, that contains generated methods.
  *

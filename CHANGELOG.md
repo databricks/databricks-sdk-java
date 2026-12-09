@@ -1,5 +1,14 @@
 # Version changelog
 
+## Release v0.190.0 (2026-12-09)
+
+### API Changes
+* Add `clientSecretExpireTime` and `principalId` fields for `com.databricks.sdk.service.oauth2.CreateCustomAppIntegrationOutput`.
+* Add `principalId` field for `com.databricks.sdk.service.oauth2.GetCustomAppIntegrationOutput`.
+* Add `CAN_EDIT` enum value for `com.databricks.sdk.service.jobs.JobPermissionLevel`.
+* Add `CAN_EDIT` enum value for `com.databricks.sdk.service.pipelines.PipelinePermissionLevel`.
+* [Breaking] Remove `step` field for `com.databricks.sdk.service.ml.SawtoothWindow`.
+
 ## Release v0.189.0 (2026-12-07)
 
 ### API Changes

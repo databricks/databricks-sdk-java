@@ -15,7 +15,10 @@ public class ListCommandsResponse {
   @JsonProperty("commands")
   private Collection<Command> commands;
 
-  /** Token to retrieve the next page. Empty when there are no more results. */
+  /**
+   * Token to retrieve the next page. Empty when there are no more results. To list every command,
+   * repeat the request with `page_token` set to this value until it is empty.
+   */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

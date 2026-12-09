@@ -4,6 +4,12 @@ import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.core.logging.Logger;
 import com.databricks.sdk.core.logging.LoggerFactory;
+import com.databricks.sdk.mixin.FilesExtDownload.ByteRange;
+import com.databricks.sdk.mixin.FilesExtDownload.DownloadClient;
+import com.databricks.sdk.mixin.FilesExtDownload.RangeResponse;
+import com.databricks.sdk.mixin.FilesExtDownload.ResilientDownload;
+import com.databricks.sdk.mixin.FilesExtRetry.Budget;
+import com.databricks.sdk.mixin.FilesExtRetry.Cancelled;
 import com.databricks.sdk.mixin.FilesExtRetry.Decision;
 import com.databricks.sdk.mixin.FilesExtRetry.Failure;
 import com.databricks.sdk.mixin.FilesExtRetry.RequestFailed;
@@ -15,6 +21,7 @@ import com.databricks.sdk.mixin.FilesExtUploadWalk.MultipartSession;
 import com.databricks.sdk.mixin.FilesExtUploadWalk.UploadClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,7 +29,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
@@ -41,6 +50,8 @@ final class FilesExtPresigned {
   private static final Logger LOG = LoggerFactory.getLogger(FilesExtPresigned.class);
 
   static final String UPLOAD_PART_URLS_PATH = "/api/2.0/fs/create-upload-part-urls";
+
+  static final String DOWNLOAD_URL_PATH = "/api/2.0/fs/create-download-url";
 
   /** A URL's query, to cut: a signed URL carries its signature there. */
   private static final Pattern URL_QUERY = Pattern.compile("(\\S)\\?\\S+");
@@ -150,9 +161,16 @@ final class FilesExtPresigned {
    * IO_OFFLOAD: parts go to presigned URLs on cloud storage, without credentials; the session and
    * the URLs come from the Files API 2.0 on the workspace host. No single shot.
    */
-  static final class PresignedClient implements UploadClient {
+  static final class PresignedClient implements UploadClient, DownloadClient {
     private final FilesExtEndpointClients.Transfer transfer;
     private final FilesExtEndpoint endpoint;
+
+    /**
+     * The download URL of each path, shared by every range of its download. Kept with its failure
+     * and its first range's status, so a client serves one transfer: clients are built per
+     * transfer.
+     */
+    private final Map<String, DownloadUrls> downloadUrls = new HashMap<>();
 
     PresignedClient(FilesExtEndpointClients.Transfer transfer, FilesExtEndpoint endpoint) {
       FilesExtEndpointClients.requireWorkspaceHost(endpoint, transfer);
@@ -218,6 +236,225 @@ final class FilesExtPresigned {
             new Failure(FilesExtEndpointClients.unexpected(response.value), Decision.WALK));
       }
       return Result.of(new PresignedSession(this, path, token, batchSize));
+    }
+
+    private DownloadUrls downloadUrlsFor(String path, TransferStatus status) {
+      synchronized (downloadUrls) {
+        // The URL is created with the status of the first range that asks.
+        return downloadUrls.computeIfAbsent(
+            path,
+            p ->
+                new DownloadUrls(
+                    () ->
+                        control(
+                            () ->
+                                parseDownloadUrl(
+                                    transfer.postJson(
+                                        DOWNLOAD_URL_PATH,
+                                        FilesExtEndpointClients.query(
+                                            "path", p, "expire_time", transfer.urlExpireTime()),
+                                        null)),
+                            status)));
+      }
+    }
+
+    private static PresignedUrl parseDownloadUrl(JsonNode response) {
+      if (!response.path("url").isTextual()) {
+        throw new IllegalArgumentException("Missing 'url' in response data");
+      }
+      Map<String, String> headers = new LinkedHashMap<>();
+      for (JsonNode h : response.path("headers")) {
+        headers.put(h.path("name").asText(), h.path("value").asText());
+      }
+      return new PresignedUrl(response.get("url").asText(), headers, 0);
+    }
+
+    @Override
+    public Result<ResilientDownload> getFileRange(
+        String path, ByteRange range, String ifUnmodifiedSinceOrNull, TransferStatus status) {
+      DownloadUrls urls = downloadUrlsFor(path, status);
+      Budget budget = transfer.cloudBudget();
+      return ResilientDownload.open(
+          (requested, guard, expectedLength, attemptStatus) -> {
+            for (int refreshes = 0; ; refreshes++) {
+              Result<RangeResponse> result =
+                  FilesExtRetry.retry(
+                      () -> getOnce(urls, requested, guard, expectedLength, attemptStatus),
+                      PresignedSession::decide,
+                      budget,
+                      attemptStatus,
+                      transfer.timer);
+              if (!(result.failed() && result.failure.error instanceof UrlExpired)) {
+                return result;
+              }
+              if (refreshes >= transfer.urlRefreshes) {
+                return Result.failed(
+                    new Failure(
+                        new IllegalArgumentException(
+                            "Exceeded maximum retries for downloading with presigned URL: URL"
+                                + " expired too many times"),
+                        Decision.WALK));
+              }
+            }
+          },
+          transfer.resumeBudget(),
+          status,
+          range,
+          ifUnmodifiedSinceOrNull);
+    }
+
+    private RangeResponse getOnce(
+        DownloadUrls urls,
+        ByteRange requested,
+        String guard,
+        Long expectedLength,
+        TransferStatus status)
+        throws Exception {
+      DownloadUrls.Versioned url = urls.urlFor(status);
+      Map<String, String> added = FilesExtEndpointClients.rangeHeaders(requested, guard);
+      // Header names match whatever their case, as the HTTP client sends them.
+      Set<String> urlHeaderNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+      urlHeaderNames.addAll(url.url.headers.keySet());
+      Set<String> overlap = new TreeSet<>();
+      for (String name : added.keySet()) {
+        if (urlHeaderNames.contains(name)) {
+          overlap.add(name);
+        }
+      }
+      if (!overlap.isEmpty()) {
+        throw new IllegalArgumentException(
+            "Provided headers overlap with required headers from the CSP API bundle: " + overlap);
+      }
+      // Through the configured HTTP client, without workspace credentials.
+      Request request =
+          new Request("GET", url.url.url).withHeaders(added).withHeaders(url.url.headers);
+      Response response = transfer.cloud.execute(request);
+      int code = response.getStatusCode();
+      if (code == 200 || code == 201 || code == 206) {
+        InputStream body =
+            response.getBody() == null ? new ByteArrayInputStream(new byte[0]) : response.getBody();
+        Long contentLength;
+        try {
+          contentLength =
+              FilesExtEndpointClients.optionalLong(response.getFirstHeader("Content-Length"));
+        } catch (NumberFormatException e) {
+          body.close();
+          throw e;
+        }
+        RangeResponse range =
+            new RangeResponse(
+                contentLength,
+                response.getFirstHeader("Content-Type"),
+                response.getFirstHeader("Last-Modified"),
+                body);
+        return FilesExtEndpointClients.checkRange(
+            requested, code, range, expectedLength, "presigned URL");
+      }
+      String body = FilesExtEndpointClients.readBody(response);
+      if (isUrlExpired(code, body)) {
+        LOG.info("Presigned URL expired, fetching a new one.");
+        urls.invalidate(url.version);
+        throw new UrlExpired("The presigned download URL expired");
+      }
+      String message = "Unsuccessful download. " + cloudError(code, body);
+      // The body is not passed on: a JSON error from the cloud or a proxy may echo the signed URL.
+      throw new RequestFailed(
+          FilesExtEndpointClients.responseError(response, "", message), code, null);
+    }
+  }
+
+  /**
+   * The presigned URL every range of one download shares: created on first use by one range while
+   * the others wait for it, and replaced once it expires. A failure to create it is kept, so that
+   * every range sees the same failure and none can commit an endpoint that is failing.
+   */
+  static final class DownloadUrls {
+    /** How often a range waiting for the URL checks whether the transfer was cancelled. */
+    private static final long CANCEL_CHECK_MILLIS = 100;
+
+    /** A URL and the version that may invalidate it. */
+    static final class Versioned {
+      final PresignedUrl url;
+      final int version;
+
+      Versioned(PresignedUrl url, int version) {
+        this.url = url;
+        this.version = version;
+      }
+    }
+
+    interface Mint {
+      Result<PresignedUrl> mint();
+    }
+
+    private final Mint mint;
+    private PresignedUrl current;
+    private int version;
+    private Failure failure;
+    private boolean minting;
+
+    DownloadUrls(Mint mint) {
+      this.mint = mint;
+    }
+
+    /**
+     * The current URL, created if there is none, or the creation's failure as RequestFailed. It is
+     * created outside the lock, as it is a request to the workspace, and a range waiting for it
+     * stops once the transfer is cancelled.
+     */
+    Versioned urlFor(TransferStatus status) throws RequestFailed, InterruptedException {
+      synchronized (this) {
+        while (true) {
+          if (failure != null || current != null) {
+            return currentOrThrow();
+          }
+          if (status.cancelled()) {
+            throw new Cancelled();
+          }
+          if (!minting) {
+            minting = true;
+            break;
+          }
+          wait(CANCEL_CHECK_MILLIS);
+        }
+      }
+      Result<PresignedUrl> minted;
+      try {
+        minted = mint.mint();
+      } catch (RuntimeException | Error e) {
+        synchronized (this) {
+          minting = false;
+          notifyAll();
+        }
+        throw e;
+      }
+      synchronized (this) {
+        minting = false;
+        notifyAll();
+        if (minted.failed()) {
+          failure = minted.failure;
+        } else {
+          current = minted.value;
+        }
+        return currentOrThrow();
+      }
+    }
+
+    private Versioned currentOrThrow() throws RequestFailed {
+      if (failure != null) {
+        throw new RequestFailed(failure.error, null, failure.decision);
+      }
+      return new Versioned(current, version);
+    }
+
+    /**
+     * Drops the URL if it is still the one of {@code expired}, so that the next use replaces it.
+     */
+    synchronized void invalidate(int expired) {
+      if (expired == version) {
+        current = null;
+        version++;
+      }
     }
   }
 
@@ -347,7 +584,7 @@ final class FilesExtPresigned {
           null);
     }
 
-    private static Decision decide(Exception failure) {
+    static Decision decide(Exception failure) {
       if (failure instanceof UrlExpired) {
         // Not retried here: the caller replaces the URL, up to its own limit.
         return Decision.WALK;

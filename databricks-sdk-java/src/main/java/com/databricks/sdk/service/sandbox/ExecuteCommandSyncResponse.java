@@ -44,11 +44,7 @@ public class ExecuteCommandSyncResponse {
   @JsonProperty("stdout")
   private String stdout;
 
-  /**
-   * True when `stdout` / `stderr` were truncated because the captured output exceeded the server's
-   * per-response size cap. The dropped output is not included in this response and is not
-   * recoverable through this unary API.
-   */
+  /** True when stdout or stderr exceeded its independent 512 KiB capture cap. */
   @JsonProperty("truncated")
   private Boolean truncated;
 

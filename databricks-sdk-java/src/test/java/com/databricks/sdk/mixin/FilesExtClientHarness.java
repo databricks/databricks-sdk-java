@@ -55,6 +55,12 @@ final class FilesExtClientHarness {
   }
 
   FilesExtClientHarness(Function<HttpClient, HttpClient> wrap, String workspaceIdOrNull) {
+    this(wrap, workspaceIdOrNull, false);
+  }
+
+  /** As above, with the configuration's {@code disableRetries} as given. */
+  FilesExtClientHarness(
+      Function<HttpClient, HttpClient> wrap, String workspaceIdOrNull, boolean retriesDisabled) {
     HttpClient http = wrap.apply(fake);
     DatabricksConfig config =
         new DatabricksConfig()
@@ -71,7 +77,8 @@ final class FilesExtClientHarness {
             workspaceIdOrNull,
             timer,
             Clock.fixed(Instant.parse("2026-11-12T00:00:00Z"), ZoneOffset.UTC),
-            Duration.ofMinutes(5));
+            Duration.ofMinutes(5),
+            retriesDisabled);
   }
 
   WorkspaceFilesClient workspace() {

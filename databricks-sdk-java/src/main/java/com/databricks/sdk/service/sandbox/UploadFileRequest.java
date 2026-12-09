@@ -11,14 +11,13 @@ import java.util.Objects;
 
 @Generated
 public class UploadFileRequest {
-  /** The complete file contents. An empty body creates an empty file. */
+  /** The file contents as raw bytes. An empty body creates an empty file. */
   @JsonIgnore private InputStream contents;
 
   /**
-   * Whether to replace an existing file. Defaults to true when omitted. If false, the upload
-   * atomically creates the file only if the destination does not exist, equivalent to
-   * If-None-Match: *. An existing entry returns 412 Precondition Failed. Explicit true conflicts
-   * with If-None-Match: *.
+   * Whether to replace an existing file. Defaults to true. When false, an existing destination
+   * returns 412 Precondition Failed. Equivalent to `If-None-Match: *`; conflicting options return
+   * 400.
    */
   @JsonIgnore
   @QueryParam("overwrite")

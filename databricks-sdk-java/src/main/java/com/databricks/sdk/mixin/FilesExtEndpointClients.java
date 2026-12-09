@@ -10,6 +10,10 @@ import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.core.logging.Logger;
 import com.databricks.sdk.core.logging.LoggerFactory;
 import com.databricks.sdk.core.utils.Timer;
+import com.databricks.sdk.mixin.FilesExtDownload.ByteRange;
+import com.databricks.sdk.mixin.FilesExtDownload.DownloadClient;
+import com.databricks.sdk.mixin.FilesExtDownload.RangeResponse;
+import com.databricks.sdk.mixin.FilesExtDownload.ResilientDownload;
 import com.databricks.sdk.mixin.FilesExtRetry.Budget;
 import com.databricks.sdk.mixin.FilesExtRetry.Failure;
 import com.databricks.sdk.mixin.FilesExtRetry.RequestFailed;
@@ -18,9 +22,11 @@ import com.databricks.sdk.mixin.FilesExtRetry.Send;
 import com.databricks.sdk.mixin.FilesExtRetry.TransferStatus;
 import com.databricks.sdk.mixin.FilesExtUploadWalk.MultipartSession;
 import com.databricks.sdk.mixin.FilesExtUploadWalk.UploadClient;
+import com.databricks.sdk.service.files.DownloadResponse;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
@@ -75,6 +81,8 @@ final class FilesExtEndpointClients {
     final int cloudMaxRetries;
     final int urlRefreshes;
     final Duration urlExpiration;
+    final Integer downloadMaxResumes;
+    final int downloadMaxResumesWithoutProgress;
 
     /** The caller's {@code disableRetries}: every request is sent once, without backoff. */
     final boolean retriesDisabled;
@@ -121,6 +129,20 @@ final class FilesExtEndpointClients {
       this.cloudMaxRetries = 3;
       this.urlRefreshes = 3;
       this.urlExpiration = Duration.ofHours(1);
+      // How often a download may resume, in total and without progress.
+      this.downloadMaxResumes = null;
+      this.downloadMaxResumesWithoutProgress = 1;
+    }
+
+    /**
+     * How often a download may resume after a break: in all, and in a row without progress. With
+     * retries off, never: a break walks if nothing reached the caller yet, and fails otherwise.
+     */
+    Budget resumeBudget() {
+      return new Budget(
+          retriesDisabled ? Integer.valueOf(0) : downloadMaxResumes,
+          retryTimeout,
+          downloadMaxResumesWithoutProgress);
     }
 
     /**
@@ -302,6 +324,48 @@ final class FilesExtEndpointClients {
     }
   }
 
+  /** The headers of a GET of a byte range. */
+  static Map<String, String> rangeHeaders(ByteRange range, String ifUnmodifiedSinceOrNull) {
+    Map<String, String> headers = new LinkedHashMap<>();
+    headers.put("Accept", "application/octet-stream");
+    if (!range.isWholeFile()) {
+      headers.put("Range", range.header());
+    }
+    if (ifUnmodifiedSinceOrNull != null && !ifUnmodifiedSinceOrNull.isEmpty()) {
+      headers.put("If-Unmodified-Since", ifUnmodifiedSinceOrNull);
+    }
+    return headers;
+  }
+
+  /** A header's integer value, or null without one; a malformed one fails. */
+  static Long optionalLong(String value) {
+    return value == null ? null : Long.valueOf(value.trim());
+  }
+
+  /**
+   * Returns the response if it answers the requested range: a 206, or a 200 of exactly the
+   * requested length. A 200 with the whole file must not be written at the range's offset, so
+   * anything else is closed and fails, which walks.
+   */
+  static RangeResponse checkRange(
+      ByteRange requested,
+      int status,
+      RangeResponse response,
+      Long expectedLengthOrNull,
+      String source) {
+    if (requested.isWholeFile() || status == 206) {
+      return response;
+    }
+    if (status == 200
+        && expectedLengthOrNull != null
+        && expectedLengthOrNull.equals(response.contentLengthOrNull)) {
+      return response;
+    }
+    response.close();
+    throw new IllegalArgumentException(
+        "Received " + status + " from " + source + " for " + requested.header());
+  }
+
   static Map<String, String> query(String... namesAndValues) {
     Map<String, String> query = new LinkedHashMap<>();
     for (int i = 0; i < namesAndValues.length; i += 2) {
@@ -315,7 +379,7 @@ final class FilesExtEndpointClients {
    * #WORKSPACE_MAX_SINGLE_SHOT_SIZE}, with the API client's budget. Its multipart session, used
    * through the storage proxy, comes with the endpoint clients beyond the built-in order.
    */
-  static final class WorkspaceFilesClient implements UploadClient {
+  static final class WorkspaceFilesClient implements UploadClient, DownloadClient {
     private final Transfer transfer;
     private final FilesExtEndpoint endpoint;
 
@@ -393,6 +457,43 @@ final class FilesExtEndpointClients {
     public Result<MultipartSession> initiateUpload(
         String path, Boolean overwriteOrNull, TransferStatus status, int batchSize) {
       throw new UnsupportedOperationException("The workspace Files API client takes single shots");
+    }
+
+    @Override
+    public Result<ResilientDownload> getFileRange(
+        String path, ByteRange range, String ifUnmodifiedSinceOrNull, TransferStatus status) {
+      return ResilientDownload.open(
+          (requested, guard, expectedLength, attemptStatus) ->
+              transfer.workspaceCall(
+                  () -> getOnce(path, requested, guard, expectedLength),
+                  transfer.apiClientBudget(),
+                  attemptStatus),
+          transfer.resumeBudget(),
+          status,
+          range,
+          ifUnmodifiedSinceOrNull);
+    }
+
+    private RangeResponse getOnce(
+        String path, ByteRange requested, String guard, Long expectedLength)
+        throws IOException, RequestFailed {
+      Request request = new Request("GET", filesApiPath(path));
+      rangeHeaders(requested, guard).forEach(request::withHeader);
+      if (transfer.workspaceIdOrNull != null) {
+        request.withHeader("X-Databricks-Workspace-Id", transfer.workspaceIdOrNull);
+      }
+      // The API client keeps no status on a success; its HTTP client recorded it.
+      FilesExtRetry.Answered<DownloadResponse> answered =
+          transfer.execute(request, DownloadResponse.class);
+      DownloadResponse answer = answered.value;
+      InputStream body =
+          answer.getContents() == null
+              ? new ByteArrayInputStream(new byte[0])
+              : answer.getContents();
+      RangeResponse response =
+          new RangeResponse(
+              answer.getContentLength(), answer.getContentType(), answer.getLastModified(), body);
+      return checkRange(requested, answered.statusCode, response, expectedLength, "the Files API");
     }
   }
 }

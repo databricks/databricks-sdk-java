@@ -22,7 +22,8 @@ public class PipelineTestOptions {
    * A list of test files or folders to run, as absolute workspace paths inside the pipeline's test
    * sources. A path outside the test sources is rejected. To run one test, append `::` and the test
    * name to a file path, for example `/Workspace/orders/tests/test_orders.py::test_backfill`. When
-   * empty, every test in the test sources runs.
+   * empty, pytest collects tests from all declared test sources (still filtered by `pytest_args` if
+   * set). The list supports at most 1000 entries, each up to 4096 characters.
    */
   @JsonProperty("test_selection")
   private Collection<String> testSelection;

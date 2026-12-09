@@ -15,7 +15,7 @@ import com.databricks.sdk.support.Paginator;
  * Catalog documentation].
  *
  * <p>[Unity Catalog documentation]:
- * https://docs.databricks.com/en/data-governance/unity-catalog/index.html#resource-quotas
+ * https://docs.databricks.com/aws/en/resources/manage-resource-quotas
  */
 @Generated
 public class ResourceQuotasAPI {

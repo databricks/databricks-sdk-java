@@ -1,108 +1,52 @@
-# Contributing to Databricks Java SDK
+# Contributing to the Databricks SDK for Java
 
----
+We welcome community contributions through the [issue tracker](https://github.com/databricks/databricks-sdk-java/issues). Bug reports, root-cause analyses, feature requests, and documentation fixes help us understand what matters most and improve the SDK.
 
-- [Issues for new contributors](#issues-for-new-contributors)
-- [Contribution Workflow](#contribution-workflow)
-- [Development Environment Setup](#development-environment-setup)
-- [Contributing documentation](#contributing-documentation)
-- [Debugging](#debugging)
-- [Testing](#testing)
-- [Code conventions](#code-conventions)
+**We won't merge external pull requests.** The SDK is developed in Databricks' internal repository and published here. Pull requests opened in this repository will not be merged.
 
-We happily welcome contributions to the Databricks Java SDK. We use GitHub Issues to track community reported issues and GitHub Pull Requests for accepting changes.
+## Why we don't accept pull requests
 
-## Issues for new contributors
+Thank you to everyone who has contributed PRs, reviews, and feedback over the years. Your work has helped shape this SDK. Open source development has changed a lot in the last year, though. Writing a PR is now cheap, but reviewing one and making sure it fits the internal architecture of Databricks is not, and our small team can't keep up with the growing number of issues and PRs.
 
-New contributors should look for the following tags when searching for a first contribution to the Databricks Java SDK code base. We strongly recommend that new contributors tackle “good first issue” projects first; this helps the contributor become familiar with the contribution workflow, and for the core devs to become acquainted with the contributor.
+Using issues as the entry point works better for everyone:
 
-[good first issue](https://github.com/databricks/databricks-sdk-java/labels/good%20first%20issue)
+- **Most of the SDK is generated.** API clients for all services, including everything under `databricks-sdk-java/src/main/java/com/databricks/sdk/service`, are generated from the Databricks API specification, which lives in our internal repository. Changes to generated code were never possible in this repo.
+- **Handwritten code needs internal context.** PRs on the handwritten parts of the SDK often depend on context that is only available inside Databricks. That leads to long, frustrating review cycles for contributors.
+- **Changes ship with the API.** SDK changes and the API changes they depend on can be built, tested, and released together.
+- **API teams own their surfaces.** APIs changing in ways that break typed clients like the Java SDK has been a long-standing frustration. With the SDK next to the APIs, these regressions can be caught before they roll out.
 
-## Developer Certificate of Origin
+Incoming issues are triaged and either fixed in the SDK or routed to the owning product team when the problem is in the API itself rather than the client.
 
-To contribute to this repository, you must sign off your commits to certify that you have the right to contribute the code and that it complies with the open source license.
-You can easily do this by adding a "Signed-off-by" line to your commit message to certify your compliance. Please use use your real name as pseudonymous/anonymous contributions are not accepted.
+The best way to help is with detailed bug reports, reproduction steps, debug logs, root-cause analysis, and design discussion in issues. Understanding the problem and picking the right fix is usually the hard part. Once that is clear, the implementation is the easy bit.
 
-```
-Signed-off-by: Joe Smith <joe.smith@email.com>
-```
+## Reporting bugs
 
-If you set your `user.name` and `user.email` git configs, you can sign your commit automatically with git commit -s:
+Before opening a new issue, search the [existing issues](https://github.com/databricks/databricks-sdk-java/issues). If someone already reported the problem, add your details to that issue instead of opening a new one.
 
-```
-git commit -s -m "Your commit message"
-```
+Open an [SDK issue](https://github.com/databricks/databricks-sdk-java/issues/new?template=sdk-issue.md) and include as much of the following as you can:
 
+- The SDK version from your `pom.xml` or build file, the Java version, and the OS. If you aren't on the [latest release](https://github.com/databricks/databricks-sdk-java/releases), please try it first.
+- A minimal Java code sample that reproduces the problem.
+- The steps to reproduce, plus the expected and actual behavior.
+- The debug log from your program with TRACE logging enabled, for example `log4j.logger.com.databricks=TRACE` in your `log4j.properties` file. **Remove tokens, passwords, workspace URLs, and other sensitive information first.**
+- Whether this is a regression, and if so, the last version where it worked.
+- Any root-cause analysis, technical observations, or ideas for a fix.
 
-## Contribution Workflow
+## Requesting features or missing fields
 
-Code contributions—bug fixes, new development, test improvement—all follow a GitHub-centered workflow. To participate in Databricks Java SDK development, set up a GitHub account. Then:
+Open a [feature request](https://github.com/databricks/databricks-sdk-java/issues/new?template=feature_request.md), or add a 👍 to an existing one that describes the same need. Explain your use case and the behavior you'd like. If the request is for a new service, method, or field, link to the relevant page in the [Databricks REST API reference](https://docs.databricks.com/api/).
 
-1. Fork the repo you plan to work on. Go to the project repo page and use the Fork button. This will create a copy of the repo, under your username. (For more details on how to fork a repository see [this guide](https://help.github.com/articles/fork-a-repo/).)
+## Reporting documentation issues
 
-1. Clone down the repo to your local system.
+Open an [SDK issue](https://github.com/databricks/databricks-sdk-java/issues/new?template=sdk-issue.md) with a link to the affected page (including the section anchor) and a description of what is wrong or missing.
 
-    ```bash
-    git clone git@github.com:YOUR_USER_NAME/databricks-sdk-java.git
-    ```
+## Questions
 
-1. Create a new branch to hold your work.
+The issue tracker is for bug reports and feature requests. For other questions:
 
-    ```bash
-    git checkout -b new-branch-name
-    ```
+- Databricks SDK for Java usage: [Databricks Community](https://community.databricks.com) or [Stack Overflow](https://stackoverflow.com/questions/tagged/databricks) with the `databricks` tag.
+- General Databricks questions: [Databricks Help Center](https://help.databricks.com/).
 
-1. Work on your new code. Write and run tests.
+## Security
 
-1. Commit your changes.
-
-    ```bash
-    git add -A
-
-    git commit -s -m "commit message here"
-    ```
-
-1. Push your changes to your GitHub repo.
-
-    ```bash
-    git push origin branch-name
-    ```
-
-1. Open a Pull Request (PR). Go to the original project repo on GitHub. There will be a message about your recently pushed branch, asking if you would like to open a pull request. Follow the prompts, compare across repositories, and submit the PR. This will send an email to the committers. You may want to consider sending an email to the mailing list for more visibility. (For more details, see the [GitHub guide on PRs](https://help.github.com/articles/creating-a-pull-request-from-a-fork).)
-
-Maintainers and other contributors will review your PR. Please participate in the conversation, and try to make any requested changes. Once the PR is approved, the code will be merged.
-
-Additional git and GitHub resources:
-
-[Git documentation](https://git-scm.com/documentation)
-[Git development workflow](https://docs.scipy.org/doc/numpy/dev/development_workflow.html)
-[Resolving merge conflicts](https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/)
-
-## Development Environment Setup
-
-We recommend using IntelliJ to develop the Java SDK. You can download the community edition [here](https://www.jetbrains.com/idea/download/). Once you have IntelliJ installed, open the SDK project by selecting `File -> Open` and selecting the `databricks-sdk-java` folder. Ensure that you have the Maven plugin loaded.
-
-## Contributing documentation
-
-We welcome any contributions to improving documentation of the Databricks Java SDK. All documentation contributions should be as detailed as possible. Please note that many files of the SDK are autogenerated, including all files in the `databricks-sdk-java/src/main/java/com/databricks/sdk/service` directory, so manual edits to those files will be overwritten.
-
-## Debugging
-
-The Databricks Java SDK uses the [SLF4J](https://www.slf4j.org/) logging framework. To enable debug logging, add the following line to your `log4j.properties` file:
-
-```
-log4j.logger.com.databricks.sdk=DEBUG
-```
-
-## Testing
-
-- All changes to the SDK should be covered by unit tests.
-- Tests must be hermetic and must not require a live Databricks workspace or account.
-- API behavior should be tested at the HTTP boundary with local fixtures when request routing, pagination, streaming, headers, or response decoding are relevant.
-- Unit-level mocks remain appropriate for isolated control-flow behavior.
-
-## Code conventions
-
-- Files should not be larger than 600 lines
-- Single function should fit to be seen on 13" screen: no more than 40 lines of code. Only exception to this rule is in `*Test.java` or `*IT.java` test suites.
-- There should be no unnecessary exports. Classes and functions should be private by default unless they are of value outside the package.
+If you find a security vulnerability, don't open a public issue. Report it to [security@databricks.com](mailto:security@databricks.com).

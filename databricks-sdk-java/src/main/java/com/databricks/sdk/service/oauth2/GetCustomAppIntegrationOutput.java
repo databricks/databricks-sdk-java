@@ -44,6 +44,10 @@ public class GetCustomAppIntegrationOutput {
   @JsonProperty("name")
   private String name;
 
+  /** The principal id of the service principal associated with this OAuth app. */
+  @JsonProperty("principal_id")
+  private Long principalId;
+
   /** OAuth redirect URLs the application is allowed to use in the authorization flow. */
   @JsonProperty("redirect_urls")
   private Collection<String> redirectUrls;
@@ -126,6 +130,15 @@ public class GetCustomAppIntegrationOutput {
     return name;
   }
 
+  public GetCustomAppIntegrationOutput setPrincipalId(Long principalId) {
+    this.principalId = principalId;
+    return this;
+  }
+
+  public Long getPrincipalId() {
+    return principalId;
+  }
+
   public GetCustomAppIntegrationOutput setRedirectUrls(Collection<String> redirectUrls) {
     this.redirectUrls = redirectUrls;
     return this;
@@ -175,6 +188,7 @@ public class GetCustomAppIntegrationOutput {
         && Objects.equals(creatorUsername, that.creatorUsername)
         && Objects.equals(integrationId, that.integrationId)
         && Objects.equals(name, that.name)
+        && Objects.equals(principalId, that.principalId)
         && Objects.equals(redirectUrls, that.redirectUrls)
         && Objects.equals(scopes, that.scopes)
         && Objects.equals(tokenAccessPolicy, that.tokenAccessPolicy)
@@ -191,6 +205,7 @@ public class GetCustomAppIntegrationOutput {
         creatorUsername,
         integrationId,
         name,
+        principalId,
         redirectUrls,
         scopes,
         tokenAccessPolicy,
@@ -207,6 +222,7 @@ public class GetCustomAppIntegrationOutput {
         .add("creatorUsername", creatorUsername)
         .add("integrationId", integrationId)
         .add("name", name)
+        .add("principalId", principalId)
         .add("redirectUrls", redirectUrls)
         .add("scopes", scopes)
         .add("tokenAccessPolicy", tokenAccessPolicy)
