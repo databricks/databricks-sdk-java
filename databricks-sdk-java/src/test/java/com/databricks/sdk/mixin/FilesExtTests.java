@@ -52,7 +52,25 @@ final class FilesExtTests {
 
   static final class DownloadClients extends FilesExtDownloadClientsTest {}
 
+  static final class DownloadApi extends FilesExtDownloadApiTest {}
+
+  static final class StorageProxy extends FilesExtStorageProxyTest {}
+
+  static final class FilesApiV3 extends FilesExtFilesApiV3Test {}
+
+  static final class ClientsFor extends FilesExtClientsForTest {}
+
+  static final class DiscoverySwitch extends FilesExtDiscoverySwitchTest {}
+
+  static final class Fuzz extends FilesExtFuzzTest {}
+
+  static final class EndpointHealth extends FilesExtEndpointHealthTest {}
+
+  static final class EndpointSkip extends FilesExtEndpointSkipTest {}
+
   static final class FakeServer extends FilesExtFakeServerTest {}
+
+  static final class Transfer extends FilesExtTransferTest {}
 
   static final class Contract extends FilesExtContractTest {}
 

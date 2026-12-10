@@ -22,6 +22,25 @@ public class SawtoothWindow {
   private Duration delay;
 
   /**
+   * The step in use, resolved when the feature was created. Always populated on read. Features
+   * created before this field existed report their step_duration, or 24 hours when that is unset.
+   */
+  @JsonProperty("effective_step_duration")
+  private Duration effectiveStepDuration;
+
+  /**
+   * How often the batch-computed part of the window refreshes. The served window covers between
+   * window_duration - step_duration and window_duration of data. Must be one of 1h, 2h, 3h, 4h, 6h,
+   * 8h, 12h or 24h, and window_duration must be more than twice the step. Defaults to 24h.
+   */
+  @JsonProperty("step_duration")
+  private Duration stepDuration;
+
+  /** How the step is chosen. The value is returned exactly as it was sent at creation. */
+  @JsonProperty("step_policy")
+  private SawtoothWindowStepPolicy stepPolicy;
+
+  /**
    * The duration of the window. Must be positive and span more than twice the step (two days at the
    * default 24h step) when set, so that both the batch (N-1 day) and stale-path (N-2 day) partial
    * aggregates are well defined. The duration need not be a whole number of days (e.g. 3 days 15
@@ -39,6 +58,33 @@ public class SawtoothWindow {
     return delay;
   }
 
+  public SawtoothWindow setEffectiveStepDuration(Duration effectiveStepDuration) {
+    this.effectiveStepDuration = effectiveStepDuration;
+    return this;
+  }
+
+  public Duration getEffectiveStepDuration() {
+    return effectiveStepDuration;
+  }
+
+  public SawtoothWindow setStepDuration(Duration stepDuration) {
+    this.stepDuration = stepDuration;
+    return this;
+  }
+
+  public Duration getStepDuration() {
+    return stepDuration;
+  }
+
+  public SawtoothWindow setStepPolicy(SawtoothWindowStepPolicy stepPolicy) {
+    this.stepPolicy = stepPolicy;
+    return this;
+  }
+
+  public SawtoothWindowStepPolicy getStepPolicy() {
+    return stepPolicy;
+  }
+
   public SawtoothWindow setWindowDuration(Duration windowDuration) {
     this.windowDuration = windowDuration;
     return this;
@@ -53,18 +99,25 @@ public class SawtoothWindow {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     SawtoothWindow that = (SawtoothWindow) o;
-    return Objects.equals(delay, that.delay) && Objects.equals(windowDuration, that.windowDuration);
+    return Objects.equals(delay, that.delay)
+        && Objects.equals(effectiveStepDuration, that.effectiveStepDuration)
+        && Objects.equals(stepDuration, that.stepDuration)
+        && Objects.equals(stepPolicy, that.stepPolicy)
+        && Objects.equals(windowDuration, that.windowDuration);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(delay, windowDuration);
+    return Objects.hash(delay, effectiveStepDuration, stepDuration, stepPolicy, windowDuration);
   }
 
   @Override
   public String toString() {
     return new ToStringer(SawtoothWindow.class)
         .add("delay", delay)
+        .add("effectiveStepDuration", effectiveStepDuration)
+        .add("stepDuration", stepDuration)
+        .add("stepPolicy", stepPolicy)
         .add("windowDuration", windowDuration)
         .toString();
   }

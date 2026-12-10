@@ -42,6 +42,13 @@ public class Schedule {
   @JsonProperty("enabled")
   private Boolean enabled;
 
+  /**
+   * Run when new files arrive at the datasource's location. Only datasource schedules accept this
+   * timing.
+   */
+  @JsonProperty("file_arrival")
+  private FileArrivalSchedule fileArrival;
+
   public Schedule setAtLeastEvery(String atLeastEvery) {
     this.atLeastEvery = atLeastEvery;
     return this;
@@ -87,6 +94,15 @@ public class Schedule {
     return enabled;
   }
 
+  public Schedule setFileArrival(FileArrivalSchedule fileArrival) {
+    this.fileArrival = fileArrival;
+    return this;
+  }
+
+  public FileArrivalSchedule getFileArrival() {
+    return fileArrival;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -96,12 +112,14 @@ public class Schedule {
         && Objects.equals(computeGroup, that.computeGroup)
         && Objects.equals(continuous, that.continuous)
         && Objects.equals(cronExpression, that.cronExpression)
-        && Objects.equals(enabled, that.enabled);
+        && Objects.equals(enabled, that.enabled)
+        && Objects.equals(fileArrival, that.fileArrival);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(atLeastEvery, computeGroup, continuous, cronExpression, enabled);
+    return Objects.hash(
+        atLeastEvery, computeGroup, continuous, cronExpression, enabled, fileArrival);
   }
 
   @Override
@@ -112,6 +130,7 @@ public class Schedule {
         .add("continuous", continuous)
         .add("cronExpression", cronExpression)
         .add("enabled", enabled)
+        .add("fileArrival", fileArrival)
         .toString();
   }
 }

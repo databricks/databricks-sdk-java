@@ -1,5 +1,13 @@
 # Version changelog
 
+## Release v0.191.0 (2026-12-10)
+
+### API Changes
+* Add `com.databricks.sdk.service.workspacefilesv2` package.
+* Add `workspaceClient.workspaceFilesV2()` service.
+* Add `fileArrival` field for `com.databricks.sdk.service.lakewatch.Schedule`.
+* Add `effectiveStepDuration`, `stepDuration` and `stepPolicy` fields for `com.databricks.sdk.service.ml.SawtoothWindow`.
+
 ## Release v0.190.0 (2026-12-09)
 
 ### API Changes

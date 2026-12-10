@@ -297,6 +297,8 @@ import com.databricks.sdk.service.workspace.ReposService;
 import com.databricks.sdk.service.workspace.SecretsService;
 import com.databricks.sdk.service.workspace.WorkspaceAPI;
 import com.databricks.sdk.service.workspace.WorkspaceService;
+import com.databricks.sdk.service.workspacefilesv2.WorkspaceFilesV2API;
+import com.databricks.sdk.service.workspacefilesv2.WorkspaceFilesV2Service;
 import com.databricks.sdk.support.Generated;
 
 /** Entry point for accessing Databricks workspace-level APIs */
@@ -446,6 +448,7 @@ public class WorkspaceClient {
   private WorkspaceBindingsAPI workspaceBindingsAPI;
   private WorkspaceConfAPI workspaceConfAPI;
   private WorkspaceEntityTagAssignmentsAPI workspaceEntityTagAssignmentsAPI;
+  private WorkspaceFilesV2API workspaceFilesV2API;
   private WorkspaceIamV2API workspaceIamV2API;
   private WorkspaceSettingsV2API workspaceSettingsV2API;
   private GroupsAPI groupsAPI;
@@ -601,6 +604,7 @@ public class WorkspaceClient {
     workspaceBindingsAPI = new WorkspaceBindingsAPI(apiClient);
     workspaceConfAPI = new WorkspaceConfAPI(apiClient);
     workspaceEntityTagAssignmentsAPI = new WorkspaceEntityTagAssignmentsAPI(apiClient);
+    workspaceFilesV2API = new WorkspaceFilesV2API(apiClient);
     workspaceIamV2API = new WorkspaceIamV2API(apiClient);
     workspaceSettingsV2API = new WorkspaceSettingsV2API(apiClient);
     groupsAPI = new GroupsAPI(apiClient);
@@ -2346,6 +2350,11 @@ public class WorkspaceClient {
     return workspaceEntityTagAssignmentsAPI;
   }
 
+  /** Lists the objects in a workspace directory, one page at a time. */
+  public WorkspaceFilesV2API workspaceFilesV2() {
+    return workspaceFilesV2API;
+  }
+
   /**
    * These APIs are used to manage identities and the workspace access of these identities in
    * Databricks.
@@ -4019,6 +4028,17 @@ public class WorkspaceClient {
   public WorkspaceClient withWorkspaceEntityTagAssignmentsAPI(
       WorkspaceEntityTagAssignmentsAPI workspaceEntityTagAssignments) {
     this.workspaceEntityTagAssignmentsAPI = workspaceEntityTagAssignments;
+    return this;
+  }
+
+  /** Replace the default WorkspaceFilesV2Service with a custom implementation. */
+  public WorkspaceClient withWorkspaceFilesV2Impl(WorkspaceFilesV2Service workspaceFilesV2) {
+    return this.withWorkspaceFilesV2API(new WorkspaceFilesV2API(workspaceFilesV2));
+  }
+
+  /** Replace the default WorkspaceFilesV2API with a custom implementation. */
+  public WorkspaceClient withWorkspaceFilesV2API(WorkspaceFilesV2API workspaceFilesV2) {
+    this.workspaceFilesV2API = workspaceFilesV2;
     return this;
   }
 

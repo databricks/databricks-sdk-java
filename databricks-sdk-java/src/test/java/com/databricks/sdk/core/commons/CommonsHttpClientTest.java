@@ -2,18 +2,34 @@ package com.databricks.sdk.core.commons;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.databricks.sdk.core.DatabricksError;
 import com.databricks.sdk.core.FixtureServer;
+import com.databricks.sdk.core.error.ApiErrors;
 import com.databricks.sdk.core.http.HttpClient;
 import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.http.Response;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.SocketTimeoutException;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Stream;
+import java.util.zip.GZIPOutputStream;
 import org.apache.commons.io.IOUtils;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.client.methods.Configurable;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 class CommonsHttpClientTest {
   @Test
@@ -192,6 +208,315 @@ class CommonsHttpClientTest {
       assertEquals(
           server.getUrl() + "/login.html?error=private-link-validation-error",
           out.getUrl().toString());
+    }
+  }
+
+  private static final byte[] PLAIN =
+      "plain bytes, stored gzip-encoded".getBytes(StandardCharsets.UTF_8);
+  private static final byte[] GZIPPED = gzip(PLAIN);
+  // "é" is two bytes, C3 A9; the range bytes=0-6 ends between them.
+  private static final byte[] JSON = "{\"a\":\"\u00e9\"}".getBytes(StandardCharsets.UTF_8);
+  private static final byte[] ERROR =
+      "{\"error_code\":\"NOT_FOUND\",\"message\":\"No such file\"}"
+          .getBytes(StandardCharsets.UTF_8);
+
+  private static byte[] gzip(byte[] plain) {
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    try (GZIPOutputStream z = new GZIPOutputStream(out)) {
+      z.write(plain);
+    } catch (IOException e) {
+      throw new IllegalStateException(e);
+    }
+    return out.toByteArray();
+  }
+
+  /** The bytes a body read into a String gives back. */
+  private static byte[] asText(byte[] bytes) {
+    return new String(bytes, StandardCharsets.UTF_8).getBytes(StandardCharsets.UTF_8);
+  }
+
+  private static String hex(byte[] bytes) {
+    StringBuilder out = new StringBuilder();
+    for (byte b : bytes) {
+      out.append(String.format("%02x", b));
+    }
+    return out.toString();
+  }
+
+  /**
+   * A server answering each path with fixed bytes and headers, a Range with 206, and recording the
+   * Accept-Encoding it was sent.
+   */
+  private static final class StoredBytesServer implements AutoCloseable {
+    final HttpServer server;
+    final AtomicReference<String> acceptEncoding = new AtomicReference<>();
+
+    StoredBytesServer() throws IOException {
+      server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+      serve("/gzip", 200, "application/octet-stream", "gzip", GZIPPED);
+      serve("/json", 200, "application/json", null, JSON);
+      serve("/json-charset", 200, "application/json; charset=utf-8", null, JSON);
+      serve("/no-type", 200, null, null, PLAIN);
+      serve("/error-json", 404, "application/json", null, ERROR);
+      serve("/error-gzip", 500, "application/json", "gzip", gzip(ERROR));
+      server.createContext(
+          "/redirect",
+          exchange -> {
+            exchange.getResponseHeaders().add("Location", "/gzip");
+            exchange.sendResponseHeaders(HttpURLConnection.HTTP_MOVED_TEMP, -1);
+            exchange.close();
+          });
+      server.createContext(
+          "/slow",
+          exchange -> {
+            try {
+              Thread.sleep(2_000);
+            } catch (InterruptedException e) {
+              Thread.currentThread().interrupt();
+            }
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+          });
+      server.start();
+    }
+
+    private void serve(String path, int status, String type, String encoding, byte[] stored) {
+      server.createContext(
+          path,
+          exchange -> {
+            acceptEncoding.set(exchange.getRequestHeaders().getFirst("Accept-Encoding"));
+            byte[] body = stored;
+            int code = status;
+            String range = exchange.getRequestHeaders().getFirst("Range");
+            if (range != null) {
+              String[] bounds = range.substring("bytes=".length()).split("-");
+              body =
+                  Arrays.copyOfRange(
+                      stored, Integer.parseInt(bounds[0]), Integer.parseInt(bounds[1]) + 1);
+              code = 206;
+            }
+            if (type != null) {
+              exchange.getResponseHeaders().add("Content-Type", type);
+            }
+            if (encoding != null) {
+              exchange.getResponseHeaders().add("Content-Encoding", encoding);
+            }
+            respond(exchange, code, body);
+          });
+    }
+
+    private static void respond(HttpExchange exchange, int code, byte[] body) throws IOException {
+      exchange.sendResponseHeaders(code, body.length);
+      try (OutputStream out = exchange.getResponseBody()) {
+        out.write(body);
+      }
+    }
+
+    String url(String path) {
+      return "http://127.0.0.1:" + server.getAddress().getPort() + path;
+    }
+
+    @Override
+    public void close() {
+      server.stop(0);
+    }
+  }
+
+  /**
+   * The status, whether the body was streamed, the body's bytes, its Content-Encoding and
+   * Content-Length, and the Accept-Encoding the server saw; or the exception's class.
+   */
+  private static List<Object> outcome(HttpClient client, Request in, StoredBytesServer server) {
+    server.acceptEncoding.set(null);
+    Response out;
+    try {
+      out = client.execute(in);
+    } catch (Exception e) {
+      return Collections.singletonList(e.getClass().getSimpleName());
+    }
+    byte[] body;
+    try (InputStream stream = out.getBody()) {
+      body = stream == null ? new byte[0] : IOUtils.toByteArray(stream);
+    } catch (IOException e) {
+      return Collections.singletonList(e.getClass().getSimpleName());
+    }
+    return Arrays.asList(
+        out.getStatusCode(),
+        "\"<InputStream>\"".equals(out.getDebugBody()),
+        hex(body),
+        out.getFirstHeader("Content-Encoding"),
+        out.getFirstHeader("Content-Length"),
+        server.acceptEncoding.get());
+  }
+
+  static Stream<Arguments> responseBodies() {
+    String gzipLength = String.valueOf(GZIPPED.length);
+    byte[] gzipRange = Arrays.copyOfRange(GZIPPED, 2, 10);
+    byte[] jsonRange = Arrays.copyOfRange(JSON, 0, 7);
+    return Stream.of(
+        Arguments.of(
+            "raw: a gzip body is returned as stored, with its headers",
+            true,
+            "/gzip",
+            null,
+            null,
+            Arrays.asList(200, true, hex(GZIPPED), "gzip", gzipLength, null)),
+        Arguments.of(
+            "raw: a range of a gzip body is returned as stored",
+            true,
+            "/gzip",
+            "bytes=2-9",
+            null,
+            Arrays.asList(206, true, hex(gzipRange), "gzip", "8", null)),
+        Arguments.of(
+            "raw: a JSON range that splits a character is streamed as stored",
+            true,
+            "/json",
+            "bytes=0-6",
+            null,
+            Arrays.asList(206, true, hex(jsonRange), null, "7", null)),
+        Arguments.of(
+            "raw: JSON with a charset is streamed",
+            true,
+            "/json-charset",
+            null,
+            null,
+            Arrays.asList(200, true, hex(JSON), null, String.valueOf(JSON.length), null)),
+        Arguments.of(
+            "raw: a body without a Content-Type is streamed",
+            true,
+            "/no-type",
+            null,
+            null,
+            Arrays.asList(200, true, hex(PLAIN), null, String.valueOf(PLAIN.length), null)),
+        Arguments.of(
+            "raw: an Accept-Encoding the caller sets is sent",
+            true,
+            "/gzip",
+            null,
+            "gzip",
+            Arrays.asList(200, true, hex(GZIPPED), "gzip", gzipLength, "gzip")),
+        Arguments.of(
+            "raw: a JSON error is read as text",
+            true,
+            "/error-json",
+            null,
+            null,
+            Arrays.asList(404, false, hex(ERROR), null, String.valueOf(ERROR.length), null)),
+        Arguments.of(
+            "raw: a gzip error is decompressed and read as text",
+            true,
+            "/error-gzip",
+            null,
+            null,
+            Arrays.asList(500, false, hex(ERROR), null, null, null)),
+        Arguments.of(
+            "default: a gzip body is decompressed and its headers removed",
+            false,
+            "/gzip",
+            null,
+            null,
+            Arrays.asList(200, true, hex(PLAIN), null, null, "gzip,deflate")),
+        Arguments.of(
+            "default: a JSON range is read as text",
+            false,
+            "/json",
+            "bytes=0-6",
+            null,
+            Arrays.asList(206, false, hex(asText(jsonRange)), null, "7", "gzip,deflate")),
+        Arguments.of(
+            "default: a body without a Content-Type fails",
+            false,
+            "/no-type",
+            null,
+            null,
+            Collections.singletonList("NullPointerException")));
+  }
+
+  // Each request asks for a non-JSON body, as a file download does.
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("responseBodies")
+  void rawResponseBody_returnsSuccessfulBodiesAsStored(
+      String name, boolean raw, String path, String range, String acceptEncoding, List<Object> want)
+      throws IOException {
+    try (StoredBytesServer server = new StoredBytesServer()) {
+      HttpClient client = new CommonsHttpClient.Builder().withTimeoutSeconds(30).build();
+      Request in =
+          new Request("GET", server.url(path)).withHeader("Accept", "application/octet-stream");
+      if (range != null) {
+        in.withHeader("Range", range);
+      }
+      if (acceptEncoding != null) {
+        in.withHeader("Accept-Encoding", acceptEncoding);
+      }
+      if (raw) {
+        in.withRawResponseBody();
+      }
+
+      assertEquals(want, outcome(client, in, server));
+    }
+  }
+
+  @Test
+  void rawResponseBody_aGzipErrorIsParsedIntoItsCodeAndMessage() throws IOException {
+    try (StoredBytesServer server = new StoredBytesServer()) {
+      HttpClient client = new CommonsHttpClient.Builder().withTimeoutSeconds(30).build();
+      Request in =
+          new Request("GET", server.url("/error-gzip"))
+              .withHeader("Accept", "application/octet-stream")
+              .withRawResponseBody();
+
+      DatabricksError error = ApiErrors.getDatabricksError(client.execute(in));
+
+      assertEquals(
+          Arrays.asList(500, "NOT_FOUND", "No such file"),
+          Arrays.asList(error.getStatusCode(), error.getErrorCode(), error.getMessage()));
+    }
+  }
+
+  static Stream<Arguments> rawRedirects() {
+    return Stream.of(
+        Arguments.of("redirects on by default are followed", null, true, 200),
+        Arguments.of("redirects turned off on the request are not followed", false, true, 302),
+        Arguments.of(
+            "redirects turned off in the client's config are not followed", null, false, 302),
+        Arguments.of(
+            "the client's config wins over the request turning them on", true, false, 302));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("rawRedirects")
+  void rawResponseBody_keepsTheRedirectSettings(
+      String name, Boolean onRequest, boolean inConfig, int wantStatus) throws IOException {
+    try (StoredBytesServer server = new StoredBytesServer()) {
+      HttpClient client =
+          new CommonsHttpClient.Builder()
+              .withRequestConfig(RequestConfig.custom().setRedirectsEnabled(inConfig).build())
+              .build();
+      Request in = new Request("GET", server.url("/redirect")).withRawResponseBody();
+      if (onRequest != null) {
+        in.setRedirectionBehavior(onRequest);
+      }
+
+      Response out = client.execute(in);
+      if (out.getBody() != null) {
+        out.getBody().close();
+      }
+
+      assertEquals(wantStatus, out.getStatusCode());
+    }
+  }
+
+  @Test
+  void rawResponseBody_keepsTheClientsTimeouts() throws IOException {
+    try (StoredBytesServer server = new StoredBytesServer()) {
+      HttpClient client =
+          new CommonsHttpClient.Builder()
+              .withRequestConfig(RequestConfig.custom().setSocketTimeout(200).build())
+              .build();
+      Request in = new Request("GET", server.url("/slow")).withRawResponseBody();
+
+      assertThrows(SocketTimeoutException.class, () -> client.execute(in));
     }
   }
 }

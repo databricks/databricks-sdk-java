@@ -19,6 +19,9 @@ import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.mixin.FilesExtDownload.ByteRange;
 import com.databricks.sdk.mixin.FilesExtDownload.DownloadClient;
 import com.databricks.sdk.mixin.FilesExtDownload.ResilientDownload;
+import com.databricks.sdk.mixin.FilesExtEndpoint.Kind;
+import com.databricks.sdk.mixin.FilesExtEndpointClients.FilesApiClient;
+import com.databricks.sdk.mixin.FilesExtEndpointClients.FilesApiV3Client;
 import com.databricks.sdk.mixin.FilesExtFakeServer.Fault;
 import com.databricks.sdk.mixin.FilesExtPresigned.DownloadUrls;
 import com.databricks.sdk.mixin.FilesExtPresigned.PresignedUrl;
@@ -48,6 +51,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -136,6 +140,61 @@ public class FilesExtDownloadClientsTest {
 
   private static TransferStatus last() {
     return new TransferStatus(true, 0);
+  }
+
+  /** The kinds of endpoint a file is downloaded from. */
+  enum FileEndpoint {
+    WORKSPACE,
+    PRESIGNED,
+    STORAGE_PROXY,
+    FILES_API_V3
+  }
+
+  /**
+   * Every file GET asks the HTTP client for the body as stored, so the default client neither reads
+   * a JSON-typed file as text nor decompresses a gzip-encoded one.
+   */
+  @ParameterizedTest(name = "{0}")
+  @EnumSource(FileEndpoint.class)
+  void everyFileGet_asksForTheBodyAsStored(FileEndpoint endpoint) {
+    List<Request> requests = new ArrayList<>();
+    FilesExtClientHarness h = harness(TEN, requests);
+    DownloadClient client;
+    String host;
+    switch (endpoint) {
+      case WORKSPACE:
+        client = h.workspace();
+        host = h.cfg.workspaceHost;
+        break;
+      case PRESIGNED:
+        client = h.presigned();
+        host = h.cfg.cloudHost;
+        break;
+      case STORAGE_PROXY:
+        client =
+            new FilesApiClient(
+                h.transfer,
+                new FilesExtEndpoint(Kind.FILES_API_V2, "http://" + h.cfg.storageProxyHost, true));
+        host = h.cfg.storageProxyHost;
+        break;
+      default:
+        client =
+            new FilesApiV3Client(
+                h.transfer,
+                new FilesExtEndpoint(Kind.FILES_API_V3, "https://" + h.cfg.rigHost, true));
+        host = h.cfg.rigHost;
+    }
+
+    Object read = read(client.getFileRange(PATH, new ByteRange(0, null), null, last()));
+
+    List<Boolean> raw = new ArrayList<>();
+    for (Request get : on(requests, host, "GET")) {
+      raw.add(get.isRawResponseBody());
+    }
+    assertEquals(
+        Arrays.asList(true, Collections.singletonList(true)),
+        Arrays.asList(Arrays.equals(TEN, bytes(read)), raw));
+    h.assertNoViolations();
   }
 
   @Test

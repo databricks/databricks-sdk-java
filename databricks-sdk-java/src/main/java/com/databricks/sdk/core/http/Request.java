@@ -22,6 +22,7 @@ public class Request {
   private final Map<String, String> headers = new HashMap<>();
   private final Map<String, List<String>> query = new TreeMap<>();
   private Optional<Boolean> redirectionBehavior = Optional.empty();
+  private boolean rawResponseBody = false;
 
   /**
    * The body of the request for requests with streaming bodies. At most one of {@link #bodyStream}
@@ -191,7 +192,8 @@ public class Request {
         && url.equals(request.url)
         && Objects.equals(query, request.query)
         && Objects.equals(bodyStream, request.bodyStream)
-        && Objects.equals(redirectionBehavior, request.redirectionBehavior);
+        && Objects.equals(redirectionBehavior, request.redirectionBehavior)
+        && rawResponseBody == request.rawResponseBody;
   }
 
   @Override
@@ -213,5 +215,25 @@ public class Request {
 
   public void setRedirectionBehavior(boolean redirectionBehavior) {
     this.redirectionBehavior = Optional.of(redirectionBehavior);
+  }
+
+  /**
+   * Asks for a successful response's body exactly as the server sent it: streamed whatever its
+   * {@code Content-Type}, and not decompressed, so its {@code Content-Encoding} and {@code
+   * Content-Length} headers still describe it. By default the client reads a JSON body into memory
+   * as text, and decompresses a body it asked to be compressed.
+   *
+   * <p>Only {@link com.databricks.sdk.core.commons.CommonsHttpClient} honours this. Another {@link
+   * HttpClient} may ignore it, so a caller that needs the bytes as sent must still check them, for
+   * example against the length it asked for.
+   */
+  public Request withRawResponseBody() {
+    this.rawResponseBody = true;
+    return this;
+  }
+
+  /** Whether {@link #withRawResponseBody()} was called. */
+  public boolean isRawResponseBody() {
+    return rawResponseBody;
   }
 }

@@ -8,26 +8,37 @@ import com.databricks.sdk.core.logging.LoggerFactory;
 import com.databricks.sdk.core.retry.NoRetryStrategyPicker;
 import com.databricks.sdk.core.utils.SystemTimer;
 import com.databricks.sdk.core.utils.Timer;
+import com.databricks.sdk.service.files.DownloadRequest;
+import com.databricks.sdk.service.files.DownloadResponse;
 import com.databricks.sdk.service.files.FilesAPI;
 import com.databricks.sdk.service.files.FilesService;
+import com.databricks.sdk.service.files.GetMetadataResponse;
 import com.databricks.sdk.service.files.UploadRequest;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.channels.Channels;
 import java.nio.channels.SeekableByteChannel;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.FileSystemException;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * The Files API, with the client of the Files transfer extension. Use {@link #of(WorkspaceClient)}
  * to reach the methods that {@code workspaceClient.files()} does not declare. Its uploads send a
- * file of any size, in parts and in parallel, through presigned URLs or else the workspace's Files
- * API. Download is the generated single-request call.
+ * file of any size, in parts and in parallel, and its downloads resume a download that breaks off,
+ * through presigned URLs or else the workspace's Files API.
  *
  * <p>The extension needs the client's {@link DatabricksConfig}. A {@code FilesExt} built with one
  * has a copy of the API client that sends each workspace call once, and retries the extension's
@@ -43,6 +54,10 @@ public class FilesExt extends FilesAPI {
    */
   static final String DISABLE_ENV = "DATABRICKS_DISABLE_EXPERIMENTAL_FILES_API_CLIENT";
 
+  /** The environment variable that turns endpoint discovery on; see {@link #discoveryOn}. */
+  static final String ENABLE_ENDPOINTS_ENV =
+      "DATABRICKS_EXPERIMENTAL_FILES_EXT_ENABLE_ENDPOINTS_API";
+
   /**
    * The workspace API client the transfer extension sends through, one attempt per call, or null if
    * this {@code FilesExt} has no extension.
@@ -55,8 +70,19 @@ public class FilesExt extends FilesAPI {
   private final Tuning tuning = new Tuning();
 
   /**
-   * The endpoints, resolved on the first transfer: the built-in order, presigned URLs then the
-   * workspace's Files API, without asking the workspace for its list.
+   * Which endpoints keep failing, one per direction: an endpoint can fail downloads and still take
+   * uploads, and the order decides how an upload sends its data (multipart or a single shot), not
+   * only where.
+   */
+  private final FilesExtEndpointHealth downloadHealth =
+      new FilesExtEndpointHealth(() -> tuning.clock, tuning);
+
+  private final FilesExtEndpointHealth uploadHealth =
+      new FilesExtEndpointHealth(() -> tuning.clock, tuning);
+
+  /**
+   * The endpoints, resolved on the first transfer: the list the workspace gives when discovery is
+   * turned on, otherwise the built-in order, presigned URLs then the workspace's Files API.
    */
   private volatile FilesExtEndpoints endpoints;
 
@@ -123,6 +149,15 @@ public class FilesExt extends FilesAPI {
    */
   static boolean extensionDisabled(DatabricksConfig config) {
     return config.getDisableExperimentalFilesApiClient();
+  }
+
+  /**
+   * Whether the extension asks the workspace for its endpoints: the hidden switch {@value
+   * #ENABLE_ENDPOINTS_ENV}, or its profile key, off by default. The off switch wins: with the
+   * extension off, nothing is asked. Read once, on the first transfer.
+   */
+  static boolean discoveryOn(DatabricksConfig config) {
+    return config.getExperimentalFilesExtEnableEndpointsApi() && !extensionDisabled(config);
   }
 
   /** Whether this upload or download goes through the extension. */
@@ -239,6 +274,175 @@ public class FilesExt extends FilesAPI {
     }
   }
 
+  /**
+   * Downloads a file as a stream, read from the endpoints in order: a dropped connection resumes
+   * from where it broke off, guarded by the file's {@code Last-Modified}, and an endpoint that
+   * fails before the first byte gives way to the next. The metadata is the first answering
+   * endpoint's. A failure to open the download throws the SDK error. Once the contents are
+   * returned, a failure that ends the download is thrown from their {@code read} as an {@link
+   * IOException} caused by the SDK error, or as an {@link java.io.InterruptedIOException} if the
+   * reading thread was interrupted. Close the contents to release the connection. With the
+   * extension off, or without it, this is the generated single request.
+   */
+  @Override
+  public DownloadResponse download(DownloadRequest request) {
+    if (!extensionOn()) {
+      return super.download(request);
+    }
+    FilesExtDownload.WalkingDownloadStream stream = downloadStream(request.getFilePath());
+    return new DownloadResponse()
+        .setContentLength(stream.contentLengthOrNull())
+        .setContentType(stream.contentTypeOrNull())
+        .setLastModified(stream.lastModifiedOrNull())
+        .setContents(stream);
+  }
+
+  /**
+   * Downloads a file to a local path with the default options; see {@link #downloadTo(String, Path,
+   * DownloadToOptions)}.
+   */
+  public void downloadTo(String filePath, Path destination) {
+    downloadTo(filePath, destination, DownloadToOptions.builder().build());
+  }
+
+  /**
+   * Downloads a file straight to a local path, of any size. A new destination is written to a temp
+   * file next to it and moved into place once complete, so a failed download leaves nothing behind;
+   * an existing one is written in place, and is left as it was if the download fails before its
+   * first byte. With {@code useParallel}, a large file is downloaded in ranges on parallel threads.
+   *
+   * @throws DatabricksException "IO error: ..." for a local failure, caused by the {@code java.nio}
+   *     exception: {@link FileAlreadyExistsException} when overwrite is off and the destination
+   *     exists, or {@link FileSystemException} when it is a directory, both checked before any
+   *     request; other local failures, such as a missing parent directory, may come after the
+   *     metadata request of a parallel download
+   * @throws UnsupportedOperationException if the extension is turned off
+   */
+  public void downloadTo(String filePath, Path destination, DownloadToOptions options) {
+    if (singleAttemptApiClient != null && extensionDisabled(config)) {
+      throw new UnsupportedOperationException(
+          "Experimental files API features are disabled, downloadTo(String, Path,"
+              + " DownloadToOptions) is not supported. Please use download instead.");
+    }
+    if (destination.getFileSystem() != FileSystems.getDefault()) {
+      throw new IllegalArgumentException(
+          "The destination must be on the default file system: " + destination);
+    }
+    try {
+      // Best effort: nothing stops another writer from creating the file after this check.
+      if (!options.overwrite && Files.exists(destination)) {
+        throw new FileAlreadyExistsException(destination.toString());
+      }
+      if (Files.isDirectory(destination)) {
+        throw new FileSystemException(destination.toString(), null, "is a directory");
+      }
+      if (singleAttemptApiClient == null) {
+        generatedDownloadTo(filePath, destination, options);
+      } else {
+        transferTo(filePath, destination, options);
+      }
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    } catch (UncheckedIOException e) {
+      throw new DatabricksException("IO error: " + e.getCause().getMessage(), e.getCause());
+    }
+  }
+
+  /** Downloads over the endpoint walk, in ranges if parallel. */
+  private void transferTo(String filePath, Path destination, DownloadToOptions options)
+      throws IOException {
+    boolean parallel = options.useParallel;
+    if (parallel && !FilesExtDownloadDestination.takesRanges(destination)) {
+      LoggerFactory.getLogger(FilesExt.class)
+          .debug("{} is not a regular file, so it is downloaded sequentially", destination);
+      parallel = false;
+    }
+    if (parallel && System.getProperty("os.name", "").startsWith("Windows")) {
+      LoggerFactory.getLogger(FilesExt.class)
+          .warn(
+              "Parallel download is not supported on Windows. Falling back to sequential download.");
+      parallel = false;
+    }
+    List<FilesExtDownload.ByteRange> ranges =
+        Collections.singletonList(new FilesExtDownload.ByteRange(0, null));
+    Long size = null;
+    String lastModified = null;
+    if (parallel) {
+      GetMetadataResponse metadata = getMetadata(filePath);
+      lastModified = metadata.getLastModified();
+      long partSize = tuning.downloadPartSize;
+      Long length = metadata.getContentLength();
+      // A file under the threshold, or that fits one range, is downloaded whole: a range covering
+      // the whole file may be answered with 200 instead of 206. So is one without a Last-Modified:
+      // its ranges could not be pinned to one version.
+      if (length != null
+          && length > Math.max(tuning.downloadMinParallelSize, partSize)
+          && lastModified != null) {
+        size = length;
+        ranges = FilesExtDownload.splitIntoRanges(length, partSize);
+      }
+    }
+    int parallelism = size == null ? 1 : options.parallelism;
+    List<FilesExtDownload.ByteRange> chosen = ranges;
+    String guard = lastModified;
+    FilesExtDownloadDestination target = FilesExtDownloadDestination.create(destination, size);
+    try {
+      FilesExtEndpointHealth.Order order = downloadHealth.order(transferEndpoints());
+      FilesExtRetry.walkEndpoints(
+          clientsFor(order.endpoints),
+          (client, status) ->
+              FilesExtDownload.downloadRanges(
+                  client, status, filePath, chosen, guard, target, parallelism),
+          () -> true,
+          () -> {},
+          FilesExtDownload.RETRIES_BEFORE_COMMIT,
+          onDone(downloadHealth, order));
+      target.finish();
+    } catch (IOException | RuntimeException | Error e) {
+      target.discard();
+      throw e;
+    }
+  }
+
+  /** Without the extension: the generated single request, written as the extension writes. */
+  private void generatedDownloadTo(String filePath, Path destination, DownloadToOptions options)
+      throws IOException {
+    if (options.useParallel) {
+      LoggerFactory.getLogger(FilesExt.class)
+          .warn(
+              "The Files transfer extension is off for this download, so it is one request: only"
+                  + " the overwrite option applies");
+    }
+    FilesExtDownloadDestination target = FilesExtDownloadDestination.create(destination, null);
+    try {
+      DownloadResponse response = super.download(new DownloadRequest().setFilePath(filePath));
+      if (response.getContents() != null) {
+        try (InputStream in = response.getContents()) {
+          byte[] buffer = new byte[FilesExtDownload.READ_BUFFER_SIZE];
+          long offset = 0;
+          while (true) {
+            int n;
+            try {
+              n = in.read(buffer);
+            } catch (IOException e) {
+              // The connection broke, not the local file: the SDK's own I/O error.
+              throw FilesExtRetry.unwrap(e);
+            }
+            if (n < 0) {
+              break;
+            }
+            target.writeAt(offset, buffer, n);
+            offset += n;
+          }
+        }
+      }
+      target.finish();
+    } catch (IOException | RuntimeException | Error e) {
+      target.discard();
+      throw e;
+    }
+  }
+
   /** Without the extension: the generated single-request upload, which only takes overwrite. */
   private void generatedUpload(String filePath, InputStream contents, UploadOptions options) {
     if (options.partSize != null || options.parallelism != null || !options.useParallel) {
@@ -267,7 +471,16 @@ public class FilesExt extends FilesAPI {
     try {
       // The walk owns the data from here, and closes it.
       FilesExtUploadWalk.upload(
-          clientsFor(uploadEndpoints()),
+          () -> {
+            List<FilesExtEndpoint> every = uploadEndpoints();
+            FilesExtEndpointHealth.Order order = uploadHealth.order(every);
+            return new FilesExtUploadWalk.Order(
+                clientsFor(order.endpoints),
+                order.endpoints.size(),
+                every.size(),
+                () -> clientsFor(every),
+                onDone(uploadHealth, order));
+          },
           data,
           filePath,
           options.overwrite,
@@ -322,16 +535,7 @@ public class FilesExt extends FilesAPI {
    * presigned URLs can't take.
    */
   List<FilesExtEndpoint> uploadEndpoints() {
-    FilesExtEndpoints current = endpoints;
-    if (current == null) {
-      synchronized (this) {
-        if (endpoints == null) {
-          endpoints = new FilesExtEndpoints(config, false);
-        }
-        current = endpoints;
-      }
-    }
-    List<FilesExtEndpoint> list = new ArrayList<>(current.resolve());
+    List<FilesExtEndpoint> list = transferEndpoints();
     boolean onlyOffload = true;
     for (FilesExtEndpoint e : list) {
       onlyOffload &= e.kind() == FilesExtEndpoint.Kind.IO_OFFLOAD;
@@ -344,12 +548,25 @@ public class FilesExt extends FilesAPI {
     return list;
   }
 
+  /** The endpoints a transfer walks, best first: a copy the caller may change. */
+  List<FilesExtEndpoint> transferEndpoints() {
+    FilesExtEndpoints current = endpoints;
+    if (current == null) {
+      synchronized (this) {
+        if (endpoints == null) {
+          endpoints = new FilesExtEndpoints(config, discoveryOn(config));
+        }
+        current = endpoints;
+      }
+    }
+    return new ArrayList<>(current.resolve());
+  }
+
   /**
    * One client per endpoint, built per transfer: the only place transfers branch on the endpoint
-   * kind. It builds the presigned and workspace clients, on the workspace host, and skips other
-   * kinds.
+   * kind.
    */
-  List<FilesExtUploadWalk.UploadClient> clientsFor(List<FilesExtEndpoint> list) {
+  List<FilesExtEndpointClients.TransferClient> clientsFor(List<FilesExtEndpoint> list) {
     FilesExtEndpointClients.Transfer transfer =
         new FilesExtEndpointClients.Transfer(
             singleAttemptApiClient,
@@ -360,24 +577,78 @@ public class FilesExt extends FilesAPI {
             tuning.timer,
             tuning.clock,
             tuning.retryTimeout,
-            config.getDisableRetries());
-    String host = FilesExtEndpointClients.origin(FilesExtEndpoints.workspaceHost(config));
-    List<FilesExtUploadWalk.UploadClient> clients = new ArrayList<>();
+            config);
+    List<FilesExtEndpointClients.TransferClient> clients = new ArrayList<>();
     for (FilesExtEndpoint endpoint : list) {
-      boolean onWorkspace = FilesExtEndpointClients.origin(endpoint.baseUrl()).equals(host);
-      if (onWorkspace && endpoint.kind() == FilesExtEndpoint.Kind.IO_OFFLOAD) {
-        clients.add(new FilesExtPresigned.PresignedClient(transfer, endpoint));
-      } else if (onWorkspace && endpoint.kind() == FilesExtEndpoint.Kind.FILES_API_V2) {
-        clients.add(new FilesExtEndpointClients.WorkspaceFilesClient(transfer, endpoint));
-      } else {
-        LoggerFactory.getLogger(FilesExt.class)
-            .debug(
-                "Skipping {} at {}: no client for this endpoint",
-                endpoint.kind(),
-                endpoint.baseUrl());
+      switch (endpoint.kind()) {
+        case IO_OFFLOAD:
+          clients.add(new FilesExtPresigned.PresignedClient(transfer, endpoint));
+          break;
+        case FILES_API_V2:
+          clients.add(new FilesExtEndpointClients.FilesApiClient(transfer, endpoint));
+          break;
+        case FILES_API_V3:
+          clients.add(new FilesExtEndpointClients.FilesApiV3Client(transfer, endpoint));
+          break;
+        default:
+          LoggerFactory.getLogger(FilesExt.class)
+              .debug("Skipping {} at {}: no client for it", endpoint.kind(), endpoint.baseUrl());
       }
     }
     return clients;
+  }
+
+  /** The walking stream of a download, ordered and reported on by the download health. */
+  private FilesExtDownload.WalkingDownloadStream downloadStream(String filePath) {
+    FilesExtEndpointHealth.Order order = downloadHealth.order(transferEndpoints());
+    return new FilesExtDownload.WalkingDownloadStream(
+        clientsFor(order.endpoints), filePath, onDone(downloadHealth, order));
+  }
+
+  /**
+   * The callback that feeds a finished transfer back to the endpoint health it was ordered by: a
+   * failure for each endpoint it walked past, a success for the one that took it, and the probes of
+   * the endpoints it never tried handed back.
+   */
+  private static <C> FilesExtRetry.OnTransferDone<C> onDone(
+      FilesExtEndpointHealth health, FilesExtEndpointHealth.Order order) {
+    return (walkedPast, tried) -> {
+      // Reported after the transfer committed, so it never throws for a client it can't map.
+      for (C client : walkedPast) {
+        FilesExtEndpoint endpoint = endpointOf(client);
+        if (endpoint != null) {
+          health.recordFailure(endpoint, order.probes.get(endpoint));
+        }
+      }
+      FilesExtEndpoint took = endpointOf(tried.get(tried.size() - 1));
+      if (took != null) {
+        health.recordSuccess(took);
+      }
+      Set<FilesExtEndpoint> triedEndpoints = new HashSet<>();
+      for (C client : tried) {
+        triedEndpoints.add(endpointOf(client));
+      }
+      for (Map.Entry<FilesExtEndpoint, Long> probe : order.probes.entrySet()) {
+        if (!triedEndpoints.contains(probe.getKey())) {
+          health.returnProbe(probe.getKey(), probe.getValue());
+        }
+      }
+    };
+  }
+
+  /** The endpoint a client serves: every client clientsFor builds serves one listed endpoint. */
+  private static FilesExtEndpoint endpointOf(Object client) {
+    return client instanceof FilesExtEndpointClients.TransferClient
+        ? ((FilesExtEndpointClients.TransferClient) client).endpoint()
+        : null;
+  }
+
+  FilesExtEndpointHealth downloadHealth() {
+    return downloadHealth;
+  }
+
+  FilesExtEndpointHealth uploadHealth() {
+    return uploadHealth;
   }
 
   /** The extension's internal tunables, which tests set. */
@@ -386,11 +657,34 @@ public class FilesExt extends FilesAPI {
   }
 
   /** The transfer defaults and the clock, as internal tunables. */
-  static final class Tuning {
+  static final class Tuning implements FilesExtEndpointHealth.Thresholds {
     volatile Timer timer = new SystemTimer();
     volatile Clock clock = Clock.systemUTC();
     volatile Duration retryTimeout = Duration.ofSeconds(300);
     volatile int minMultipartSize = FilesExtUploadPlan.MIN_MULTIPART_SIZE;
+    // The range size of a parallel download, and the smallest file downloaded in parallel.
+    volatile long downloadPartSize = 10L * 1024 * 1024;
+    volatile long downloadMinParallelSize = 50L * 1024 * 1024;
+    // When to skip an endpoint that keeps failing, and its first and longest cool-off; 0 turns
+    // skipping off.
+    volatile int skipAfterFailures = 3;
+    volatile Duration skipInitialCoolOff = Duration.ofMinutes(2);
+    volatile Duration skipMaxCoolOff = Duration.ofMinutes(30);
+
+    @Override
+    public int skipAfterFailures() {
+      return skipAfterFailures;
+    }
+
+    @Override
+    public Duration initialCoolOff() {
+      return skipInitialCoolOff;
+    }
+
+    @Override
+    public Duration maxCoolOff() {
+      return skipMaxCoolOff;
+    }
   }
 
   /**
@@ -477,6 +771,79 @@ public class FilesExt extends FilesAPI {
           FilesExtUploadPlan.partSizing(null, partSize);
         }
         return new UploadOptions(this);
+      }
+    }
+  }
+
+  /**
+   * The options of a download to a local path: overwrite, on by default, and parallel ranges, off
+   * by default.
+   */
+  public static final class DownloadToOptions {
+    /** The parallelism of a parallel download that sets none. */
+    static final int DEFAULT_PARALLELISM = 10;
+
+    static final int MAX_PARALLELISM = 64;
+
+    final boolean overwrite;
+    final boolean useParallel;
+    final int parallelism;
+
+    private DownloadToOptions(Builder b) {
+      this.overwrite = b.overwrite;
+      this.useParallel = b.useParallel;
+      this.parallelism = b.parallelism;
+    }
+
+    public static Builder builder() {
+      return new Builder();
+    }
+
+    /** Whether an existing destination is replaced; true by default. */
+    public boolean getOverwrite() {
+      return overwrite;
+    }
+
+    public boolean getUseParallel() {
+      return useParallel;
+    }
+
+    /** The number of parallel ranges, 10 by default. */
+    public int getParallelism() {
+      return parallelism;
+    }
+
+    public static final class Builder {
+      private boolean overwrite = true;
+      private boolean useParallel;
+      private int parallelism = DEFAULT_PARALLELISM;
+
+      private Builder() {}
+
+      public Builder overwrite(boolean overwrite) {
+        this.overwrite = overwrite;
+        return this;
+      }
+
+      public Builder useParallel(boolean useParallel) {
+        this.useParallel = useParallel;
+        return this;
+      }
+
+      /** From 1 to 64. */
+      public Builder parallelism(int parallelism) {
+        this.parallelism = parallelism;
+        return this;
+      }
+
+      /**
+       * @throws IllegalArgumentException if parallelism is not between 1 and 64
+       */
+      public DownloadToOptions build() {
+        if (parallelism < 1 || parallelism > MAX_PARALLELISM) {
+          throw new IllegalArgumentException("parallelism must be between 1 and 64");
+        }
+        return new DownloadToOptions(this);
       }
     }
   }

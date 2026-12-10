@@ -4,7 +4,6 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import com.databricks.sdk.WorkspaceClient;
 import com.databricks.sdk.core.ApiClient;
 import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.core.DatabricksError;
@@ -176,21 +175,18 @@ public class FilesExtContractTest {
       cfg.downloadContent = data;
     }
     FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
-    // Downloads still use the generated client, whose retries back off for seconds and would turn
-    // every retryable fault into a hang. Uploads keep the configured retries, as a user's client
-    // does: the transfer extension sends one attempt per call and retries on its own budgets.
-    WorkspaceClient client =
-        new WorkspaceClient(
-            new DatabricksConfig()
-                .setHost("http://" + cfg.workspaceHost)
-                .setCredentialsProvider(new DummyCredentialsProvider())
-                .setHttpClient(fake)
-                .setDisableRetries(true));
-    DatabricksConfig uploadConfig =
+    // The configured retries stay on, as a user's client has them: the transfer extension sends
+    // one attempt per call and retries on its own budgets, on a fake clock.
+    DatabricksConfig transferConfig =
         new DatabricksConfig()
             .setHost("http://" + cfg.workspaceHost)
             .setCredentialsProvider(new DummyCredentialsProvider())
             .setHttpClient(fake);
+    // Discovery on for a server list and off for a built-in one, set explicitly per scenario
+    // through its hidden profile key.
+    transferConfig
+        .setConfigFile(discoveryProfile().toString())
+        .setProfile(cfg.endpoints != null ? "discovery-on" : "discovery-off");
     int partSize = (int) number(k.get("part_size"));
 
     byte[][] downloaded = new byte[1][];
@@ -201,14 +197,15 @@ public class FilesExtContractTest {
               try {
                 if (transfer.equals("upload")) {
                   upload(
-                      uploadConfig,
+                      transferConfig,
                       filePath,
                       (String) scenario.get("source"),
                       "parallel".equals(scenario.get("mode")),
                       partSize,
                       data);
                 } else {
-                  downloaded[0] = download(client, filePath);
+                  downloaded[0] =
+                      download(transferConfig, filePath, (String) scenario.get("mode"), partSize);
                 }
                 return null;
               } catch (RuntimeException | IOException | Error e) {
@@ -301,6 +298,21 @@ public class FilesExtContractTest {
     return result;
   }
 
+  /** Profiles that turn endpoint discovery on and off, written once per test instance. */
+  private Path discoveryProfile() throws IOException {
+    Path file = tempDir.resolve("discovery.databrickscfg");
+    if (!Files.exists(file)) {
+      Files.write(
+          file,
+          Arrays.asList(
+              "[discovery-on]",
+              "experimental_files_ext_enable_endpoints_api = true",
+              "[discovery-off]",
+              "experimental_files_ext_enable_endpoints_api = false"));
+    }
+    return file;
+  }
+
   /**
    * Uploads through FilesExt's public overloads, one per contract source: the part size and the
    * multipart threshold are the contract's part size, on a fake clock.
@@ -340,18 +352,32 @@ public class FilesExtContractTest {
     }
   }
 
-  /** Downloads through the generated client, the only download this SDK has. */
-  private static byte[] download(WorkspaceClient client, String filePath) throws IOException {
-    DownloadResponse response =
-        client.files().download(new DownloadRequest().setFilePath(filePath));
-    ByteArrayOutputStream out = new ByteArrayOutputStream();
-    try (InputStream in = response.getContents()) {
-      byte[] buf = new byte[8192];
-      for (int n; (n = in.read(buf)) >= 0; ) {
-        out.write(buf, 0, n);
+  /**
+   * Downloads through FilesExt's public methods, one per contract mode: the part size and the
+   * parallel threshold are the contract's part size, on a fake clock, into a new file.
+   */
+  private byte[] download(DatabricksConfig config, String filePath, String mode, int partSize)
+      throws IOException {
+    FilesExt files = new FilesExt(new ApiClient(config), config);
+    files.tuning().timer = new FilesExtClientHarness.ConcurrentFakeTimer();
+    files.tuning().downloadPartSize = partSize;
+    files.tuning().downloadMinParallelSize = partSize;
+    if (mode.equals("stream")) {
+      DownloadResponse response = files.download(new DownloadRequest().setFilePath(filePath));
+      ByteArrayOutputStream out = new ByteArrayOutputStream();
+      try (InputStream in = response.getContents()) {
+        byte[] buf = new byte[8192];
+        for (int n; (n = in.read(buf)) >= 0; ) {
+          out.write(buf, 0, n);
+        }
       }
+      return out.toByteArray();
     }
-    return out.toByteArray();
+    Path destination = Files.createTempDirectory(tempDir, "download").resolve("downloaded.bin");
+    FilesExt.DownloadToOptions options =
+        FilesExt.DownloadToOptions.builder().useParallel(mode.equals("parallel")).build();
+    files.downloadTo(filePath, destination, options);
+    return Files.readAllBytes(destination);
   }
 
   /**

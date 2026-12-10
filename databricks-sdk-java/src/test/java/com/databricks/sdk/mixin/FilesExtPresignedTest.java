@@ -13,9 +13,12 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.core.DatabricksError;
 import com.databricks.sdk.core.DatabricksException;
+import com.databricks.sdk.core.DummyCredentialsProvider;
 import com.databricks.sdk.core.error.platform.PermissionDenied;
+import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.utils.FakeTimer;
 import com.databricks.sdk.mixin.FilesExtEndpoint.Kind;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -25,10 +28,12 @@ import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -497,14 +502,102 @@ public class FilesExtPresignedTest {
     assertEquals(expired, FilesExtPresigned.isUrlExpired(status, body));
   }
 
+  /**
+   * A presigned client whose endpoint is not on the workspace host: the SDK's workspace is another
+   * host, while the fake serves the offload calls where the endpoint is.
+   */
+  private static FilesExtPresigned.PresignedClient offWorkspace(
+      FilesExtClientHarness h, List<Request> requests) {
+    DatabricksConfig other =
+        new DatabricksConfig()
+            .setHost("http://ws.example.com")
+            .setCredentialsProvider(new DummyCredentialsProvider());
+    FilesExtEndpointClients.Transfer transfer =
+        new FilesExtEndpointClients.Transfer(
+            h.transfer.workspace,
+            h.transfer.responses,
+            request -> {
+              synchronized (requests) {
+                requests.add(request);
+              }
+              return h.transfer.cloud.execute(request);
+            },
+            "http://ws.example.com",
+            null,
+            h.timer,
+            h.transfer.clock,
+            Duration.ofMinutes(5),
+            other);
+    return new FilesExtPresigned.PresignedClient(
+        transfer, new FilesExtEndpoint(Kind.IO_OFFLOAD, FilesExtClientHarness.HOST, true));
+  }
+
   @Test
-  void presignedClient_takesOnlyTheWorkspaceHost() {
+  void offTheWorkspace_theUrlsComeFromTheEndpointsHost_withCredentials_andTheDataGoesWithout()
+      throws IOException {
+    List<Request> requests = new ArrayList<>();
     FilesExtClientHarness h = new FilesExtClientHarness();
-    FilesExtEndpoint other =
-        new FilesExtEndpoint(Kind.IO_OFFLOAD, "https://proxy.example.com", true);
+    h.cfg.downloadContent = TEN;
+    FilesExtPresigned.PresignedClient client = offWorkspace(h, requests);
+
+    upload(Collections.singletonList(client), TEN, false, 4);
+    FilesExtDownload.WalkingDownloadStream stream =
+        new FilesExtDownload.WalkingDownloadStream(Collections.singletonList(client), PATH);
+    byte[] read = new byte[TEN.length];
+    int n = 0;
+    for (int r; n < read.length && (r = stream.read(read, n, read.length - n)) >= 0; ) {
+      n += r;
+    }
+    stream.close();
+
+    assertArrayEquals(TEN, h.fake.storedFile());
+    assertArrayEquals(TEN, read);
+    // The fake checks credentials per operation: on the control calls, never on the cloud URLs.
+    h.assertNoViolations();
+    for (Request r : requests) {
+      if (r.getUri().getHost().equals("localhost")) {
+        // Sent to the endpoint's host as an authenticated request, not through the API client.
+        assertEquals(Optional.of(false), r.getRedirectionBehavior(), r.toString());
+      }
+    }
+    assertTrue(requests.stream().anyMatch(r -> r.getUri().getHost().equals("localhost")));
+  }
+
+  @Test
+  void offTheWorkspace_aThrottledControlCall_waitsItsRetryAfter() throws IOException {
+    FilesExtClientHarness h =
+        new FilesExtClientHarness(
+            fake -> {
+              AtomicBoolean first = new AtomicBoolean(true);
+              return request -> {
+                if (request.getMethod().equals("POST")
+                    && request.getUri().getQuery() != null
+                    && request.getUri().getQuery().contains("action=initiate-upload")
+                    && first.getAndSet(false)) {
+                  return response(
+                      request, 429, "slow down", Collections.singletonMap("Retry-After", "7"));
+                }
+                return fake.execute(request);
+              };
+            });
+
+    upload(Collections.singletonList(offWorkspace(h, new ArrayList<>())), TEN, false, 4);
+
+    assertArrayEquals(TEN, h.fake.storedFile());
+    long waited = h.timer.getCurrentTime();
+    assertTrue(waited >= 7000 && waited < 8000, "waited " + waited + " ms");
+  }
+
+  @Test
+  void offTheWorkspace_controlCallsSpendTheBoundedBudget() {
+    FilesExtClientHarness h = new FilesExtClientHarness();
+    h.cfg.faults.put(
+        "offload.initiate", FilesExtFakeServer.always(FilesExtFakeServer.Fault.status(503)));
 
     assertThrows(
-        IllegalArgumentException.class,
-        () -> new FilesExtPresigned.PresignedClient(h.transfer, other));
+        DatabricksException.class,
+        () -> upload(Collections.singletonList(offWorkspace(h, new ArrayList<>())), TEN, false, 4));
+
+    assertEquals(Integer.valueOf(3), h.fake.counts().get("offload.initiate"));
   }
 }

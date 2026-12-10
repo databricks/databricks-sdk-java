@@ -84,7 +84,9 @@ public class AutoLoader {
    * URL of a customer-managed Amazon SQS queue that receives file-arrival notifications. Set it to
    * discover new files through the queue. If unset, new files are discovered through the file
    * events of the source's Unity Catalog external location when it has them configured, and by
-   * directory listing otherwise. Cannot be changed after creation.
+   * directory listing otherwise. A datasource that reads content appended to files it has already
+   * ingested uses directory listing when this field is unset, since appends raise no file events; a
+   * set queue is still used. Cannot be changed after creation.
    */
   @JsonProperty("queue_url")
   private String queueUrl;

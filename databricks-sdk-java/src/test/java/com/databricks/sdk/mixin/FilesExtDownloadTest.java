@@ -28,7 +28,9 @@ import com.databricks.sdk.mixin.FilesExtRetry.TransferStatus;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.io.UncheckedIOException;
+import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,6 +41,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
+import org.apache.http.conn.ConnectTimeoutException;
+import org.apache.http.conn.ConnectionPoolTimeoutException;
+import org.apache.http.impl.execchain.RequestAbortedException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -59,7 +64,7 @@ public class FilesExtDownloadTest {
   }
 
   /** A body that returns one scripted chunk per read, or throws a scripted exception. */
-  static final class ScriptedBody extends InputStream {
+  static class ScriptedBody extends InputStream {
     private final LinkedList<Object> chunks;
     boolean closed;
 
@@ -498,7 +503,7 @@ public class FilesExtDownloadTest {
     Client c = new Client("c", response(null, bytes("new")));
     WalkingDownloadStream stream = new WalkingDownloadStream(Arrays.asList(a, b, c), "/f");
 
-    assertSame(changed, assertThrows(DatabricksError.class, () -> stream.read(new byte[8])));
+    assertSame(changed, assertThrows(IOException.class, () -> stream.read(new byte[8])).getCause());
     assertEquals(Collections.singletonList(null), a.guards);
     assertEquals(Collections.singletonList(LAST_MODIFIED), b.guards);
     assertEquals(Collections.emptyList(), c.guards);
@@ -568,17 +573,65 @@ public class FilesExtDownloadTest {
     assertEquals(want, got);
   }
 
-  @Test
-  void walkingStream_raisesAfterTheFirstByte() throws IOException {
-    IOException cut = cut();
+  static Stream<Arguments> bodyFailuresAfterTheFirstByte() {
+    // The body's IOException ends the resumes as an SDK error; anything else ends them at once. A
+    // timeout is an InterruptedIOException, but no interruption of the caller; an aborted request
+    // is one.
+    return Stream.of(
+        Arguments.of("a cut", cut(), DatabricksError.class, false),
+        Arguments.of(
+            "a read timeout",
+            new SocketTimeoutException("Read timed out"),
+            DatabricksError.class,
+            false),
+        Arguments.of(
+            "a connect timeout",
+            new ConnectTimeoutException("Connect timed out"),
+            DatabricksError.class,
+            false),
+        Arguments.of(
+            "a connection-pool timeout",
+            new ConnectionPoolTimeoutException("Timeout waiting for connection"),
+            DatabricksError.class,
+            false),
+        Arguments.of(
+            "an aborted request",
+            new RequestAbortedException("Request aborted"),
+            DatabricksError.class,
+            true),
+        Arguments.of(
+            "an unchecked error",
+            new IllegalStateException("the body broke"),
+            IllegalStateException.class,
+            false));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("bodyFailuresAfterTheFirstByte")
+  void walkingStream_raisesAfterTheFirstByte(
+      String name, Exception failure, Class<?> cause, boolean interrupted) throws IOException {
     Client b = new Client("b", response(null, bytes("data")));
     WalkingDownloadStream stream =
         new WalkingDownloadStream(
-            Arrays.asList(new Client("a", response(null, bytes("x"), cut)), b), "/f");
+            Arrays.asList(new Client("a", response(null, bytes("x"), failure)), b), "/f");
 
     assertEquals('x', stream.read());
-    DatabricksError e = assertThrows(DatabricksError.class, () -> stream.read(new byte[8]));
-    assertSame(cut, e.getCause());
+    // The stream is the caller's by now: the error is the cause of an IOException.
+    IOException e;
+    boolean marked;
+    try {
+      e = assertThrows(IOException.class, () -> stream.read(new byte[8]));
+    } finally {
+      marked = Thread.interrupted();
+    }
+    assertEquals(
+        Arrays.asList(interrupted, interrupted),
+        Arrays.asList(marked, e instanceof InterruptedIOException),
+        e.toString());
+    assertInstanceOf(cause, e.getCause());
+    assertTrue(
+        e.getCause() == failure || e.getCause().getCause() == failure,
+        String.valueOf(e.getCause()));
     assertEquals(Collections.emptyList(), b.guards);
   }
 
@@ -800,7 +853,9 @@ public class FilesExtDownloadTest {
         new WalkingDownloadStream(Collections.singletonList(new Client("a", first)), "/f");
     assertEquals('x', stream.read());
 
-    assertThrows(DatabricksError.class, () -> stream.read(new byte[8]));
+    assertInstanceOf(
+        DatabricksError.class,
+        assertThrows(IOException.class, () -> stream.read(new byte[8])).getCause());
 
     assertTrue(((ScriptedBody) first.body).closed);
     // Never resumed after the failure surfaced.
@@ -815,9 +870,10 @@ public class FilesExtDownloadTest {
             Arrays.asList(new Client("a", response(null, bytes("x"))), b), "/f");
     Thread.currentThread().interrupt();
     try {
-      DatabricksException e =
-          assertThrows(DatabricksException.class, () -> stream.read(new byte[8]));
-      assertEquals("Current thread was interrupted", e.getMessage());
+      InterruptedIOException e =
+          assertThrows(InterruptedIOException.class, () -> stream.read(new byte[8]));
+      DatabricksException error = assertInstanceOf(DatabricksException.class, e.getCause());
+      assertEquals("Current thread was interrupted", error.getMessage());
       assertTrue(Thread.currentThread().isInterrupted());
     } finally {
       Thread.interrupted();
@@ -890,11 +946,10 @@ public class FilesExtDownloadTest {
   }
 
   @Test
-  void parallelDownload_raises_whenAnotherRangeCommittedBeforeItStopped() throws Exception {
-    // Range A fails without seeing that range B already wrote a byte. The decision is made once
-    // both stopped, and the download is committed, so it raises A's error instead of walking.
-    CountDownLatch bCommitted = new CountDownLatch(1);
-    IllegalArgumentException rangeA = new IllegalArgumentException("502 on range A");
+  void parallelDownload_raises_whenALaterRangeFailsAfterTheFirstCommitted() {
+    // The first range's first bytes commit the download on the calling thread before any other
+    // range starts, so a later range's failure raises instead of walking.
+    IllegalArgumentException rangeB = new IllegalArgumentException("502 on range B");
     List<BodyUntilCancelled> bodies = Collections.synchronizedList(new ArrayList<>());
     DownloadClient first =
         new DownloadClient() {
@@ -906,15 +961,10 @@ public class FilesExtDownloadTest {
           @Override
           public Result<ResilientDownload> getFileRange(
               String path, ByteRange range, String guard, TransferStatus status) {
-            if (range.start == 0) {
-              try {
-                assertTrue(bCommitted.await(5, TimeUnit.SECONDS));
-              } catch (InterruptedException e) {
-                throw new AssertionError(e);
-              }
-              return Result.failed(new Failure(rangeA, Decision.WALK));
+            if (range.start != 0) {
+              return Result.failed(new Failure(rangeB, Decision.WALK));
             }
-            BodyUntilCancelled body = new BodyUntilCancelled(status, bCommitted);
+            BodyUntilCancelled body = new BodyUntilCancelled(status, new CountDownLatch(1));
             bodies.add(body);
             return ResilientDownload.open(
                 new ScriptedOpener(new RangeResponse(2L, null, LAST_MODIFIED, body)),
@@ -937,7 +987,6 @@ public class FilesExtDownloadTest {
             throw new AssertionError("the download walked after commit");
           }
         };
-    MemorySink sink = new MemorySink(4);
 
     IllegalArgumentException thrown =
         assertThrows(
@@ -952,15 +1001,318 @@ public class FilesExtDownloadTest {
                             "/f",
                             FilesExtDownload.splitIntoRanges(4, 2),
                             LAST_MODIFIED,
-                            sink,
+                            new MemorySink(4),
                             2),
                     () -> true,
                     () -> {},
                     FilesExtDownload.RETRIES_BEFORE_COMMIT));
 
-    assertSame(rangeA, thrown);
-    // Range B stopped at the cancel, with its response closed.
+    assertSame(rangeB, thrown);
+    // The first range stopped at the cancel, with its response closed.
     assertEquals(1, bodies.size());
     assertTrue(bodies.get(0).closed);
+  }
+
+  /** Thread names of the live parallel transfer threads. */
+  private static List<String> liveTransferThreads() {
+    List<String> names = new ArrayList<>();
+    for (Thread t : Thread.getAllStackTraces().keySet()) {
+      if (t.isAlive() && t.getName().startsWith(FilesExtUploadWalk.TRANSFER_THREAD_NAME)) {
+        names.add(t.getName());
+      }
+    }
+    return names;
+  }
+
+  /** Serves "abcdef" by range, recording what was opened and what ran at the first read. */
+  static final class OrderedClient implements DownloadClient {
+    final List<ByteRange> opened = Collections.synchronizedList(new ArrayList<>());
+    final List<String> threadsBefore;
+    volatile List<ByteRange> openedAtFirstRead;
+    volatile List<String> newThreadsAtFirstRead;
+    volatile String firstReadThread;
+
+    OrderedClient(List<String> threadsBefore) {
+      this.threadsBefore = threadsBefore;
+    }
+
+    @Override
+    public String name() {
+      return "ordered";
+    }
+
+    @Override
+    public Result<ResilientDownload> getFileRange(
+        String path, ByteRange range, String guard, TransferStatus status) {
+      opened.add(range);
+      String text = "abcdef".substring((int) range.start, (int) (long) range.endOrNull + 1);
+      // The first range answers in two chunks, so that its rest is read after the fan-out.
+      Object[] chunks =
+          range.start == 0
+              ? new Object[] {bytes(text.substring(0, 1)), bytes(text.substring(1))}
+              : new Object[] {bytes(text)};
+      InputStream body =
+          new ScriptedBody(chunks) {
+            private boolean read;
+
+            @Override
+            public int read(byte[] b, int off, int len) throws IOException {
+              if (!read && range.start == 0) {
+                read = true;
+                openedAtFirstRead = new ArrayList<>(opened);
+                List<String> now = liveTransferThreads();
+                now.removeAll(threadsBefore);
+                newThreadsAtFirstRead = now;
+                firstReadThread = Thread.currentThread().getName();
+              }
+              return super.read(b, off, len);
+            }
+          };
+      return ResilientDownload.open(
+          new ScriptedOpener(
+              new RangeResponse(range.endOrNull - range.start + 1, null, LAST_MODIFIED, body)),
+          new Budget(0, FOREVER, 0),
+          status,
+          range,
+          guard);
+    }
+  }
+
+  @Test
+  void parallelDownload_startsNoOtherRangeOrThread_beforeTheFirstChunk() {
+    OrderedClient client = new OrderedClient(liveTransferThreads());
+    MemorySink sink = new MemorySink(6);
+    TransferStatus status = new TransferStatus(false, 0);
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            client, status, "/f", FilesExtDownload.splitIntoRanges(6, 2), LAST_MODIFIED, sink, 3);
+
+    assertNull(failure);
+    assertArrayEquals(bytes("abcdef"), sink.data);
+    assertEquals(Thread.currentThread().getName(), client.firstReadThread);
+    assertEquals(1, client.openedAtFirstRead.size());
+    assertEquals(0, client.openedAtFirstRead.get(0).start);
+    assertEquals(Collections.emptyList(), client.newThreadsAtFirstRead);
+    // The first range's rest continued on its open response: it was opened once.
+    assertEquals(3, client.opened.size());
+    assertEquals(1, client.opened.stream().filter(r -> r.start == 0).count());
+  }
+
+  @Test
+  void parallelDownload_aFailureOfTheFirstRead_walksBeforeCommit_withoutStartingAnything() {
+    IOException cut = cut();
+    List<String> before = liveTransferThreads();
+    Client client = new Client("a", response(null, cut));
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            client,
+            new TransferStatus(false, 0),
+            "/f",
+            FilesExtDownload.splitIntoRanges(6, 2),
+            LAST_MODIFIED,
+            new MemorySink(6),
+            3);
+
+    assertEquals(Decision.WALK, failure.decision);
+    assertSame(cut, failure.error.getCause());
+    assertEquals(1, client.ranges.size());
+    List<String> now = liveTransferThreads();
+    now.removeAll(before);
+    assertEquals(Collections.emptyList(), now);
+  }
+
+  @Test
+  void parallelDownload_anInterruptDuringTheFirstRead_failsWithoutStartingAnything() {
+    List<String> before = liveTransferThreads();
+    List<ByteRange> opened = Collections.synchronizedList(new ArrayList<>());
+    DownloadClient client =
+        new DownloadClient() {
+          @Override
+          public String name() {
+            return "a";
+          }
+
+          @Override
+          public Result<ResilientDownload> getFileRange(
+              String path, ByteRange range, String guard, TransferStatus status) {
+            opened.add(range);
+            InputStream body =
+                new ScriptedBody(bytes("ab")) {
+                  @Override
+                  public int read(byte[] b, int off, int len) throws IOException {
+                    // The caller is interrupted while its first read is in flight.
+                    Thread.currentThread().interrupt();
+                    return super.read(b, off, len);
+                  }
+                };
+            return ResilientDownload.open(
+                new ScriptedOpener(new RangeResponse(2L, null, LAST_MODIFIED, body)),
+                new Budget(0, FOREVER, 0),
+                status,
+                range,
+                guard);
+          }
+        };
+    try {
+      DatabricksException e =
+          assertThrows(
+              DatabricksException.class,
+              () ->
+                  FilesExtDownload.downloadRanges(
+                      client,
+                      new TransferStatus(false, 0),
+                      "/f",
+                      FilesExtDownload.splitIntoRanges(6, 2),
+                      LAST_MODIFIED,
+                      new MemorySink(6),
+                      3));
+      assertEquals("Current thread was interrupted", e.getMessage());
+      assertTrue(Thread.currentThread().isInterrupted());
+    } finally {
+      Thread.interrupted();
+    }
+    assertEquals(1, opened.size());
+    List<String> now = liveTransferThreads();
+    now.removeAll(before);
+    assertEquals(Collections.emptyList(), now);
+  }
+
+  @Test
+  void parallelDownload_anInterruptBeforeTheStart_opensNothing() {
+    Client client = new Client("a");
+    Thread.currentThread().interrupt();
+    try {
+      assertThrows(
+          DatabricksException.class,
+          () ->
+              FilesExtDownload.downloadRanges(
+                  client,
+                  new TransferStatus(false, 0),
+                  "/f",
+                  FilesExtDownload.splitIntoRanges(6, 2),
+                  null,
+                  new MemorySink(6),
+                  1));
+      assertTrue(Thread.currentThread().isInterrupted());
+    } finally {
+      Thread.interrupted();
+    }
+    assertEquals(Collections.emptyList(), client.ranges);
+  }
+
+  @Test
+  void firstRange_isClosed_whenItsFirstReadFails() {
+    RangeResponse first = response(null, cut());
+    Client client = new Client("a", first);
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            client,
+            new TransferStatus(false, 0),
+            "/f",
+            FilesExtDownload.splitIntoRanges(6, 2),
+            LAST_MODIFIED,
+            new MemorySink(6),
+            3);
+
+    assertEquals(Decision.WALK, failure.decision);
+    assertTrue(((ScriptedBody) first.body).closed);
+  }
+
+  @Test
+  void firstRange_isClosed_whenItsFirstChunkCannotBeWritten() {
+    RangeResponse first = response(2L, bytes("ab"));
+    IOException diskFull = new IOException("No space left on device");
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            new Client("a", first),
+            new TransferStatus(false, 0),
+            "/f",
+            FilesExtDownload.splitIntoRanges(6, 2),
+            LAST_MODIFIED,
+            (offset, data, length) -> {
+              throw diskFull;
+            },
+            3);
+
+    assertEquals(Decision.RAISE, failure.decision);
+    assertSame(diskFull, failure.error.getCause());
+    assertTrue(((ScriptedBody) first.body).closed);
+  }
+
+  @Test
+  void firstRange_anUnexpectedErrorOnTheCallingThread_walks() {
+    IllegalStateException bug = new IllegalStateException("bug");
+    DownloadClient client =
+        new DownloadClient() {
+          @Override
+          public String name() {
+            return "a";
+          }
+
+          @Override
+          public Result<ResilientDownload> getFileRange(
+              String path, ByteRange range, String guard, TransferStatus status) {
+            throw bug;
+          }
+        };
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            client,
+            new TransferStatus(false, 0),
+            "/f",
+            FilesExtDownload.splitIntoRanges(6, 2),
+            LAST_MODIFIED,
+            new MemorySink(6),
+            3);
+
+    assertEquals(Decision.WALK, failure.decision);
+    assertSame(bug, failure.error);
+  }
+
+  @Test
+  void firstRange_resumesItsRemainder_onAWorker_fromWhereItBroke() {
+    ScriptedOpener first =
+        new ScriptedOpener(response(4L, bytes("a"), bytes("b"), cut()), response(2L, bytes("cd")));
+    List<ByteRange> opened = Collections.synchronizedList(new ArrayList<>());
+    DownloadClient client =
+        new DownloadClient() {
+          @Override
+          public String name() {
+            return "a";
+          }
+
+          @Override
+          public Result<ResilientDownload> getFileRange(
+              String path, ByteRange range, String guard, TransferStatus status) {
+            opened.add(range);
+            RangeOpener opener =
+                range.start == 0 ? first : new ScriptedOpener(response(2L, bytes("ef")));
+            return ResilientDownload.open(
+                opener, new Budget(null, FOREVER, 1), status, range, LAST_MODIFIED);
+          }
+        };
+    MemorySink sink = new MemorySink(6);
+
+    Failure failure =
+        FilesExtDownload.downloadRanges(
+            client,
+            new TransferStatus(false, 0),
+            "/f",
+            Arrays.asList(new ByteRange(0, 3L), new ByteRange(4, 5L)),
+            LAST_MODIFIED,
+            sink,
+            2);
+
+    assertNull(failure);
+    assertArrayEquals(bytes("abcdef"), sink.data);
+    // Opened once, and resumed at the byte after the two read: one on the caller, one on a worker.
+    assertEquals(1, opened.stream().filter(r -> r.start == 0).count());
+    assertEquals("bytes=2-3", first.ranges.get(1).header());
+    assertEquals(LAST_MODIFIED, first.guards.get(1));
   }
 }
