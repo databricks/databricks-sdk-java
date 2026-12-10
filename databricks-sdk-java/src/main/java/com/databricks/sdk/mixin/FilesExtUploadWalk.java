@@ -23,6 +23,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 /**
  * An upload over the endpoint walk: a plan per endpoint client, then a single shot or a multipart
@@ -98,45 +99,151 @@ final class FilesExtUploadWalk {
       Integer parallelismOrNull,
       int minMultipartSize)
       throws IOException {
+    upload(
+        () -> new Order(clients, clients.size(), clients.size(), () -> clients, (p, t) -> {}),
+        data,
+        path,
+        overwriteOrNull,
+        partSize,
+        batchSize,
+        useParallel,
+        parallelismOrNull,
+        minMultipartSize);
+  }
+
+  /** The plans of the clients that can take the data, and those over their single-shot limit. */
+  private static final class Plans {
+    final Map<UploadClient, FilesExtUploadPlan> plans = new LinkedHashMap<>();
+    final List<String> tooLarge = new ArrayList<>();
+
+    boolean anyMultipart() {
+      for (FilesExtUploadPlan plan : plans.values()) {
+        if (plan.multipart) {
+          return true;
+        }
+      }
+      return false;
+    }
+  }
+
+  private static Plans plan(
+      List<? extends UploadClient> clients,
+      FilesExtUploadData data,
+      int partSize,
+      int batchSize,
+      boolean useParallel,
+      Integer parallelismOrNull,
+      int minMultipartSize) {
+    Plans result = new Plans();
+    for (UploadClient client : clients) {
+      FilesExtUploadPlan plan =
+          FilesExtUploadPlan.plan(
+              data.sizeOrNull(),
+              client,
+              useParallel,
+              parallelismOrNull,
+              partSize,
+              batchSize,
+              minMultipartSize);
+      if (plan != null) {
+        result.plans.put(client, plan);
+      } else if (client.maxSingleShotSizeOrNull() != null) {
+        result.tooLarge.add(client.name());
+      }
+    }
+    return result;
+  }
+
+  /**
+   * The clients an upload walks, decided once the size of its data is known: those left once the
+   * endpoints that keep failing are skipped, and, built only if needed, the clients of every
+   * endpoint, with the callback a success is reported to.
+   */
+  static final class Order {
+    final List<? extends UploadClient> ordered;
+    final int orderedEndpoints;
+    final int everyEndpoints;
+    final Supplier<List<? extends UploadClient>> every;
+    final FilesExtRetry.OnTransferDone<UploadClient> onDone;
+
+    Order(
+        List<? extends UploadClient> ordered,
+        int orderedEndpoints,
+        int everyEndpoints,
+        Supplier<List<? extends UploadClient>> every,
+        FilesExtRetry.OnTransferDone<UploadClient> onDone) {
+      this.ordered = ordered;
+      this.orderedEndpoints = orderedEndpoints;
+      this.everyEndpoints = everyEndpoints;
+      this.every = every;
+      this.onDone = onDone;
+    }
+  }
+
+  /**
+   * As above, over the clients {@code orderer} gives once the data's size is known. Skipping saves
+   * a failed attempt, so it must not fail an upload only a skipped endpoint can take: one of known
+   * size over every single-shot limit left, or one of unknown size, which a single shot can't send
+   * again. Such an upload is planned over every endpoint instead.
+   */
+  static void upload(
+      Supplier<Order> orderer,
+      FilesExtUploadData data,
+      String path,
+      Boolean overwriteOrNull,
+      int partSize,
+      int batchSize,
+      boolean useParallel,
+      Integer parallelismOrNull,
+      int minMultipartSize)
+      throws IOException {
     try (FilesExtUploadData owned = data) {
       if (data.sizeOrNull() == null) {
         // A one-pass stream's size is only known once read: a short one is sent in a single shot.
         data.readAhead(minMultipartSize);
       }
-      Map<UploadClient, FilesExtUploadPlan> plans = new LinkedHashMap<>();
-      List<String> tooLarge = new ArrayList<>();
-      for (UploadClient client : clients) {
-        FilesExtUploadPlan plan =
-            FilesExtUploadPlan.plan(
-                data.sizeOrNull(),
-                client,
-                useParallel,
-                parallelismOrNull,
+      // Ordered once the size is known, so that a failed read-ahead holds no probe.
+      Order order = orderer.get();
+      Plans plans =
+          plan(
+              order.ordered,
+              data,
+              partSize,
+              batchSize,
+              useParallel,
+              parallelismOrNull,
+              minMultipartSize);
+      boolean cannotTake =
+          data.sizeOrNull() != null ? plans.plans.isEmpty() : !plans.anyMultipart();
+      if (cannotTake && order.orderedEndpoints < order.everyEndpoints) {
+        plans =
+            plan(
+                order.every.get(),
+                data,
                 partSize,
                 batchSize,
+                useParallel,
+                parallelismOrNull,
                 minMultipartSize);
-        if (plan != null) {
-          plans.put(client, plan);
-        } else if (client.maxSingleShotSizeOrNull() != null) {
-          tooLarge.add(client.name());
-        }
       }
-      if (plans.isEmpty() && !tooLarge.isEmpty()) {
+      if (plans.plans.isEmpty() && !plans.tooLarge.isEmpty()) {
         throw new IllegalArgumentException(
             "No endpoint can take this upload of "
                 + data.sizeOrNull()
                 + " bytes: "
-                + String.join(", ", tooLarge)
+                + String.join(", ", plans.tooLarge)
                 + " takes a single request of at most 5 GiB, and no endpoint for multipart uploads"
                 + " is available");
       }
+      Map<UploadClient, FilesExtUploadPlan> chosen = plans.plans;
       FilesExtRetry.walkEndpoints(
-          new ArrayList<>(plans.keySet()),
+          new ArrayList<>(chosen.keySet()),
           (client, status) ->
-              uploadTo(client, status, plans.get(client), path, overwriteOrNull, data),
+              uploadTo(client, status, chosen.get(client), path, overwriteOrNull, data),
           data::canSendAgain,
           data::restart,
-          RETRIES_BEFORE_COMMIT);
+          RETRIES_BEFORE_COMMIT,
+          order.onDone);
     }
   }
 

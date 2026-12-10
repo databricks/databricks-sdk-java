@@ -12,8 +12,8 @@ import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.core.utils.FakeTimer;
 import com.databricks.sdk.core.utils.Timer;
 import com.databricks.sdk.mixin.FilesExtEndpoint.Kind;
+import com.databricks.sdk.mixin.FilesExtEndpointClients.FilesApiClient;
 import com.databricks.sdk.mixin.FilesExtEndpointClients.Transfer;
-import com.databricks.sdk.mixin.FilesExtEndpointClients.WorkspaceFilesClient;
 import com.databricks.sdk.mixin.FilesExtUploadWalk.UploadClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -66,7 +66,8 @@ final class FilesExtClientHarness {
         new DatabricksConfig()
             .setHost(HOST)
             .setCredentialsProvider(new DummyCredentialsProvider())
-            .setHttpClient(http);
+            .setHttpClient(http)
+            .setDisableRetries(retriesDisabled);
     FilesExt files = new FilesExt(new ApiClient(config), config);
     transfer =
         new Transfer(
@@ -78,11 +79,11 @@ final class FilesExtClientHarness {
             timer,
             Clock.fixed(Instant.parse("2026-11-12T00:00:00Z"), ZoneOffset.UTC),
             Duration.ofMinutes(5),
-            retriesDisabled);
+            config);
   }
 
-  WorkspaceFilesClient workspace() {
-    return new WorkspaceFilesClient(transfer, new FilesExtEndpoint(Kind.FILES_API_V2, HOST, false));
+  FilesApiClient workspace() {
+    return new FilesApiClient(transfer, new FilesExtEndpoint(Kind.FILES_API_V2, HOST, false));
   }
 
   FilesExtPresigned.PresignedClient presigned() {

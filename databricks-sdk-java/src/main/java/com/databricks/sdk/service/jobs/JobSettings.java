@@ -223,7 +223,6 @@ public class JobSettings {
   /**
    * List of triggers attached to this job. A run starts when any active trigger evaluates to true.
    * Cannot be set in the same request as the legacy `schedule`, `trigger`, or `continuous` fields.
-   * Gated behind the "Multiple Triggers" feature preview.
    */
   @JsonProperty("triggers")
   private Collection<TriggerConfiguration> triggers;

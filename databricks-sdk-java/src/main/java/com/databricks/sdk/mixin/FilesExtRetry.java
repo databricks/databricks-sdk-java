@@ -12,6 +12,7 @@ import com.databricks.sdk.core.utils.Timer;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -56,9 +57,20 @@ final class FilesExtRetry {
     /** {@link Decision#WALK} or {@link Decision#RAISE}; retries already happened in the client. */
     final Decision decision;
 
+    /**
+     * The failure was one to retry, and walks only because the retries or the budget ran out: the
+     * endpoint may be fine, so it does not count against it (see {@link FilesExtEndpointHealth}).
+     */
+    final boolean retryable;
+
     Failure(RuntimeException error, Decision decision) {
+      this(error, decision, false);
+    }
+
+    Failure(RuntimeException error, Decision decision, boolean retryable) {
       this.error = error;
       this.decision = decision;
+      this.retryable = retryable;
     }
   }
 
@@ -137,17 +149,35 @@ final class FilesExtRetry {
     /** The response's Retry-After, or null without one. */
     final Long retryAfterSeconds;
 
+    /** Carries {@link Failure#retryable} when a client rethrows a failure from an inner retry. */
+    final boolean retryable;
+
     RequestFailed(RuntimeException error, Integer statusCode, Decision decision) {
       this(error, statusCode, decision, null);
     }
 
     RequestFailed(
         RuntimeException error, Integer statusCode, Decision decision, Long retryAfterSeconds) {
+      this(error, statusCode, decision, retryAfterSeconds, false);
+    }
+
+    /** Rethrows an inner retry's failure, keeping its decision and whether it was retryable. */
+    RequestFailed(Failure failure) {
+      this(failure.error, null, failure.decision, null, failure.retryable);
+    }
+
+    private RequestFailed(
+        RuntimeException error,
+        Integer statusCode,
+        Decision decision,
+        Long retryAfterSeconds,
+        boolean retryable) {
       super(error.getMessage(), error);
       this.error = error;
       this.statusCode = statusCode;
       this.decision = decision;
       this.retryAfterSeconds = retryAfterSeconds;
+      this.retryable = retryable;
     }
   }
 
@@ -189,6 +219,22 @@ final class FilesExtRetry {
   /** One attempt of a transfer on one endpoint client: null on success, else its failure. */
   interface AttemptOnEndpoint<C> {
     Failure attempt(C client, TransferStatus status);
+  }
+
+  /**
+   * Called once a transfer succeeded, with the clients it walked past on a failure that counts
+   * against their endpoint, then every client it tried, in order, ending with the one that took it.
+   */
+  interface OnTransferDone<C> {
+    void done(List<C> walkedPast, List<C> tried);
+  }
+
+  /**
+   * Whether a failure the walk moved on from says something about the endpoint, rather than a
+   * passing fault: a retryable one or a cancellation does not.
+   */
+  static boolean countsAgainstEndpoint(Failure failure) {
+    return !failure.retryable && !(failure.error instanceof Cancelled);
   }
 
   /** The value a retried request returned, or the failure it ended with. */
@@ -460,13 +506,17 @@ final class FilesExtRetry {
       }
       Decision decision = decide.apply(last);
       if (decision != Decision.RETRY) {
-        return Result.failed(new Failure(lastError, decision));
+        return Result.failed(
+            new Failure(
+                lastError,
+                decision,
+                last instanceof RequestFailed && ((RequestFailed) last).retryable));
       }
       if (status.cancelled()
           || (!(status.committed() || status.isLastEndpoint)
               && attempt > status.retriesBeforeCommit)
           || (canRetry != null && !canRetry.getAsBoolean())) {
-        return Result.failed(new Failure(lastError, Decision.WALK));
+        return Result.failed(new Failure(lastError, Decision.WALK, true));
       }
       if (budget.maxAttempts != null && attempt >= budget.maxAttempts) {
         attempt++;
@@ -484,11 +534,12 @@ final class FilesExtRetry {
       }
       sleep(clock, waitMillis, status);
       if (status.cancelled()) {
-        return Result.failed(new Failure(lastError, Decision.WALK));
+        return Result.failed(new Failure(lastError, Decision.WALK, true));
       }
       attempt++;
     }
-    return Result.failed(new Failure(exhaustedError(budget, attempt, lastError), Decision.WALK));
+    return Result.failed(
+        new Failure(exhaustedError(budget, attempt, lastError), Decision.WALK, true));
   }
 
   /**
@@ -531,16 +582,33 @@ final class FilesExtRetry {
       BooleanSupplier canSendAgain,
       Runnable beforeNextEndpoint,
       int retriesBeforeCommit) {
+    walkEndpoints(
+        clients, attempt, canSendAgain, beforeNextEndpoint, retriesBeforeCommit, (p, t) -> {});
+  }
+
+  /** As above, reporting a success to {@code onDone}. */
+  static <C extends EndpointClient> void walkEndpoints(
+      List<C> clients,
+      AttemptOnEndpoint<C> attempt,
+      BooleanSupplier canSendAgain,
+      Runnable beforeNextEndpoint,
+      int retriesBeforeCommit,
+      OnTransferDone<C> onDone) {
+    List<C> walkedPast = new ArrayList<>();
     for (int index = 0; index < clients.size(); index++) {
       C client = clients.get(index);
       boolean isLast = index + 1 == clients.size();
       TransferStatus status = new TransferStatus(isLast, retriesBeforeCommit);
       Failure failure = attempt.attempt(client, status);
       if (failure == null) {
+        onDone.done(walkedPast, new ArrayList<>(clients.subList(0, index + 1)));
         return;
       }
       if (!mayWalk(failure, status, !isLast, canSendAgain)) {
         throw failure.error;
+      }
+      if (countsAgainstEndpoint(failure)) {
+        walkedPast.add(client);
       }
       LOG.info(
           "{} failed before commit, trying the next endpoint: {}",

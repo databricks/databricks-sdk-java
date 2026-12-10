@@ -9,6 +9,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,8 +23,8 @@ import com.databricks.sdk.core.http.HttpClient;
 import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.utils.FakeTimer;
 import com.databricks.sdk.mixin.FilesExtEndpoint.Kind;
+import com.databricks.sdk.mixin.FilesExtEndpointClients.FilesApiClient;
 import com.databricks.sdk.mixin.FilesExtEndpointClients.Transfer;
-import com.databricks.sdk.mixin.FilesExtEndpointClients.WorkspaceFilesClient;
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -285,7 +286,8 @@ public class FilesExtEndpointClientsTest {
               null,
               new FakeTimer(),
               Clock.systemUTC(),
-              Duration.ofMinutes(1));
+              Duration.ofMinutes(1),
+              config);
 
       transfer.postJson(
           FilesExtEndpointClients.filesApiPath(PATH),
@@ -329,7 +331,7 @@ public class FilesExtEndpointClientsTest {
   }
 
   @Test
-  void workspaceClient_takesOnlyTheWorkspaceHost() {
+  void filesApiClient_knowsTheWorkspaceHost_bySchemeHostAndPort() {
     FilesExtClientHarness h = new FilesExtClientHarness();
     FilesExtEndpoint other =
         new FilesExtEndpoint(Kind.FILES_API_V2, "https://proxy.example.com", true);
@@ -340,6 +342,12 @@ public class FilesExtEndpointClientsTest {
     assertFalse(
         FilesExtEndpointClients.origin("no-scheme")
             .equals(FilesExtEndpointClients.origin("other")));
-    assertThrows(IllegalArgumentException.class, () -> new WorkspaceFilesClient(h.transfer, other));
+    // Off the workspace, the cloud's own single-request limit applies, and multipart is listed.
+    FilesApiClient proxy = new FilesApiClient(h.transfer, other);
+    assertNull(proxy.maxSingleShotSizeOrNull());
+    assertTrue(proxy.supportsMultipart());
+    assertEquals(
+        Long.valueOf(FilesExtEndpointClients.WORKSPACE_MAX_SINGLE_SHOT_SIZE),
+        h.workspace().maxSingleShotSizeOrNull());
   }
 }

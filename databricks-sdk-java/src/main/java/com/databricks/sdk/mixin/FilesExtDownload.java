@@ -12,10 +12,13 @@ import com.databricks.sdk.mixin.FilesExtRetry.Result;
 import com.databricks.sdk.mixin.FilesExtRetry.TransferStatus;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.io.UncheckedIOException;
+import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.apache.http.conn.ConnectTimeoutException;
 
 /**
  * Downloads over the endpoint walk: a byte range read from one endpoint that resumes after a break,
@@ -285,19 +288,21 @@ final class FilesExtDownload {
       RuntimeException error = FilesExtRetry.unwrap(broken);
       if (!mayResume()) {
         LOG.debug("Download resume budget exceeded");
-        return new Failure(error, Decision.WALK);
+        // A break is a passing fault, so its failure is retryable: it does not count against the
+        // endpoint.
+        return new Failure(error, Decision.WALK, true);
       }
       if (ifUnmodifiedSinceOrNull == null) {
         // Without it, a file changed in between would be spliced from two versions.
         LOG.debug("Not resuming the download: no Last-Modified to guard it with");
-        return new Failure(error, Decision.WALK);
+        return new Failure(error, Decision.WALK, true);
       }
       resumes++;
       resumesWithoutProgress++;
       close();
       LOG.debug("Resuming the download from offset {}", offset);
       Failure reopen = openAt(offset);
-      return reopen == null ? null : new Failure(error, reopen.decision);
+      return reopen == null ? null : new Failure(error, reopen.decision, true);
     }
 
     void close() {
@@ -313,7 +318,9 @@ final class FilesExtDownload {
    * was read, the transfer stays on its endpoint; before that, a failure that walks opens the next
    * endpoint from byte 0, guarded by the first endpoint's {@code Last-Modified}.
    *
-   * <p>A failure surfaces from {@code read} as the SDK's own unchecked error, as from any call.
+   * <p>A failure surfaces from {@code read} as an {@link IOException}, or an {@link
+   * InterruptedIOException} if the reading thread was interrupted, whose cause is the error that
+   * ended the download.
    */
   static final class WalkingDownloadStream extends InputStream {
     private final List<? extends DownloadClient> clients;
@@ -326,14 +333,26 @@ final class FilesExtDownload {
     private final Long contentLengthOrNull;
     private final String contentTypeOrNull;
     private final byte[] one = new byte[1];
+    private final FilesExtRetry.OnTransferDone<DownloadClient> onDone;
+    private final List<DownloadClient> walkedPast = new ArrayList<>();
+    private boolean doneReported;
 
     /** Opens the first endpoint that answers, or throws the failure that ends the walk. */
     WalkingDownloadStream(List<? extends DownloadClient> clients, String path) {
+      this(clients, path, (walkedPast, tried) -> {});
+    }
+
+    /** As above, reporting a success to {@code onDone} once its first byte is read. */
+    WalkingDownloadStream(
+        List<? extends DownloadClient> clients,
+        String path,
+        FilesExtRetry.OnTransferDone<DownloadClient> onDone) {
       if (clients.isEmpty()) {
         throw new IllegalArgumentException("No endpoint can take this transfer");
       }
       this.clients = clients;
       this.path = path;
+      this.onDone = onDone;
       openNextEndpoint();
       this.contentLengthOrNull = download.contentLengthOrNull();
       this.contentTypeOrNull = download.contentTypeOrNull();
@@ -370,6 +389,16 @@ final class FilesExtDownload {
           return;
         }
         walkOrThrow(opened.failure);
+        if (FilesExtRetry.countsAgainstEndpoint(opened.failure)) {
+          walkedPast.add(client);
+        }
+      }
+    }
+
+    private void reportDone() {
+      if (!doneReported) {
+        doneReported = true;
+        onDone.done(walkedPast, new ArrayList<>(clients.subList(0, index + 1)));
       }
     }
 
@@ -405,18 +434,49 @@ final class FilesExtDownload {
       if (len == 0) {
         return 0;
       }
-      while (true) {
-        Result<Integer> read = download.read(buffer, off, len);
-        if (!read.failed()) {
-          if (read.value > 0) {
-            status.commit();
+      try {
+        while (true) {
+          Result<Integer> read = download.read(buffer, off, len);
+          if (!read.failed()) {
+            if (read.value > 0) {
+              status.commit();
+            }
+            // The first byte commits; an empty file is done without one.
+            reportDone();
+            return read.value;
           }
-          return read.value;
+          walkOrThrow(read.failure);
+          if (FilesExtRetry.countsAgainstEndpoint(read.failure)) {
+            walkedPast.add(clients.get(index));
+          }
+          download.close();
+          openNextEndpoint();
         }
-        walkOrThrow(read.failure);
-        download.close();
-        openNextEndpoint();
+      } catch (RuntimeException e) {
+        throw readFailure(e);
       }
+    }
+
+    /**
+     * The error that ended the download, as the exception an {@link InputStream}'s caller expects:
+     * an {@link InterruptedIOException} if the reading thread was interrupted, with its interrupt
+     * status kept, otherwise an {@link IOException}. Its cause is the error. A read or connect
+     * timeout is an {@link InterruptedIOException} too, but no interruption: it is an {@link
+     * IOException}, and the thread is left as it was.
+     */
+    private static IOException readFailure(RuntimeException error) {
+      Throwable cause = error.getCause();
+      boolean timeout =
+          cause instanceof SocketTimeoutException || cause instanceof ConnectTimeoutException;
+      if (Thread.currentThread().isInterrupted()
+          || cause instanceof InterruptedException
+          || (cause instanceof InterruptedIOException && !timeout)) {
+        Thread.currentThread().interrupt();
+        InterruptedIOException interrupted = new InterruptedIOException(error.getMessage());
+        interrupted.initCause(error);
+        return interrupted;
+      }
+      return new IOException(error.getMessage(), error);
     }
 
     @Override
@@ -446,10 +506,28 @@ final class FilesExtDownload {
     return ranges;
   }
 
+  /** A range to download: from its start, or the rest of one already open at an offset. */
+  private static final class RangeWork {
+    final ByteRange range;
+    final ResilientDownload openOrNull;
+    final long offset;
+
+    RangeWork(ByteRange range, ResilientDownload openOrNull, long offset) {
+      this.range = range;
+      this.openOrNull = openOrNull;
+      this.offset = offset;
+    }
+  }
+
   /**
    * Downloads every range from one endpoint into the sink, on up to {@code parallelism} threads,
-   * and marks the status committed on the first bytes of any range. A failure to write locally
-   * raises, as an {@link UncheckedIOException} of the original error: no endpoint would fix it.
+   * and marks the status committed on the first bytes. A failure to write locally raises, as an
+   * {@link UncheckedIOException} of the original error: no endpoint would fix it.
+   *
+   * <p>The first range's first bytes are read on the calling thread, before any other range starts,
+   * so the download is committed before a failing range could walk it: the ranges run truly in
+   * parallel, so nothing else orders them. The rest of the first range continues from where that
+   * read stopped.
    */
   static Failure downloadRanges(
       DownloadClient client,
@@ -459,6 +537,13 @@ final class FilesExtDownload {
       String lastModifiedOrNull,
       RangeSink sink,
       int parallelism) {
+    if (ranges.isEmpty()) {
+      return null;
+    }
+    if (Thread.currentThread().isInterrupted()) {
+      // No range starts after an interrupt, as no part of an upload does.
+      throw new DatabricksException("Current thread was interrupted", new InterruptedException());
+    }
     if (lastModifiedOrNull == null && ranges.size() > 1) {
       // As for a resume: without it, a file changed between ranges would be spliced from two
       // versions.
@@ -467,30 +552,85 @@ final class FilesExtDownload {
               new IOException("Not downloading in ranges: no Last-Modified to guard them with")),
           Decision.WALK);
     }
-    Iterator<ByteRange> next = ranges.iterator();
-    return FilesExtUploadWalk.runInParallel(
-        parallelism,
-        () -> next.hasNext() ? next.next() : null,
-        (range, rangeStatus) ->
-            downloadRange(client, rangeStatus, path, range, lastModifiedOrNull, sink),
-        status);
-  }
-
-  private static Failure downloadRange(
-      DownloadClient client,
-      TransferStatus status,
-      String path,
-      ByteRange range,
-      String lastModifiedOrNull,
-      RangeSink sink) {
-    Result<ResilientDownload> opened = client.getFileRange(path, range, lastModifiedOrNull, status);
+    ByteRange first = ranges.get(0);
+    Result<ResilientDownload> opened;
+    try {
+      opened = client.getFileRange(path, first, lastModifiedOrNull, status);
+    } catch (RuntimeException e) {
+      return unexpected(e);
+    }
     if (opened.failed()) {
       return opened.failure;
     }
     ResilientDownload download = opened.value;
     try {
       byte[] buffer = new byte[READ_BUFFER_SIZE];
-      long offset = range.start;
+      Result<Integer> read;
+      try {
+        read = download.read(buffer, 0, buffer.length);
+      } catch (RuntimeException e) {
+        return unexpected(e);
+      }
+      if (read.failed()) {
+        return read.failure;
+      }
+      List<RangeWork> work = new ArrayList<>();
+      if (read.value >= 0) {
+        status.commit();
+        try {
+          sink.writeAt(first.start, buffer, read.value);
+        } catch (IOException e) {
+          return new Failure(new UncheckedIOException(e), Decision.RAISE);
+        }
+        work.add(new RangeWork(first, download, first.start + read.value));
+      }
+      for (ByteRange range : ranges.subList(1, ranges.size())) {
+        work.add(new RangeWork(range, null, range.start));
+      }
+      Iterator<RangeWork> next = work.iterator();
+      return FilesExtUploadWalk.runInParallel(
+          Math.max(1, Math.min(parallelism, work.size())),
+          () -> next.hasNext() ? next.next() : null,
+          (item, rangeStatus) ->
+              downloadRange(client, rangeStatus, path, item, lastModifiedOrNull, sink),
+          status);
+    } finally {
+      // Closed again if its remainder ran; closed here if it never got to.
+      download.close();
+    }
+  }
+
+  /**
+   * An unexpected error on the calling thread walks, as it would in a worker of the parallel
+   * runner; a stopping caller's interrupt still throws.
+   */
+  private static Failure unexpected(RuntimeException e) {
+    if (Thread.currentThread().isInterrupted()) {
+      throw e;
+    }
+    LOG.warn("Unexpected error in a download: {}", e.toString(), e);
+    return new Failure(FilesExtRetry.unwrap(e), Decision.WALK);
+  }
+
+  private static Failure downloadRange(
+      DownloadClient client,
+      TransferStatus status,
+      String path,
+      RangeWork item,
+      String lastModifiedOrNull,
+      RangeSink sink) {
+    ResilientDownload download = item.openOrNull;
+    if (download == null) {
+      Result<ResilientDownload> opened =
+          client.getFileRange(path, item.range, lastModifiedOrNull, status);
+      if (opened.failed()) {
+        return opened.failure;
+      }
+      download = opened.value;
+    }
+    try {
+      byte[] buffer = new byte[READ_BUFFER_SIZE];
+      long offset = item.offset;
       while (true) {
         Result<Integer> read = download.read(buffer, 0, buffer.length);
         if (read.failed()) {

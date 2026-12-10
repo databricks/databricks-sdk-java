@@ -139,6 +139,9 @@ final class FilesExtFakeServer implements HttpClient {
 
     /** The content of the file downloads read. */
     byte[] downloadContent = new byte[0];
+
+    /** The Content-Type of downloads and metadata. */
+    String downloadContentType = "application/octet-stream";
   }
 
   /** Operations on presigned cloud URLs. They must never carry workspace credentials. */
@@ -575,7 +578,7 @@ final class FilesExtFakeServer implements HttpClient {
         "Content-Length",
         Long.toString(length),
         "Content-Type",
-        "application/octet-stream",
+        cfg.downloadContentType,
         "Last-Modified",
         cfg.lastModified);
   }
@@ -643,6 +646,21 @@ final class FilesExtFakeServer implements HttpClient {
       }
     }
     return seen;
+  }
+
+  /** The endpoints that stored the file, in name order. */
+  List<String> storedBy() {
+    synchronized (lock) {
+      return new ArrayList<>(new TreeSet<>(stored.keySet()));
+    }
+  }
+
+  /** Forgets the stored file, so that the next upload is seen alone. */
+  void clearStored() {
+    synchronized (lock) {
+      stored.clear();
+      parts.clear();
+    }
   }
 
   /**

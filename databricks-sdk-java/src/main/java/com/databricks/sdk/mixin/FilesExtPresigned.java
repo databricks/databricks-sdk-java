@@ -5,7 +5,6 @@ import com.databricks.sdk.core.http.Response;
 import com.databricks.sdk.core.logging.Logger;
 import com.databricks.sdk.core.logging.LoggerFactory;
 import com.databricks.sdk.mixin.FilesExtDownload.ByteRange;
-import com.databricks.sdk.mixin.FilesExtDownload.DownloadClient;
 import com.databricks.sdk.mixin.FilesExtDownload.RangeResponse;
 import com.databricks.sdk.mixin.FilesExtDownload.ResilientDownload;
 import com.databricks.sdk.mixin.FilesExtRetry.Budget;
@@ -18,19 +17,17 @@ import com.databricks.sdk.mixin.FilesExtRetry.Send;
 import com.databricks.sdk.mixin.FilesExtRetry.TransferStatus;
 import com.databricks.sdk.mixin.FilesExtRetry.UrlExpired;
 import com.databricks.sdk.mixin.FilesExtUploadWalk.MultipartSession;
-import com.databricks.sdk.mixin.FilesExtUploadWalk.UploadClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -131,19 +128,6 @@ final class FilesExtPresigned {
     return null;
   }
 
-  private static Map<String, Object> partsBody(Map<Integer, String> etags) {
-    List<Map<String, Object>> parts = new ArrayList<>();
-    new TreeMap<>(etags)
-        .forEach(
-            (number, etag) -> {
-              Map<String, Object> part = new LinkedHashMap<>();
-              part.put("part_number", number);
-              part.put("etag", etag);
-              parts.add(part);
-            });
-    return Collections.singletonMap("parts", parts);
-  }
-
   /** A presigned URL and the headers it must be sent with. */
   static final class PresignedUrl {
     final String url;
@@ -161,7 +145,7 @@ final class FilesExtPresigned {
    * IO_OFFLOAD: parts go to presigned URLs on cloud storage, without credentials; the session and
    * the URLs come from the Files API 2.0 on the workspace host. No single shot.
    */
-  static final class PresignedClient implements UploadClient, DownloadClient {
+  static final class PresignedClient implements FilesExtEndpointClients.TransferClient {
     private final FilesExtEndpointClients.Transfer transfer;
     private final FilesExtEndpoint endpoint;
 
@@ -172,15 +156,25 @@ final class FilesExtPresigned {
      */
     private final Map<String, DownloadUrls> downloadUrls = new HashMap<>();
 
+    /** Whether the URLs are created on the workspace host; elsewhere, on the endpoint's own. */
+    private final boolean onWorkspace;
+
     PresignedClient(FilesExtEndpointClients.Transfer transfer, FilesExtEndpoint endpoint) {
-      FilesExtEndpointClients.requireWorkspaceHost(endpoint, transfer);
       this.transfer = transfer;
       this.endpoint = endpoint;
+      this.onWorkspace =
+          FilesExtEndpointClients.origin(endpoint.baseUrl())
+              .equals(FilesExtEndpointClients.origin(transfer.host));
     }
 
     @Override
     public String name() {
       return endpoint.kind() + " at " + endpoint.baseUrl();
+    }
+
+    @Override
+    public FilesExtEndpoint endpoint() {
+      return endpoint;
     }
 
     @Override
@@ -204,10 +198,23 @@ final class FilesExtPresigned {
     }
 
     /**
-     * A call that coordinates the presigned URLs: on the workspace, with the API client's budget.
+     * A call that coordinates the presigned URLs: on the workspace, with the API client's budget;
+     * elsewhere with the bounded one.
      */
     <T> Result<T> control(Send<T> send, TransferStatus status) {
-      return transfer.workspaceCall(send, transfer.apiClientBudget(), status);
+      return transfer.workspaceCall(
+          send, onWorkspace ? transfer.apiClientBudget() : transfer.cloudBudget(), status);
+    }
+
+    /**
+     * POSTs a control call to the endpoint's host: through the API client on the workspace, with
+     * the workspace's credentials elsewhere.
+     */
+    JsonNode post(String apiPath, Map<String, String> query, Object bodyOrNull)
+        throws IOException, RequestFailed {
+      return onWorkspace
+          ? transfer.postJson(apiPath, query, bodyOrNull)
+          : transfer.postJsonTo(endpoint.baseUrl() + apiPath, query, bodyOrNull);
     }
 
     @Override
@@ -224,9 +231,7 @@ final class FilesExtPresigned {
         query.put("overwrite", overwriteOrNull.toString());
       }
       Result<JsonNode> response =
-          control(
-              () -> transfer.postJson(FilesExtEndpointClients.filesApiPath(path), query, null),
-              status);
+          control(() -> post(FilesExtEndpointClients.filesApiPath(path), query, null), status);
       if (response.failed()) {
         return Result.failed(response.failure);
       }
@@ -249,7 +254,7 @@ final class FilesExtPresigned {
                         control(
                             () ->
                                 parseDownloadUrl(
-                                    transfer.postJson(
+                                    post(
                                         DOWNLOAD_URL_PATH,
                                         FilesExtEndpointClients.query(
                                             "path", p, "expire_time", transfer.urlExpireTime()),
@@ -327,7 +332,10 @@ final class FilesExtPresigned {
       }
       // Through the configured HTTP client, without workspace credentials.
       Request request =
-          new Request("GET", url.url.url).withHeaders(added).withHeaders(url.url.headers);
+          new Request("GET", url.url.url)
+              .withHeaders(added)
+              .withHeaders(url.url.headers)
+              .withRawResponseBody();
       Response response = transfer.cloud.execute(request);
       int code = response.getStatusCode();
       if (code == 200 || code == 201 || code == 206) {
@@ -442,7 +450,7 @@ final class FilesExtPresigned {
 
     private Versioned currentOrThrow() throws RequestFailed {
       if (failure != null) {
-        throw new RequestFailed(failure.error, null, failure.decision);
+        throw new RequestFailed(failure);
       }
       return new Versioned(current, version);
     }
@@ -497,8 +505,7 @@ final class FilesExtPresigned {
           client.control(
               () ->
                   parseUrls(
-                      transfer.postJson(
-                          UPLOAD_PART_URLS_PATH, FilesExtEndpointClients.query(), body)),
+                      client.post(UPLOAD_PART_URLS_PATH, FilesExtEndpointClients.query(), body)),
               status);
       synchronized (urls) {
         if (result.failed()) {
@@ -553,7 +560,7 @@ final class FilesExtPresigned {
     private String putOnce(int number, byte[] data, TransferStatus status) throws Exception {
       Result<PresignedUrl> url = partUrl(number, status);
       if (url.failed()) {
-        throw new RequestFailed(url.failure.error, null, url.failure.decision);
+        throw new RequestFailed(url.failure);
       }
       PresignedUrl presigned = url.value;
       LOG.debug("Uploading part {}", number);
@@ -624,7 +631,7 @@ final class FilesExtPresigned {
       Result<JsonNode> result =
           client.control(
               () ->
-                  transfer.postJson(
+                  client.post(
                       FilesExtEndpointClients.filesApiPath(path),
                       FilesExtEndpointClients.query(
                           "action",
@@ -633,7 +640,7 @@ final class FilesExtPresigned {
                           "multipart",
                           "session_token",
                           token),
-                      partsBody(etags)),
+                      FilesExtEndpointClients.partsBody(etags)),
               status);
       return result.failed() ? result.failure : null;
     }
@@ -643,7 +650,7 @@ final class FilesExtPresigned {
       // An interrupted upload still aborts its session, so the request is sent with the flag clear.
       boolean interrupted = Thread.interrupted();
       try {
-        transfer.postJson(
+        client.post(
             FilesExtEndpointClients.filesApiPath(path),
             FilesExtEndpointClients.query(
                 "action", "abort-upload", "upload_type", "multipart", "session_token", token),

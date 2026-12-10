@@ -33,7 +33,9 @@ public interface ServicePrincipalSecretsService {
 
   /**
    * List all secrets associated with the given service principal. This operation only returns
-   * information about the secrets themselves and does not include the secret values.
+   * information about the secrets themselves and does not include the secret values. On the account
+   * endpoint, pass `-` as the service principal to list the secrets of every service principal in
+   * the account (account admins only). The workspace endpoint does not support `-`.
    */
   ListServicePrincipalSecretsResponse list(
       ListServicePrincipalSecretsRequest listServicePrincipalSecretsRequest);

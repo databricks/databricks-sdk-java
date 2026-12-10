@@ -22,12 +22,15 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.apache.commons.io.IOUtils;
 import org.apache.http.*;
 import org.apache.http.client.HttpRequestRetryHandler;
 import org.apache.http.client.config.RequestConfig;
+import org.apache.http.client.entity.DeflateDecompressingEntity;
+import org.apache.http.client.entity.GzipDecompressingEntity;
 import org.apache.http.client.methods.*;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.entity.InputStreamEntity;
@@ -134,9 +137,10 @@ public class CommonsHttpClient implements HttpClient {
   private static final Logger LOG = LoggerFactory.getLogger(CommonsHttpClient.class);
   private static final String CONTENT_LENGTH = "Content-Length";
   private final CloseableHttpClient hc;
+  private final RequestConfig requestConfig;
 
   private CommonsHttpClient(Builder builder) {
-    RequestConfig requestConfig =
+    requestConfig =
         builder.requestConfig != null
             ? builder.requestConfig
             : makeDefaultRequestConfig(builder.databricksConfig, builder.timeoutSeconds);
@@ -189,6 +193,16 @@ public class CommonsHttpClient implements HttpClient {
     boolean handleRedirects = in.getRedirectionBehavior().orElse(true);
     if (!handleRedirects) {
       request.getParams().setParameter("http.protocol.handle-redirects", false);
+    }
+    if (in.isRawResponseBody()) {
+      // Turning off decompression also stops the Accept-Encoding header being added. A request
+      // with its own config no longer reads the redirect parameter above, so the config carries it.
+      ((HttpRequestBase) request)
+          .setConfig(
+              RequestConfig.copy(requestConfig)
+                  .setContentCompressionEnabled(false)
+                  .setRedirectsEnabled(handleRedirects && requestConfig.isRedirectsEnabled())
+                  .build());
     }
     boolean lengthFromEntity = in.isBodyStreaming() && declaredContentLength(in) >= 0;
     in.getHeaders()
@@ -247,12 +261,21 @@ public class CommonsHttpClient implements HttpClient {
     // The client only streams responses when the caller has explicitly requested a non-JSON
     // response and the server has responded with a non-JSON Content-Type. The Databricks API
     // error response is either JSON or HTML and is safe to read fully into memory.
+    //
+    // A request for the raw body streams every successful response, whatever its Content-Type,
+    // which may also be missing. Other statuses follow the rule above, decompressed as by default.
+    int code = statusLine.getStatusCode();
+    boolean successful = code >= 200 && code < 300;
+    if (in.isRawResponseBody() && !successful) {
+      entity = decodedBody(entity, hs);
+    }
     boolean streamResponse =
-        in.getHeaders().containsKey("Accept")
-            && !APPLICATION_JSON.getMimeType().equals(in.getHeaders().get("Accept"))
-            && !APPLICATION_JSON
-                .getMimeType()
-                .equals(response.getFirstHeader("Content-Type").getValue());
+        (in.isRawResponseBody() && successful)
+            || (in.getHeaders().containsKey("Accept")
+                && !APPLICATION_JSON.getMimeType().equals(in.getHeaders().get("Accept"))
+                && !APPLICATION_JSON
+                    .getMimeType()
+                    .equals(response.getFirstHeader("Content-Type").getValue()));
     if (streamResponse) {
       CustomCloseInputStream inputStream =
           new CustomCloseInputStream(
@@ -275,6 +298,39 @@ public class CommonsHttpClient implements HttpClient {
     } finally {
       response.close();
     }
+  }
+
+  /**
+   * The body decompressed, as the client does by default, with the headers that describe the
+   * compressed bytes removed. A request for the raw body turns decompression off for the whole
+   * request, but only a successful body must stay as sent: an error body still goes to the error
+   * parser, which reads text. An encoding the client can't decode is left as sent.
+   */
+  private static HttpEntity decodedBody(HttpEntity entity, Map<String, List<String>> headers) {
+    Header encoding = entity.getContentEncoding();
+    if (encoding == null || encoding.getValue() == null) {
+      return entity;
+    }
+    HttpEntity decoded;
+    switch (encoding.getValue().trim().toLowerCase(Locale.ROOT)) {
+      case "gzip":
+      case "x-gzip":
+        decoded = new GzipDecompressingEntity(entity);
+        break;
+      case "deflate":
+        decoded = new DeflateDecompressingEntity(entity);
+        break;
+      default:
+        return entity;
+    }
+    headers
+        .keySet()
+        .removeIf(
+            name ->
+                name.equalsIgnoreCase("Content-Encoding")
+                    || name.equalsIgnoreCase(CONTENT_LENGTH)
+                    || name.equalsIgnoreCase("Content-MD5"));
+    return decoded;
   }
 
   private HttpUriRequest transformRequest(Request in) {

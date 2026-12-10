@@ -22,7 +22,7 @@ public class PowerBiTask {
   @JsonProperty("refresh_after_update")
   private Boolean refreshAfterUpdate;
 
-  /** The tables to be exported to Power BI */
+  /** The tables to publish to the semantic model, or, for a data refresh, the tables to refresh. */
   @JsonProperty("tables")
   private Collection<PowerBiTable> tables;
 
