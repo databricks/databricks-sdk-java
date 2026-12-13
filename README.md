@@ -71,7 +71,7 @@ public class App {
 }
 ```
 
-Databricks SDK for Java is compatible with Java 8 and higher. CI testing runs on Java versions 8, 11, 17, and 20.
+Databricks SDK for Java is compatible with Java 8 and higher. CI testing runs on Java versions 8, 17, 21, and 25.
 
 ## Authentication
 
