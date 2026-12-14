@@ -15,7 +15,10 @@ public class ListAppsRequest {
   @QueryParam("page_size")
   private Long pageSize;
 
-  /** Pagination token to go to the next page of apps. Requests first page if absent. */
+  /**
+   * Opaque token from a previous response. Omit it to request the first page. If a token is
+   * rejected, restart the listing without it.
+   */
   @JsonIgnore
   @QueryParam("page_token")
   private String pageToken;

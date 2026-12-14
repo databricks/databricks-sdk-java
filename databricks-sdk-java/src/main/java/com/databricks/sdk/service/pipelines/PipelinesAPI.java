@@ -169,6 +169,34 @@ public class PipelinesAPI {
     return impl.getUpdate(request);
   }
 
+  public Iterable<GraphElement> listGraphElements(String pipelineId, String updateId) {
+    return listGraphElements(
+        new ListGraphElementsRequest().setPipelineId(pipelineId).setUpdateId(updateId));
+  }
+
+  /**
+   * Lists the elements of a completed pipeline update's graph (datasets, sinks and flows) with the
+   * data dependencies between them.
+   *
+   * <p>Error messages for these cases start with a stable reason token: - GRAPH_NOT_READY
+   * (NOT_FOUND): the update has not finished or its graph is still being written. Retry later. -
+   * NO_GRAPH (NOT_FOUND): the update finished without recording a graph. Retrying does not help.
+   * REQUEST_LIMIT_EXCEEDED means the caller exceeded its rate limit.
+   */
+  public Iterable<GraphElement> listGraphElements(ListGraphElementsRequest request) {
+    return Paginator.newTokenPagination(
+        request,
+        impl::listGraphElements,
+        ListGraphElementsResponse::getGraphElements,
+        response -> {
+          String token = response.getNextPageToken();
+          if (token == null || token.isEmpty()) {
+            return null;
+          }
+          return request.setPageToken(token);
+        });
+  }
+
   public Iterable<PipelineEvent> listPipelineEvents(String pipelineId) {
     return listPipelineEvents(new ListPipelineEventsRequest().setPipelineId(pipelineId));
   }

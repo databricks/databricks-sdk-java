@@ -11,6 +11,7 @@ import com.databricks.sdk.core.ApiClient;
 import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.core.DummyCredentialsProvider;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -23,10 +24,14 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * The hidden discovery switch: off by default, so the built-in order is used and the workspace is
- * never asked; on, the workspace's list is walked; and the extension's off switch wins over it.
+ * The hidden discovery switch: on by default, so the workspace's list is walked, and the built-in
+ * order is used when the workspace gives no usable list; false, the workspace is never asked; and
+ * the extension's off switch wins over it.
  */
 public class FilesExtDiscoverySwitchTest {
   private static final String PATH = "/Volumes/catalog/schema/volume/file.bin";
@@ -68,7 +73,7 @@ public class FilesExtDiscoverySwitchTest {
   }
 
   @Test
-  void offByDefault_theWorkspaceIsNeverAsked_andTheBuiltInOrderIsUsed() throws IOException {
+  void onByDefault_theWorkspacesListIsWalked() throws IOException {
     FilesExtFakeServer.Config cfg = new FilesExtFakeServer.Config();
     cfg.endpoints = proxyFirst();
     FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
@@ -77,8 +82,72 @@ public class FilesExtDiscoverySwitchTest {
     files.upload(PATH, new ByteArrayInputStream(TEN));
 
     assertArrayEquals(TEN, fake.storedFile());
+    assertEquals(Integer.valueOf(1), fake.counts().get("endpoints"));
+    assertEquals(Collections.singletonList("dp"), fake.endpointsTouched());
+    assertNull(fake.credentialViolation());
+  }
+
+  @Test
+  void false_theWorkspaceIsNeverAsked_andTheBuiltInOrderIsUsed() throws IOException {
+    FilesExtFakeServer.Config cfg = new FilesExtFakeServer.Config();
+    cfg.endpoints = proxyFirst();
+    FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
+    FilesExt files = files(fake, "experimental_files_ext_enable_endpoints_api = false");
+
+    files.upload(PATH, new ByteArrayInputStream(TEN));
+
+    assertArrayEquals(TEN, fake.storedFile());
     assertNull(fake.counts().get("endpoints"));
     assertFalse(fake.endpointsTouched().contains("dp"));
+  }
+
+  /** How the workspace fails to give a usable list. */
+  enum DiscoveryFailure {
+    NOT_SERVED,
+    SERVER_ERROR,
+    CONNECTION_ERROR,
+    MALFORMED
+  }
+
+  @ParameterizedTest
+  @EnumSource(DiscoveryFailure.class)
+  void onByDefault_discoveryFails_theBuiltInOrderIsUsed(DiscoveryFailure failure)
+      throws IOException {
+    FilesExtFakeServer.Config cfg = new FilesExtFakeServer.Config();
+    cfg.downloadContent = TEN;
+    switch (failure) {
+      case NOT_SERVED:
+        cfg.endpoints = null;
+        break;
+      case SERVER_ERROR:
+        cfg.endpoints = proxyFirst();
+        cfg.faults.put(
+            "endpoints", FilesExtFakeServer.always(FilesExtFakeServer.Fault.status(500)));
+        break;
+      case CONNECTION_ERROR:
+        cfg.endpoints = proxyFirst();
+        cfg.faults.put(
+            "endpoints", FilesExtFakeServer.always(FilesExtFakeServer.Fault.connection()));
+        break;
+      default:
+        cfg.endpoints = Collections.singletonList("not an endpoint");
+    }
+    FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
+    FilesExt files = files(fake);
+
+    files.upload(PATH, new ByteArrayInputStream(TEN));
+    ByteArrayOutputStream read = new ByteArrayOutputStream();
+    try (InputStream in = files.download(PATH).getContents()) {
+      for (int b; (b = in.read()) >= 0; ) {
+        read.write(b);
+      }
+    }
+
+    assertArrayEquals(TEN, fake.storedFile());
+    assertArrayEquals(TEN, read.toByteArray());
+    assertTrue(fake.counts().containsKey("endpoints"), fake.counts().toString());
+    assertFalse(fake.endpointsTouched().contains("dp"));
+    assertNull(fake.credentialViolation());
   }
 
   @Test
@@ -96,16 +165,18 @@ public class FilesExtDiscoverySwitchTest {
     assertNull(fake.credentialViolation());
   }
 
-  @Test
-  void theOffSwitchWins_nothingIsAsked() throws IOException {
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  void theOffSwitchWins_nothingIsAsked(boolean discoveryExplicitlyOn) throws IOException {
     FilesExtFakeServer.Config cfg = new FilesExtFakeServer.Config();
     cfg.endpoints = proxyFirst();
     FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
-    FilesExt files =
-        files(
-            fake,
-            "experimental_files_ext_enable_endpoints_api = true",
-            "disable_experimental_files_api_client = true");
+    List<String> keys = new ArrayList<>();
+    keys.add("disable_experimental_files_api_client = true");
+    if (discoveryExplicitlyOn) {
+      keys.add("experimental_files_ext_enable_endpoints_api = true");
+    }
+    FilesExt files = files(fake, keys.toArray(new String[0]));
 
     files.upload(PATH, new ByteArrayInputStream(TEN));
 
@@ -134,11 +205,14 @@ public class FilesExtDiscoverySwitchTest {
   @Test
   void discoveryOn_readsBothSwitches_andTheOffSwitchWins() throws IOException {
     String on = "experimental_files_ext_enable_endpoints_api = true";
+    String no = "experimental_files_ext_enable_endpoints_api = false";
     String off = "disable_experimental_files_api_client = true";
     FilesExtFakeServer fake = new FilesExtFakeServer(new FilesExtFakeServer.Config());
 
-    assertFalse(FilesExt.discoveryOn(resolved(fake)));
+    assertTrue(FilesExt.discoveryOn(resolved(fake)));
     assertTrue(FilesExt.discoveryOn(resolved(fake, on)));
+    assertFalse(FilesExt.discoveryOn(resolved(fake, no)));
+    assertFalse(FilesExt.discoveryOn(resolved(fake, off)));
     assertFalse(FilesExt.discoveryOn(resolved(fake, on, off)));
   }
 
@@ -146,7 +220,7 @@ public class FilesExtDiscoverySwitchTest {
       throws IOException {
     List<String> lines = new ArrayList<>(Arrays.asList("[files]", "host = http://localhost"));
     lines.addAll(Arrays.asList(profileKeys));
-    Path file = Files.write(tempDir.resolve("resolved-" + profileKeys.length), lines);
+    Path file = Files.write(Files.createTempFile(tempDir, "resolved", ""), lines);
     DatabricksConfig config =
         new DatabricksConfig()
             .setHost("http://localhost")

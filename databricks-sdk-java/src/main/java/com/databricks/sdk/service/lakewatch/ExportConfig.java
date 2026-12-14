@@ -27,10 +27,6 @@ public class ExportConfig {
   private ServiceNowExportConfig serviceNow;
 
   /** */
-  @JsonProperty("slack")
-  private SlackExportConfig slack;
-
-  /** */
   @JsonProperty("tines")
   private TinesExportConfig tines;
 
@@ -72,15 +68,6 @@ public class ExportConfig {
     return serviceNow;
   }
 
-  public ExportConfig setSlack(SlackExportConfig slack) {
-    this.slack = slack;
-    return this;
-  }
-
-  public SlackExportConfig getSlack() {
-    return slack;
-  }
-
   public ExportConfig setTines(TinesExportConfig tines) {
     this.tines = tines;
     return this;
@@ -116,7 +103,6 @@ public class ExportConfig {
     return Objects.equals(enabled, that.enabled)
         && Objects.equals(jira, that.jira)
         && Objects.equals(serviceNow, that.serviceNow)
-        && Objects.equals(slack, that.slack)
         && Objects.equals(tines, that.tines)
         && Objects.equals(webhook, that.webhook)
         && Objects.equals(workspaceId, that.workspaceId);
@@ -124,7 +110,7 @@ public class ExportConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, jira, serviceNow, slack, tines, webhook, workspaceId);
+    return Objects.hash(enabled, jira, serviceNow, tines, webhook, workspaceId);
   }
 
   @Override
@@ -133,7 +119,6 @@ public class ExportConfig {
         .add("enabled", enabled)
         .add("jira", jira)
         .add("serviceNow", serviceNow)
-        .add("slack", slack)
         .add("tines", tines)
         .add("webhook", webhook)
         .add("workspaceId", workspaceId)

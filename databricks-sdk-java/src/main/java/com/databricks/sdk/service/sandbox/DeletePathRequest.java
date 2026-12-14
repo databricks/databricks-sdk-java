@@ -11,7 +11,7 @@ import java.util.Objects;
 /** Selects a sandbox path to delete and whether to delete its contents. */
 @Generated
 public class DeletePathRequest {
-  /** */
+  /** Sandbox resource name, for example `sandboxes/my-sandbox`. */
   @JsonIgnore private String parent;
 
   /** Absolute UTF-8 path of the entry to delete. */

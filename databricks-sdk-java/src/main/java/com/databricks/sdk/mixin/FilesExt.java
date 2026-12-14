@@ -37,8 +37,9 @@ import java.util.Set;
 /**
  * The Files API, with the client of the Files transfer extension. Use {@link #of(WorkspaceClient)}
  * to reach the methods that {@code workspaceClient.files()} does not declare. Its uploads send a
- * file of any size, in parts and in parallel, and its downloads resume a download that breaks off,
- * through presigned URLs or else the workspace's Files API.
+ * file of any size, in parts and in parallel, and its downloads resume a download that breaks off.
+ * They go through the endpoints the workspace lists, such as the storage proxy and Files API 3.0,
+ * or else through presigned URLs and the workspace's Files API.
  *
  * <p>The extension needs the client's {@link DatabricksConfig}. A {@code FilesExt} built with one
  * has a copy of the API client that sends each workspace call once, and retries the extension's
@@ -54,7 +55,10 @@ public class FilesExt extends FilesAPI {
    */
   static final String DISABLE_ENV = "DATABRICKS_DISABLE_EXPERIMENTAL_FILES_API_CLIENT";
 
-  /** The environment variable that turns endpoint discovery on; see {@link #discoveryOn}. */
+  /**
+   * The environment variable that turns endpoint discovery off when false; see {@link
+   * #discoveryOn}.
+   */
   static final String ENABLE_ENDPOINTS_ENV =
       "DATABRICKS_EXPERIMENTAL_FILES_EXT_ENABLE_ENDPOINTS_API";
 
@@ -81,8 +85,8 @@ public class FilesExt extends FilesAPI {
       new FilesExtEndpointHealth(() -> tuning.clock, tuning);
 
   /**
-   * The endpoints, resolved on the first transfer: the list the workspace gives when discovery is
-   * turned on, otherwise the built-in order, presigned URLs then the workspace's Files API.
+   * The endpoints, resolved on the first transfer: the list the workspace gives unless discovery is
+   * turned off, otherwise the built-in order, presigned URLs then the workspace's Files API.
    */
   private volatile FilesExtEndpoints endpoints;
 
@@ -153,7 +157,7 @@ public class FilesExt extends FilesAPI {
 
   /**
    * Whether the extension asks the workspace for its endpoints: the hidden switch {@value
-   * #ENABLE_ENDPOINTS_ENV}, or its profile key, off by default. The off switch wins: with the
+   * #ENABLE_ENDPOINTS_ENV}, or its profile key, on by default. The off switch wins: with the
    * extension off, nothing is asked. Read once, on the first transfer.
    */
   static boolean discoveryOn(DatabricksConfig config) {

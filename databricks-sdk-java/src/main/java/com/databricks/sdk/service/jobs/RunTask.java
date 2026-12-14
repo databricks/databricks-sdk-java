@@ -123,9 +123,9 @@ public class RunTask {
    * supported by the job type.
    *
    * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast startup and execution times through rapid
-   * scaling and optimized cluster performance. * `STANDARD`: Enables cost-efficient execution of
-   * serverless workloads. * `COST_OPTIMIZED`: Enables lower job costs by optimizing compute for
-   * your selected target duration time. Must provide a duration target.
+   * scaling and optimized cluster performance. * `STANDARD`: Starts in a few minutes with
+   * predictable completion. * `COST_OPTIMIZED`: Prioritizes the lowest cost. Startup and execution
+   * times are longer and can vary.
    */
   @JsonProperty("effective_performance_target")
   private PerformanceTarget effectivePerformanceTarget;

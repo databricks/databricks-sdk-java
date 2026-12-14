@@ -18,6 +18,10 @@ public class Envelope {
   private CloudWatchLogsEnvelope cloudWatchLogs;
 
   /** */
+  @JsonProperty("cribl")
+  private CriblEnvelope cribl;
+
+  /** */
   @JsonProperty("json_array")
   private JsonArrayEnvelope jsonArray;
 
@@ -28,6 +32,15 @@ public class Envelope {
 
   public CloudWatchLogsEnvelope getCloudWatchLogs() {
     return cloudWatchLogs;
+  }
+
+  public Envelope setCribl(CriblEnvelope cribl) {
+    this.cribl = cribl;
+    return this;
+  }
+
+  public CriblEnvelope getCribl() {
+    return cribl;
   }
 
   public Envelope setJsonArray(JsonArrayEnvelope jsonArray) {
@@ -45,18 +58,20 @@ public class Envelope {
     if (o == null || getClass() != o.getClass()) return false;
     Envelope that = (Envelope) o;
     return Objects.equals(cloudWatchLogs, that.cloudWatchLogs)
+        && Objects.equals(cribl, that.cribl)
         && Objects.equals(jsonArray, that.jsonArray);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cloudWatchLogs, jsonArray);
+    return Objects.hash(cloudWatchLogs, cribl, jsonArray);
   }
 
   @Override
   public String toString() {
     return new ToStringer(Envelope.class)
         .add("cloudWatchLogs", cloudWatchLogs)
+        .add("cribl", cribl)
         .add("jsonArray", jsonArray)
         .toString();
   }

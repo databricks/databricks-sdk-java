@@ -9,10 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GetMeRequest {
-  /**
-   * The Me resource name. Use accounts/{account_id}/me on an account host or me on a workspace
-   * host.
-   */
+  /** The Me resource name: accounts/{account_id}/me. */
   @JsonIgnore private String name;
 
   public GetMeRequest setName(String name) {

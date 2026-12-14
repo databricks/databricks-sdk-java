@@ -321,6 +321,41 @@ class WorkspaceIamV2Impl implements WorkspaceIamV2Service {
   }
 
   @Override
+  public Me getMeProxy(GetMeProxyRequest request) {
+    String path = String.format("/api/2.0/identity/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, Me.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public MeTransitiveParentGroup getMeTransitiveParentGroupProxy(
+      GetMeTransitiveParentGroupProxyRequest request) {
+    String path = String.format("/api/2.0/identity/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, MeTransitiveParentGroup.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public ServicePrincipal getServicePrincipalProxy(GetServicePrincipalProxyRequest request) {
     String path = String.format("/api/2.0/identity/%s", request.getName());
     try {
@@ -458,6 +493,25 @@ class WorkspaceIamV2Impl implements WorkspaceIamV2Service {
         req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
       }
       return apiClient.execute(req, ListGroupsResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public ListMeTransitiveParentGroupsResponse listMeTransitiveParentGroupsProxy(
+      ListMeTransitiveParentGroupsProxyRequest request) {
+    String path =
+        String.format("/api/2.0/identity/%s/transitive-parent-groups", request.getParent());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ListMeTransitiveParentGroupsResponse.class);
     } catch (IOException e) {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }

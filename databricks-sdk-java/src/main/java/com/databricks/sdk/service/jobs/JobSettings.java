@@ -40,10 +40,10 @@ public class JobSettings {
   private String description;
 
   /**
-   * The window the run aims to finish within, in hours, for a Cost-optimized serverless run.
-   * Required only when `performance_target` is `COST_OPTIMIZED`. Must be one of the supported
-   * values: `NO_FLEXIBILITY`, `4h`, `12h`, `24h`, `72h`. `NO_FLEXIBILITY` means the run uses the
-   * default cost-optimized performance level without additional cost-saving optimizations.
+   * The window the run aims to finish within, in hours, for a Cost-optimized serverless run. Must
+   * be one of the supported values: `NO_FLEXIBILITY`, `4h`, `12h`, `24h`, `72h`. `NO_FLEXIBILITY`
+   * means the run uses the default cost-optimized performance level without additional cost-saving
+   * optimizations.
    */
   @JsonProperty("duration_target")
   private String durationTarget;
@@ -164,9 +164,9 @@ public class JobSettings {
    * run on Serverless GPU compute.
    *
    * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast startup and execution times through rapid
-   * scaling and optimized cluster performance. * `STANDARD`: Enables cost-efficient execution of
-   * serverless workloads. * `COST_OPTIMIZED`: Enables lower job costs by optimizing compute for
-   * your selected target duration time. Must provide a duration target.
+   * scaling and optimized cluster performance. * `STANDARD`: Starts in a few minutes with
+   * predictable completion. * `COST_OPTIMIZED`: Prioritizes the lowest cost. Startup and execution
+   * times are longer and can vary.
    */
   @JsonProperty("performance_target")
   private PerformanceTarget performanceTarget;

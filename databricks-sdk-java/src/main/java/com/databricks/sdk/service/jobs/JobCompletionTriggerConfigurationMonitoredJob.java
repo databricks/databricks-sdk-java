@@ -7,7 +7,7 @@ import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
-/** An upstream job to monitor. */
+/** An upstream job to monitor by ID. */
 @Generated
 public class JobCompletionTriggerConfigurationMonitoredJob {
   /** The ID of the upstream job. */

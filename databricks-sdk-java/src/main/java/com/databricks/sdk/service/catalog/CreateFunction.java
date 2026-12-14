@@ -110,8 +110,8 @@ public class CreateFunction {
   private String routineDefinition;
 
   /**
-   * Function dependencies. For external UDFs, dependencies may contain only credential, secret, or
-   * volume objects.
+   * Function dependencies. For external UDFs, dependencies may contain only credential, secret,
+   * volume, or connection objects.
    */
   @JsonProperty("routine_dependencies")
   private DependencyList routineDependencies;

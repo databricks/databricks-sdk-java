@@ -75,7 +75,8 @@ public class Endpoint {
   private String name;
 
   /**
-   * The client-supplied desired number of replicas for the endpoint, applied at create/update time.
+   * Deprecated: use `target_qps` to size the endpoint by query throughput instead. The
+   * client-supplied desired number of replicas for the endpoint, applied at create/update time.
    * Mutually exclusive with `target_qps`.
    */
   @JsonProperty("replica_count")

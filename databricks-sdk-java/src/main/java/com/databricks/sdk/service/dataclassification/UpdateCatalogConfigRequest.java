@@ -23,8 +23,8 @@ public class UpdateCatalogConfigRequest {
   @JsonIgnore private String name;
 
   /**
-   * Comma-separated list of the fields of catalog_config to update, for example `included_schemas`
-   * or `auto_tag_configs`.
+   * Comma-separated list of the fields of catalog_config to update, for example `included_schemas`,
+   * `auto_tag_configs`, or `mode`.
    */
   @JsonIgnore
   @QueryParam("update_mask")

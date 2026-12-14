@@ -7,6 +7,7 @@ import com.databricks.sdk.support.Generated;
 /** Type of source system that a managed ingestion pipeline reads from. */
 @Generated
 public enum IngestionSourceType {
+  ADOBE_ANALYTICS,
   BIGQUERY,
   CONFLUENCE,
   DYNAMICS365,

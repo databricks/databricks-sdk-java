@@ -38,6 +38,15 @@ public class UnityCatalogConnection {
   private Timestamp effectiveStartTime;
 
   /**
+   * Whether to ingest retained history, supported by `box_audit_logs` and
+   * `crowdstrike_event_stream`. New datasources default to false and start at first ingestion; true
+   * backfills retained events. Existing datasources without a stored choice keep the connector's
+   * default. Cannot be changed after creation.
+   */
+  @JsonProperty("ingest_historical_data")
+  private Boolean ingestHistoricalData;
+
+  /**
    * Earliest source event time to ingest. Leave unset to start at creation time, with no history
    * backfilled. Rejected if in the future, beyond the connector's history window, or for a
    * connector without start-time support. Takes effect only at first start and cannot be changed.
@@ -83,6 +92,15 @@ public class UnityCatalogConnection {
     return effectiveStartTime;
   }
 
+  public UnityCatalogConnection setIngestHistoricalData(Boolean ingestHistoricalData) {
+    this.ingestHistoricalData = ingestHistoricalData;
+    return this;
+  }
+
+  public Boolean getIngestHistoricalData() {
+    return ingestHistoricalData;
+  }
+
   public UnityCatalogConnection setStartTime(Timestamp startTime) {
     this.startTime = startTime;
     return this;
@@ -101,12 +119,19 @@ public class UnityCatalogConnection {
         && Objects.equals(connectionName, that.connectionName)
         && Objects.equals(connector, that.connector)
         && Objects.equals(effectiveStartTime, that.effectiveStartTime)
+        && Objects.equals(ingestHistoricalData, that.ingestHistoricalData)
         && Objects.equals(startTime, that.startTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(configuration, connectionName, connector, effectiveStartTime, startTime);
+    return Objects.hash(
+        configuration,
+        connectionName,
+        connector,
+        effectiveStartTime,
+        ingestHistoricalData,
+        startTime);
   }
 
   @Override
@@ -116,6 +141,7 @@ public class UnityCatalogConnection {
         .add("connectionName", connectionName)
         .add("connector", connector)
         .add("effectiveStartTime", effectiveStartTime)
+        .add("ingestHistoricalData", ingestHistoricalData)
         .add("startTime", startTime)
         .toString();
   }

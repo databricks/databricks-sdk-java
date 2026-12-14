@@ -18,7 +18,7 @@ public class ListDirectoryContentsResponse {
   @JsonProperty("contents")
   private Collection<SandboxFileInfo> contents;
 
-  /** */
+  /** Token for the next page. Empty on the final page. */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

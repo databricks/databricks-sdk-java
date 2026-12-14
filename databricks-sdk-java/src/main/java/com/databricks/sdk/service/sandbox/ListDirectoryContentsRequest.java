@@ -20,7 +20,7 @@ public class ListDirectoryContentsRequest {
   @QueryParam("page_token")
   private String pageToken;
 
-  /** */
+  /** Sandbox resource name, for example `sandboxes/my-sandbox`. */
   @JsonIgnore private String parent;
 
   /** Absolute UTF-8 path of the directory. */
