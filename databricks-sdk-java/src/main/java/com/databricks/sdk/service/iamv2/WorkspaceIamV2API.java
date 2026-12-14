@@ -269,6 +269,29 @@ public class WorkspaceIamV2API {
     return impl.getGroupProxy(request);
   }
 
+  public Me getMeProxy(String name) {
+    return getMeProxy(new GetMeProxyRequest().setName(name));
+  }
+
+  /** Gets the principal's identity in the current workspace. */
+  public Me getMeProxy(GetMeProxyRequest request) {
+    return impl.getMeProxy(request);
+  }
+
+  public MeTransitiveParentGroup getMeTransitiveParentGroupProxy(String name) {
+    return getMeTransitiveParentGroupProxy(
+        new GetMeTransitiveParentGroupProxyRequest().setName(name));
+  }
+
+  /**
+   * Gets one direct or inherited parent group of the principal in the current workspace. Returns a
+   * NOT_FOUND error if the group is not a direct or inherited parent group.
+   */
+  public MeTransitiveParentGroup getMeTransitiveParentGroupProxy(
+      GetMeTransitiveParentGroupProxyRequest request) {
+    return impl.getMeTransitiveParentGroupProxy(request);
+  }
+
   public ServicePrincipal getServicePrincipalProxy(String name) {
     return getServicePrincipalProxy(new GetServicePrincipalProxyRequest().setName(name));
   }
@@ -378,6 +401,27 @@ public class WorkspaceIamV2API {
         request,
         impl::listGroupsProxy,
         ListGroupsResponse::getGroups,
+        response -> {
+          String token = response.getNextPageToken();
+          if (token == null || token.isEmpty()) {
+            return null;
+          }
+          return request.setPageToken(token);
+        });
+  }
+
+  public Iterable<MeTransitiveParentGroup> listMeTransitiveParentGroupsProxy(String parent) {
+    return listMeTransitiveParentGroupsProxy(
+        new ListMeTransitiveParentGroupsProxyRequest().setParent(parent));
+  }
+
+  /** Lists direct and inherited parent groups for the principal in the current workspace. */
+  public Iterable<MeTransitiveParentGroup> listMeTransitiveParentGroupsProxy(
+      ListMeTransitiveParentGroupsProxyRequest request) {
+    return Paginator.newTokenPagination(
+        request,
+        impl::listMeTransitiveParentGroupsProxy,
+        ListMeTransitiveParentGroupsResponse::getMeTransitiveParentGroups,
         response -> {
           String token = response.getNextPageToken();
           if (token == null || token.isEmpty()) {

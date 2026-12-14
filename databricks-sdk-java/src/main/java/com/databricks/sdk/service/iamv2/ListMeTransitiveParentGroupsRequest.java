@@ -26,9 +26,7 @@ public class ListMeTransitiveParentGroupsRequest {
   @QueryParam("page_token")
   private String pageToken;
 
-  /**
-   * The parent Me view. Use accounts/{account_id}/me on an account host or me on a workspace host.
-   */
+  /** The parent Me view: accounts/{account_id}/me. */
   @JsonIgnore private String parent;
 
   public ListMeTransitiveParentGroupsRequest setPageSize(Long pageSize) {

@@ -1113,4 +1113,22 @@ class PostgresImpl implements PostgresService {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }
   }
+
+  @Override
+  public Operation updateSyncedTable(UpdateSyncedTableRequest request) {
+    String path = String.format("/api/2.0/postgres/%s", request.getName());
+    try {
+      Request req = new Request("PATCH", path, apiClient.serialize(request.getSyncedTable()));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, Operation.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
 }

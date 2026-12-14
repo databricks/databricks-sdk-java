@@ -49,12 +49,10 @@ public class Deployment {
   private GitInfo gitInfo;
 
   /**
-   * The workspace path of the existing folder where the deployment is initially created. Must be
-   * absolute and canonical, with single separators, no `.` or `..` segments, and no trailing slash
-   * unless the path is `/`. It may contain at most 24 path segments, excluding an optional leading
-   * `/Workspace` segment. The complete path may contain up to 1,024 characters, and each segment
-   * may contain up to 511 characters. This field is input only and is not returned in create, get,
-   * or list responses.
+   * Absolute path of the existing parent folder. Repeated slashes collapse and a trailing slash is
+   * removed except for `/`. `.` and `..` segments are invalid. At most 24 segments are allowed,
+   * excluding a leading `/Workspace`. The limit is 1,024 characters total and 511 per segment. This
+   * is input only.
    */
   @JsonProperty("initial_parent_path")
   private String initialParentPath;
@@ -96,7 +94,10 @@ public class Deployment {
   @JsonProperty("updated_by")
   private String updatedBy;
 
-  /** Workspace location of the deployment. */
+  /**
+   * Workspace location of the deployment. Repeated slashes in absolute paths are collapsed, and a
+   * trailing slash is removed except for `/`.
+   */
   @JsonProperty("workspace_info")
   private WorkspaceInfo workspaceInfo;
 

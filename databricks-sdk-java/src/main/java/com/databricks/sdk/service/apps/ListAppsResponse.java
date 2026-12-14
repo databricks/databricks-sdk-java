@@ -8,13 +8,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
+/** A page of apps. ListApps does not return a total count. */
 @Generated
 public class ListAppsResponse {
   /** */
   @JsonProperty("apps")
   private Collection<App> apps;
 
-  /** Pagination token to request the next page of apps. */
+  /** Opaque token to request the next page of apps. */
   @JsonProperty("next_page_token")
   private String nextPageToken;
 

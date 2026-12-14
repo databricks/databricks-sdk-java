@@ -9,10 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GetMeTransitiveParentGroupRequest {
-  /**
-   * The parent group name. Use accounts/{account_id}/me/transitive-parent-groups/{group_id} on an
-   * account host or me/transitive-parent-groups/{group_id} on a workspace host.
-   */
+  /** The parent group name: accounts/{account_id}/me/transitive-parent-groups/{group_id}. */
   @JsonIgnore private String name;
 
   public GetMeTransitiveParentGroupRequest setName(String name) {

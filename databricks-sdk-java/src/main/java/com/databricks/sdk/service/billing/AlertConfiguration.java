@@ -37,8 +37,9 @@ public class AlertConfiguration {
   private String quantityThreshold;
 
   /**
-   * The way to calculate cost for this budget alert. This is what `quantity_threshold` is measured
-   * in.
+   * The unit `quantity_threshold` is measured in. `LIST_PRICE_DOLLARS_USD` means US dollars, for
+   * budgets of any `pricing_basis`: the budget's `pricing_basis` determines whether spend is
+   * calculated at list or contract prices.
    */
   @JsonProperty("quantity_type")
   private AlertConfigurationQuantityType quantityType;

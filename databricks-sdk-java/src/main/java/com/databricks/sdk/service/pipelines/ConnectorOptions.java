@@ -10,6 +10,10 @@ import java.util.Objects;
 /** Wrapper message for source-specific options to support multiple connector types */
 @Generated
 public class ConnectorOptions {
+  /** */
+  @JsonProperty("adobe_analytics_options")
+  private AdobeAnalyticsOptions adobeAnalyticsOptions;
+
   /** Connector-specific options for API Source connectors. */
   @JsonProperty("api_source_connector_options")
   private ApiSourceConnectorOptions apiSourceConnectorOptions;
@@ -77,6 +81,15 @@ public class ConnectorOptions {
   /** */
   @JsonProperty("zendesk_support_options")
   private ZendeskSupportOptions zendeskSupportOptions;
+
+  public ConnectorOptions setAdobeAnalyticsOptions(AdobeAnalyticsOptions adobeAnalyticsOptions) {
+    this.adobeAnalyticsOptions = adobeAnalyticsOptions;
+    return this;
+  }
+
+  public AdobeAnalyticsOptions getAdobeAnalyticsOptions() {
+    return adobeAnalyticsOptions;
+  }
 
   public ConnectorOptions setApiSourceConnectorOptions(
       ApiSourceConnectorOptions apiSourceConnectorOptions) {
@@ -237,7 +250,8 @@ public class ConnectorOptions {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     ConnectorOptions that = (ConnectorOptions) o;
-    return Objects.equals(apiSourceConnectorOptions, that.apiSourceConnectorOptions)
+    return Objects.equals(adobeAnalyticsOptions, that.adobeAnalyticsOptions)
+        && Objects.equals(apiSourceConnectorOptions, that.apiSourceConnectorOptions)
         && Objects.equals(confluenceOptions, that.confluenceOptions)
         && Objects.equals(gdriveOptions, that.gdriveOptions)
         && Objects.equals(googleAdsOptions, that.googleAdsOptions)
@@ -259,6 +273,7 @@ public class ConnectorOptions {
   @Override
   public int hashCode() {
     return Objects.hash(
+        adobeAnalyticsOptions,
         apiSourceConnectorOptions,
         confluenceOptions,
         gdriveOptions,
@@ -281,6 +296,7 @@ public class ConnectorOptions {
   @Override
   public String toString() {
     return new ToStringer(ConnectorOptions.class)
+        .add("adobeAnalyticsOptions", adobeAnalyticsOptions)
         .add("apiSourceConnectorOptions", apiSourceConnectorOptions)
         .add("confluenceOptions", confluenceOptions)
         .add("gdriveOptions", gdriveOptions)

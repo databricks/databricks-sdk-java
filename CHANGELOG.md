@@ -1,5 +1,24 @@
 # Version changelog
 
+## Release v0.192.0 (2026-12-14)
+
+### New Features and Improvements
+* Support files of any size in `WorkspaceClient.files()`. `upload` now sends large files in parts, in parallel, and `download` resumes a broken download from where it stopped, guarded by the file's `Last-Modified`. Both retry failed requests. The SDK asks the workspace which hosts to use for file transfers, and asks again every 30 minutes. A transfer tries them in the order the workspace gives. If the workspace gives no usable list, transfers use presigned URLs and then the workspace's Files API. A transfer moves to the next one when an endpoint fails before the transfer starts. Large transfers may connect directly to the workspace's cloud storage. `upload` now leaves the caller's stream open. Before, it closed the stream. A parallel upload holds up to the parallelism times the part size in memory. `FilesExt.of(w)` adds uploads from a local `Path`, an `InputStream` or a `SeekableByteChannel` with `FilesExt.UploadOptions`, and `downloadTo` a local `Path` with `FilesExt.DownloadToOptions`, which can download a large file in parallel ranges. The `files()` type, `FilesAPI`, is unchanged.
+
+### API Changes
+* Add `getMeProxy()`, `getMeTransitiveParentGroupProxy()` and `listMeTransitiveParentGroupsProxy()` methods for `workspaceClient.workspaceIamV2()` service.
+* Add `listGraphElements()` method for `workspaceClient.pipelines()` service.
+* Add `updateSyncedTable()` method for `workspaceClient.postgres()` service.
+* Add `cribl` field for `com.databricks.sdk.service.lakewatch.Envelope`.
+* Add `ingestHistoricalData` field for `com.databricks.sdk.service.lakewatch.UnityCatalogConnection`.
+* Add `adobeAnalyticsOptions` field for `com.databricks.sdk.service.pipelines.ConnectorOptions`.
+* Add `ADOBE_ANALYTICS` enum value for `com.databricks.sdk.service.pipelines.IngestionSourceType`.
+* Change `jobId` field for `com.databricks.sdk.service.jobs.JobCompletionTriggerConfigurationMonitoredJob` to no longer be required.
+* [Breaking] Change `jobId` field for `com.databricks.sdk.service.jobs.JobCompletionTriggerConfigurationMonitoredJob` to no longer be required.
+* Change `path` field for `com.databricks.sdk.service.lakewatch.JsonArrayEnvelope` to no longer be required.
+* [Breaking] Change `path` field for `com.databricks.sdk.service.lakewatch.JsonArrayEnvelope` to no longer be required.
+* [Breaking] Remove `slack` field for `com.databricks.sdk.service.lakewatch.ExportConfig`.
+
 ## Release v0.191.0 (2026-12-10)
 
 ### API Changes

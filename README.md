@@ -13,6 +13,7 @@ The Databricks SDK for Java includes functionality to accelerate development wit
 - [Code examples](#code-examples)
 - [Long-running operations](#long-running-operations)
 - [Paginated responses](#paginated-responses)
+- [Files](#files)
 - [Retries](#retries)
 - [Single-sign-on with OAuth](#single-sign-on-sso-with-oauth)
 - [Error handling](#error-handling)
@@ -397,6 +398,38 @@ summary.stream()
    .sorted(Comparator.comparing(JobSummary::getLastFinished).reversed())
    .forEach(jobSummary -> LOGGER.info("Latest: {}", jobSummary));
 ```
+
+## Files
+
+`w.files()` uploads and downloads files of any size in Unity Catalog volumes. `upload` sends a large file in parts, in parallel, and `download` resumes a download that breaks off from where it stopped, as long as the file has not changed. Both retry failed requests.
+
+The SDK asks the workspace which hosts to use for file transfers, and asks again every 30 minutes. A transfer tries them in the order the workspace gives. If the workspace gives no usable list, transfers use presigned URLs and then the workspace's Files API. A transfer moves to the next one when an endpoint fails before the transfer starts. Large transfers may connect directly to the workspace's cloud storage.
+
+An upload leaves the caller's stream open, since the caller owns it. Earlier versions closed it. A parallel upload holds up to the parallelism times the part size in memory.
+
+`FilesExt.of(w)` adds methods that `FilesAPI` does not declare: uploads from a local `Path`, an `InputStream` or a `SeekableByteChannel`, and `downloadTo` a local `Path`.
+
+```java
+import com.databricks.sdk.WorkspaceClient;
+import com.databricks.sdk.mixin.FilesExt;
+import java.io.InputStream;
+import java.nio.file.Paths;
+...
+WorkspaceClient w = new WorkspaceClient();
+FilesExt files = FilesExt.of(w);
+String path = "/Volumes/main/default/my_volume/data.bin";
+
+files.upload(path, Paths.get("data.bin"));
+files.downloadTo(
+    path,
+    Paths.get("copy.bin"),
+    FilesExt.DownloadToOptions.builder().useParallel(true).build());
+try (InputStream in = w.files().download(path).getContents()) {
+  // ...
+}
+```
+
+`FilesExt.UploadOptions` sets overwrite, the part size and parallelism. `FilesExt.DownloadToOptions` sets overwrite and parallel ranged downloads, which fall back to one sequential download on Windows. A Files API set with `withFilesImpl`, for example a mock, sends each upload and download as a single request.
 
 ## Retries
 

@@ -10,7 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class GetMetadataRequest {
-  /** */
+  /** Sandbox resource name, for example `sandboxes/my-sandbox`. */
   @JsonIgnore private String parent;
 
   /** Absolute UTF-8 path of the entry to inspect. */

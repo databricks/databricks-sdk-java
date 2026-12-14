@@ -15,7 +15,7 @@ public class ListObjectsResponse {
   @JsonProperty("next_page_token")
   private String nextPageToken;
 
-  /** Objects in the directory that the caller can read, ordered by `object_id`. */
+  /** Objects in the directory that the caller can read. The order is not guaranteed. */
   @JsonProperty("objects")
   private Collection<ObjectInfo> objects;
 

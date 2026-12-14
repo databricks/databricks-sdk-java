@@ -11,8 +11,8 @@ import java.util.Objects;
 @Generated
 public class JsonArrayEnvelope {
   /**
-   * Name of the root-level key that holds the array of events, for example `Records`. Nested paths
-   * are not supported.
+   * Name of the root-level key that holds the array of events, for example `Records`. Leave empty
+   * or omit when the document itself is a JSON array. Nested paths are not supported.
    */
   @JsonProperty("path")
   private String path;

@@ -755,6 +755,12 @@ public class PostgresAPI {
     return new UpdateSnapshotScheduleOperation(impl, operation);
   }
 
+  /** Update a Synced Table. */
+  public UpdateSyncedTableOperation updateSyncedTable(UpdateSyncedTableRequest request) {
+    Operation operation = impl.updateSyncedTable(request);
+    return new UpdateSyncedTableOperation(impl, operation);
+  }
+
   public PostgresService impl() {
     return impl;
   }

@@ -180,6 +180,16 @@ public interface WorkspaceIamV2Service {
   /** Gets a group in the account that contains this workspace by its Databricks ID. */
   Group getGroupProxy(GetGroupProxyRequest getGroupProxyRequest);
 
+  /** Gets the principal's identity in the current workspace. */
+  Me getMeProxy(GetMeProxyRequest getMeProxyRequest);
+
+  /**
+   * Gets one direct or inherited parent group of the principal in the current workspace. Returns a
+   * NOT_FOUND error if the group is not a direct or inherited parent group.
+   */
+  MeTransitiveParentGroup getMeTransitiveParentGroupProxy(
+      GetMeTransitiveParentGroupProxyRequest getMeTransitiveParentGroupProxyRequest);
+
   /** Gets a service principal in the account that contains this workspace by its Databricks ID. */
   ServicePrincipal getServicePrincipalProxy(
       GetServicePrincipalProxyRequest getServicePrincipalProxyRequest);
@@ -233,6 +243,10 @@ public interface WorkspaceIamV2Service {
    * in your identity provider that haven't been added to Databricks aren't included.
    */
   ListGroupsResponse listGroupsProxy(ListGroupsProxyRequest listGroupsProxyRequest);
+
+  /** Lists direct and inherited parent groups for the principal in the current workspace. */
+  ListMeTransitiveParentGroupsResponse listMeTransitiveParentGroupsProxy(
+      ListMeTransitiveParentGroupsProxyRequest listMeTransitiveParentGroupsProxyRequest);
 
   /**
    * Lists the service principals in the account that contains this workspace, sorted by Databricks

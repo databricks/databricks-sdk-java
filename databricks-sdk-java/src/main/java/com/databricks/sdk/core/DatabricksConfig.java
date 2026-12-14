@@ -213,10 +213,10 @@ public class DatabricksConfig {
   private Boolean disableExperimentalFilesApiClient;
 
   /**
-   * Turns on endpoint discovery for the Files transfer extension: asking the workspace which
-   * endpoints to transfer through. From the environment or a profile only. It defaults off, while
-   * the Python SDK defaults it on. It is not a public option, which is why it has no setter. The
-   * extension's off switch wins over it.
+   * Endpoint discovery for the Files transfer extension: asking the workspace which endpoints to
+   * transfer through. It defaults on, and false turns it off. From the environment or a profile
+   * only. It is not a public option, which is why it has no setter. The extension's off switch wins
+   * over it.
    */
   @ConfigAttribute(env = "DATABRICKS_EXPERIMENTAL_FILES_EXT_ENABLE_ENDPOINTS_API")
   private Boolean experimentalFilesExtEnableEndpointsApi;
@@ -739,7 +739,7 @@ public class DatabricksConfig {
   /** Whether the Files transfer extension asks the workspace for its endpoints; see the field. */
   @InternalApi
   public boolean getExperimentalFilesExtEnableEndpointsApi() {
-    return experimentalFilesExtEnableEndpointsApi != null && experimentalFilesExtEnableEndpointsApi;
+    return experimentalFilesExtEnableEndpointsApi == null || experimentalFilesExtEnableEndpointsApi;
   }
 
   public DatabricksConfig setDisableOauthRefreshToken(boolean disable) {

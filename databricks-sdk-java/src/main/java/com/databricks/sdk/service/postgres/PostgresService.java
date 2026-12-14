@@ -343,4 +343,7 @@ public interface PostgresService {
    * schedule disables automatic snapshots. The caller needs CAN_MANAGE permission on the project.
    */
   Operation updateSnapshotSchedule(UpdateSnapshotScheduleRequest updateSnapshotScheduleRequest);
+
+  /** Update a Synced Table. */
+  Operation updateSyncedTable(UpdateSyncedTableRequest updateSyncedTableRequest);
 }

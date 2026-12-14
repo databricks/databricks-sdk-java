@@ -11,7 +11,7 @@ import java.util.Objects;
 /** Selects a sandbox directory to create and whether to create its parents. */
 @Generated
 public class CreateDirectoryRequest {
-  /** */
+  /** Sandbox resource name, for example `sandboxes/my-sandbox`. */
   @JsonIgnore private String parent;
 
   /**

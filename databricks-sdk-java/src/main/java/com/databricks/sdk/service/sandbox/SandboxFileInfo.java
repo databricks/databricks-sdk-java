@@ -11,43 +11,46 @@ import java.util.Objects;
 /** Metadata for a sandbox filesystem entry, describing a final symlink itself. */
 @Generated
 public class SandboxFileInfo {
-  /** */
+  /** Type of the entry. A symlink is reported as a symlink, not as the type of its target. */
   @JsonProperty("file_type")
   private SandboxFileType fileType;
 
-  /** */
+  /** Name of the owning group, or the numeric group ID when the sandbox has no name for it. */
   @JsonProperty("group")
   private String group;
 
-  /** */
+  /** Permission bits of the entry as an integer, for example 420 for `0644`. */
   @JsonProperty("mode")
   private Long mode;
 
-  /** Nanosecond precision is preserved on the wire. */
+  /**
+   * Last modification time of the entry itself, not of a symlink's target. Nanosecond precision is
+   * preserved on the wire.
+   */
   @JsonProperty("modify_time")
   private Timestamp modifyTime;
 
-  /** */
+  /** Final component of the entry's path. */
   @JsonProperty("name")
   private String name;
 
-  /** */
+  /** Name of the owning user, or the numeric user ID when the sandbox has no name for it. */
   @JsonProperty("owner")
   private String owner;
 
-  /** */
+  /** Absolute path of the entry. */
   @JsonProperty("path")
   private String path;
 
-  /** */
+  /** Type and permissions in `ls -l` form, for example `-rw-r--r--`. */
   @JsonProperty("permissions")
   private String permissions;
 
-  /** */
+  /** Size of the entry in bytes. */
   @JsonProperty("size")
   private Long size;
 
-  /** */
+  /** Target of a symlink, as stored in the link. Set only for symlinks. */
   @JsonProperty("symlink_target")
   private String symlinkTarget;
 

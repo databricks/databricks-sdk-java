@@ -939,7 +939,7 @@ public class DatabricksConfigTest {
             "DATABRICKS_EXPERIMENTAL_FILES_EXT_ENABLE_ENDPOINTS_API",
             "experimental_files_ext_enable_endpoints_api",
             "getExperimentalFilesExtEnableEndpointsApi",
-            false));
+            true));
   }
 
   static Stream<Arguments> hiddenSwitchesFromTheEnvironment() {
