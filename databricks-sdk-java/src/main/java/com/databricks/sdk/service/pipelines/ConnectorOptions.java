@@ -26,7 +26,10 @@ public class ConnectorOptions {
   @JsonProperty("gdrive_options")
   private GoogleDriveOptions gdriveOptions;
 
-  /** */
+  /**
+   * Google Ads options for this object, such as the lookback window, sync start date and custom
+   * report definition.
+   */
   @JsonProperty("google_ads_options")
   private GoogleAdsOptions googleAdsOptions;
 

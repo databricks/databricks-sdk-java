@@ -34,6 +34,24 @@ public class RecipientInfo {
   private String activationUrl;
 
   /**
+   * Authentication types the invitee may choose from when activating. Each value must be **TOKEN**
+   * or **DATABRICKS**. Empty allows both. This field is only present when the
+   * __authentication_type__ is **EMAIL**.
+   */
+  @JsonProperty("allowed_acceptance_types")
+  private Collection<AuthenticationType> allowedAcceptanceTypes;
+
+  /**
+   * Optional allowlist of the data recipient's global metastore IDs permitted to accept the invite
+   * with the DATABRICKS acceptance type. Each ID is of the form
+   * __cloud__:__region__:__metastore-uuid__. Empty means any metastore is allowed. It has no effect
+   * when __allowed_acceptance_types__ doesn't allow **DATABRICKS**. This field is only present when
+   * the __authentication_type__ is **EMAIL**.
+   */
+  @JsonProperty("allowed_data_recipient_global_metastore_ids")
+  private Collection<String> allowedDataRecipientGlobalMetastoreIds;
+
+  /**
    * Authentication type that the recipient uses to access shared data. The type is set when the
    * recipient is created and cannot be changed afterwards.
    */
@@ -66,6 +84,13 @@ public class RecipientInfo {
    */
   @JsonProperty("data_recipient_global_metastore_id")
   private String dataRecipientGlobalMetastoreId;
+
+  /**
+   * The invited email address. Required when the __authentication_type__ is **EMAIL**, and only
+   * present for those recipients.
+   */
+  @JsonProperty("email")
+  private String email;
 
   /** Expiration timestamp of the token, in epoch milliseconds. */
   @JsonProperty("expiration_time")
@@ -155,6 +180,26 @@ public class RecipientInfo {
     return activationUrl;
   }
 
+  public RecipientInfo setAllowedAcceptanceTypes(
+      Collection<AuthenticationType> allowedAcceptanceTypes) {
+    this.allowedAcceptanceTypes = allowedAcceptanceTypes;
+    return this;
+  }
+
+  public Collection<AuthenticationType> getAllowedAcceptanceTypes() {
+    return allowedAcceptanceTypes;
+  }
+
+  public RecipientInfo setAllowedDataRecipientGlobalMetastoreIds(
+      Collection<String> allowedDataRecipientGlobalMetastoreIds) {
+    this.allowedDataRecipientGlobalMetastoreIds = allowedDataRecipientGlobalMetastoreIds;
+    return this;
+  }
+
+  public Collection<String> getAllowedDataRecipientGlobalMetastoreIds() {
+    return allowedDataRecipientGlobalMetastoreIds;
+  }
+
   public RecipientInfo setAuthenticationType(AuthenticationType authenticationType) {
     this.authenticationType = authenticationType;
     return this;
@@ -207,6 +252,15 @@ public class RecipientInfo {
 
   public String getDataRecipientGlobalMetastoreId() {
     return dataRecipientGlobalMetastoreId;
+  }
+
+  public RecipientInfo setEmail(String email) {
+    this.email = email;
+    return this;
+  }
+
+  public String getEmail() {
+    return email;
   }
 
   public RecipientInfo setExpirationTime(Long expirationTime) {
@@ -324,12 +378,16 @@ public class RecipientInfo {
     RecipientInfo that = (RecipientInfo) o;
     return Objects.equals(activated, that.activated)
         && Objects.equals(activationUrl, that.activationUrl)
+        && Objects.equals(allowedAcceptanceTypes, that.allowedAcceptanceTypes)
+        && Objects.equals(
+            allowedDataRecipientGlobalMetastoreIds, that.allowedDataRecipientGlobalMetastoreIds)
         && Objects.equals(authenticationType, that.authenticationType)
         && Objects.equals(cloud, that.cloud)
         && Objects.equals(comment, that.comment)
         && Objects.equals(createdAt, that.createdAt)
         && Objects.equals(createdBy, that.createdBy)
         && Objects.equals(dataRecipientGlobalMetastoreId, that.dataRecipientGlobalMetastoreId)
+        && Objects.equals(email, that.email)
         && Objects.equals(expirationTime, that.expirationTime)
         && Objects.equals(id, that.id)
         && Objects.equals(ipAccessList, that.ipAccessList)
@@ -349,12 +407,15 @@ public class RecipientInfo {
     return Objects.hash(
         activated,
         activationUrl,
+        allowedAcceptanceTypes,
+        allowedDataRecipientGlobalMetastoreIds,
         authenticationType,
         cloud,
         comment,
         createdAt,
         createdBy,
         dataRecipientGlobalMetastoreId,
+        email,
         expirationTime,
         id,
         ipAccessList,
@@ -374,12 +435,15 @@ public class RecipientInfo {
     return new ToStringer(RecipientInfo.class)
         .add("activated", activated)
         .add("activationUrl", activationUrl)
+        .add("allowedAcceptanceTypes", allowedAcceptanceTypes)
+        .add("allowedDataRecipientGlobalMetastoreIds", allowedDataRecipientGlobalMetastoreIds)
         .add("authenticationType", authenticationType)
         .add("cloud", cloud)
         .add("comment", comment)
         .add("createdAt", createdAt)
         .add("createdBy", createdBy)
         .add("dataRecipientGlobalMetastoreId", dataRecipientGlobalMetastoreId)
+        .add("email", email)
         .add("expirationTime", expirationTime)
         .add("id", id)
         .add("ipAccessList", ipAccessList)

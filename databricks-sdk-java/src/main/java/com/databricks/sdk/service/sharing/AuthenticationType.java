@@ -8,6 +8,7 @@ import com.databricks.sdk.support.Generated;
 @Generated
 public enum AuthenticationType {
   DATABRICKS,
+  EMAIL,
   OAUTH_CLIENT_CREDENTIALS,
   OIDC_FEDERATION,
   TOKEN,

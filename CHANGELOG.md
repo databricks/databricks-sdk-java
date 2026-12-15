@@ -1,5 +1,18 @@
 # Version changelog
 
+## Release v0.193.0 (2026-12-15)
+
+### API Changes
+* Add `com.databricks.sdk.service.zeroops` package.
+* Add `workspaceClient.zeroOps()` service.
+* Add `attachment`, `customSubject` and `filters` fields for `com.databricks.sdk.service.dashboards.Schedule`.
+* Add `identity` field for `com.databricks.sdk.service.sandbox.SandboxSpec`.
+* Add `allowedAcceptanceTypes`, `allowedDataRecipientGlobalMetastoreIds` and `email` fields for `com.databricks.sdk.service.sharing.CreateRecipient`.
+* Add `parentRecipientName` field for `com.databricks.sdk.service.sharing.ListRecipientsRequest`.
+* Add `allowedAcceptanceTypes`, `allowedDataRecipientGlobalMetastoreIds` and `email` fields for `com.databricks.sdk.service.sharing.RecipientInfo`.
+* Add `EMAIL` enum value for `com.databricks.sdk.service.sharing.AuthenticationType`.
+* [Breaking] Remove `internetAccess` field for `com.databricks.sdk.service.sandbox.NetworkSpec`.
+
 ## Release v0.192.0 (2026-12-14)
 
 ### New Features and Improvements

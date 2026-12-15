@@ -37,6 +37,15 @@ public class ListRecipientsRequest {
   @QueryParam("page_token")
   private String pageToken;
 
+  /**
+   * If set, the response is scoped to the child recipients of the named parent recipient. Child
+   * recipients are otherwise hidden from the default list response. Only applicable to email
+   * recipient parents — non-email recipients have no children to scope to.
+   */
+  @JsonIgnore
+  @QueryParam("parent_recipient_name")
+  private String parentRecipientName;
+
   public ListRecipientsRequest setDataRecipientGlobalMetastoreId(
       String dataRecipientGlobalMetastoreId) {
     this.dataRecipientGlobalMetastoreId = dataRecipientGlobalMetastoreId;
@@ -65,6 +74,15 @@ public class ListRecipientsRequest {
     return pageToken;
   }
 
+  public ListRecipientsRequest setParentRecipientName(String parentRecipientName) {
+    this.parentRecipientName = parentRecipientName;
+    return this;
+  }
+
+  public String getParentRecipientName() {
+    return parentRecipientName;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -72,12 +90,13 @@ public class ListRecipientsRequest {
     ListRecipientsRequest that = (ListRecipientsRequest) o;
     return Objects.equals(dataRecipientGlobalMetastoreId, that.dataRecipientGlobalMetastoreId)
         && Objects.equals(maxResults, that.maxResults)
-        && Objects.equals(pageToken, that.pageToken);
+        && Objects.equals(pageToken, that.pageToken)
+        && Objects.equals(parentRecipientName, that.parentRecipientName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(dataRecipientGlobalMetastoreId, maxResults, pageToken);
+    return Objects.hash(dataRecipientGlobalMetastoreId, maxResults, pageToken, parentRecipientName);
   }
 
   @Override
@@ -86,6 +105,7 @@ public class ListRecipientsRequest {
         .add("dataRecipientGlobalMetastoreId", dataRecipientGlobalMetastoreId)
         .add("maxResults", maxResults)
         .add("pageToken", pageToken)
+        .add("parentRecipientName", parentRecipientName)
         .toString();
   }
 }

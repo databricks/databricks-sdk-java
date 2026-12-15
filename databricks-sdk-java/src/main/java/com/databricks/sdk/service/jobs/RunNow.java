@@ -105,10 +105,9 @@ public class RunNow {
    * compute performance or cost-efficiency for the run. This field overrides the performance target
    * defined on the job level.
    *
-   * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast startup and execution times through rapid
-   * scaling and optimized cluster performance. * `STANDARD`: Starts in a few minutes with
-   * predictable completion. * `COST_OPTIMIZED`: Prioritizes the lowest cost. Startup and execution
-   * times are longer and can vary.
+   * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast compute startup and execution times. *
+   * `STANDARD`: Starts in a few minutes with standard execution times. * `COST_OPTIMIZED`:
+   * Prioritizes the lowest cost. Startup and execution times are longer and can vary.
    */
   @JsonProperty("performance_target")
   private PerformanceTarget performanceTarget;
