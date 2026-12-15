@@ -1,0 +1,103 @@
+// Code generated from OpenAPI specs by Databricks SDK Generator. DO NOT EDIT.
+package com.databricks.sdk.service.zeroops;
+
+import com.databricks.sdk.support.Generated;
+
+/**
+ * Manage Genie ZeroOps Agents. ZeroOps Agents run in the background to discover issues, investigate
+ * root causes, and propose fixes to keep data and AI assets healthy.
+ *
+ * <p>This is the high-level interface, that contains generated methods.
+ *
+ * <p>Evolving: this interface is under development. Method signatures may change.
+ */
+@Generated
+public interface ZeroOpsService {
+  /**
+   * Creates a ZeroOps Agent with the specified monitoring configuration. The creator receives the
+   * `CAN_MANAGE` permission. New agents have no notifications configured.
+   *
+   * <p>Requests are not idempotent: retrying a successful request creates duplicate agents.
+   *
+   * <p>The agent must run as the caller or as a service principal on which the caller has the
+   * `CAN_USE` permission.
+   */
+  ZeroOpsAgent createZeroOpsAgent(CreateZeroOpsAgentRequest createZeroOpsAgentRequest);
+
+  /**
+   * Permanently deletes a ZeroOps Agent and all insights it created. Monitored assets are
+   * unaffected.
+   *
+   * <p>The caller must have the `CAN_MANAGE` permission on the agent to call this API.
+   */
+  void deleteZeroOpsAgent(DeleteZeroOpsAgentRequest deleteZeroOpsAgentRequest);
+
+  /** Gets the permission levels that a user can have on an object. */
+  GetZeroOpsAgentPermissionLevelsResponse getPermissionLevels(
+      GetZeroOpsAgentPermissionLevelsRequest getZeroOpsAgentPermissionLevelsRequest);
+
+  /**
+   * Gets the permissions of a ZeroOps agent. ZeroOps agents can inherit permissions from their root
+   * object.
+   */
+  ZeroOpsAgentPermissions getPermissions(
+      GetZeroOpsAgentPermissionsRequest getZeroOpsAgentPermissionsRequest);
+
+  /**
+   * Retrieves details for a single ZeroOps Agent. The caller must have the `CAN_VIEW` permission
+   * level or higher on the agent.
+   */
+  ZeroOpsAgent getZeroOpsAgent(GetZeroOpsAgentRequest getZeroOpsAgentRequest);
+
+  /**
+   * Retrieves the notification subscription of a ZeroOps Agent. The caller must have the `CAN_VIEW`
+   * permission level or higher on the agent.
+   */
+  ZeroOpsAgentNotificationSubscription getZeroOpsAgentNotificationSubscription(
+      GetZeroOpsAgentNotificationSubscriptionRequest
+          getZeroOpsAgentNotificationSubscriptionRequest);
+
+  /**
+   * Lists ZeroOps Agents the caller can view (`CAN_VIEW` permission level or higher). Result order
+   * may vary between listings. Following `next_page_token` through all pages returns every agent
+   * that remains visible throughout the listing.
+   */
+  ListZeroOpsAgentsResponse listZeroOpsAgents(ListZeroOpsAgentsRequest listZeroOpsAgentsRequest);
+
+  /**
+   * Sets permissions on an object, replacing existing permissions if they exist. Deletes all direct
+   * permissions if none are specified. Objects can inherit permissions from their root object.
+   */
+  ZeroOpsAgentPermissions setPermissions(
+      ZeroOpsAgentPermissionsRequest zeroOpsAgentPermissionsRequest);
+
+  /**
+   * Updates the permissions on a ZeroOps agent. ZeroOps agents can inherit permissions from their
+   * root object.
+   */
+  ZeroOpsAgentPermissions updatePermissions(
+      ZeroOpsAgentPermissionsRequest zeroOpsAgentPermissionsRequest);
+
+  /**
+   * Updates the configuration of a ZeroOps Agent. Set `update_mask` to the fields to change, or `*`
+   * to replace all mutable configuration. Changes are atomic.
+   *
+   * <p>The caller must have the `CAN_MANAGE` permission on the agent. A request that changes
+   * `run_as` must set it to the caller or to a service principal on which the caller has the
+   * `CAN_USE` permission. Requests that update other fields, including ones that resend the
+   * unchanged `run_as`, don't validate `run_as`, so any user with the `CAN_MANAGE` permission on
+   * the agent can make them.
+   */
+  ZeroOpsAgent updateZeroOpsAgent(UpdateZeroOpsAgentRequest updateZeroOpsAgentRequest);
+
+  /**
+   * Updates the notification subscription of a ZeroOps Agent. Replaces all event-to-receiver
+   * mappings. An empty list disables notifications.
+   *
+   * <p>The caller must have the `CAN_MANAGE` permission on the agent and permission to use each
+   * notification destination.
+   */
+  ZeroOpsAgentNotificationSubscription updateZeroOpsAgentNotificationSubscription(
+      UpdateZeroOpsAgentNotificationSubscriptionRequest
+          updateZeroOpsAgentNotificationSubscriptionRequest);
+}

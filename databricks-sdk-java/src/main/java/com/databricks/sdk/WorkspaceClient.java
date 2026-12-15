@@ -299,6 +299,8 @@ import com.databricks.sdk.service.workspace.WorkspaceAPI;
 import com.databricks.sdk.service.workspace.WorkspaceService;
 import com.databricks.sdk.service.workspacefilesv2.WorkspaceFilesV2API;
 import com.databricks.sdk.service.workspacefilesv2.WorkspaceFilesV2Service;
+import com.databricks.sdk.service.zeroops.ZeroOpsAPI;
+import com.databricks.sdk.service.zeroops.ZeroOpsService;
 import com.databricks.sdk.support.Generated;
 
 /** Entry point for accessing Databricks workspace-level APIs */
@@ -451,6 +453,7 @@ public class WorkspaceClient {
   private WorkspaceFilesV2API workspaceFilesV2API;
   private WorkspaceIamV2API workspaceIamV2API;
   private WorkspaceSettingsV2API workspaceSettingsV2API;
+  private ZeroOpsAPI zeroOpsAPI;
   private GroupsAPI groupsAPI;
   private ServicePrincipalsAPI servicePrincipalsAPI;
   private UsersAPI usersAPI;
@@ -607,6 +610,7 @@ public class WorkspaceClient {
     workspaceFilesV2API = new WorkspaceFilesV2API(apiClient);
     workspaceIamV2API = new WorkspaceIamV2API(apiClient);
     workspaceSettingsV2API = new WorkspaceSettingsV2API(apiClient);
+    zeroOpsAPI = new ZeroOpsAPI(apiClient);
     groupsAPI = new GroupsAPI(apiClient);
     servicePrincipalsAPI = new ServicePrincipalsAPI(apiClient);
     usersAPI = new UsersAPI(apiClient);
@@ -2369,6 +2373,14 @@ public class WorkspaceClient {
   }
 
   /**
+   * Manage Genie ZeroOps Agents. ZeroOps Agents run in the background to discover issues,
+   * investigate root causes, and propose fixes to keep data and AI assets healthy.
+   */
+  public ZeroOpsAPI zeroOps() {
+    return zeroOpsAPI;
+  }
+
+  /**
    * Groups simplify identity management, making it easier to assign access to Databricks workspace,
    * data, and other securable objects.
    *
@@ -4062,6 +4074,17 @@ public class WorkspaceClient {
   /** Replace the default WorkspaceSettingsV2API with a custom implementation. */
   public WorkspaceClient withWorkspaceSettingsV2API(WorkspaceSettingsV2API workspaceSettingsV2) {
     this.workspaceSettingsV2API = workspaceSettingsV2;
+    return this;
+  }
+
+  /** Replace the default ZeroOpsService with a custom implementation. */
+  public WorkspaceClient withZeroOpsImpl(ZeroOpsService zeroOps) {
+    return this.withZeroOpsAPI(new ZeroOpsAPI(zeroOps));
+  }
+
+  /** Replace the default ZeroOpsAPI with a custom implementation. */
+  public WorkspaceClient withZeroOpsAPI(ZeroOpsAPI zeroOps) {
+    this.zeroOpsAPI = zeroOps;
     return this;
   }
 

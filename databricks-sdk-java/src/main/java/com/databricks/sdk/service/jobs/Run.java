@@ -74,10 +74,9 @@ public class Run {
    * the client-set performance target on the request depending on whether the performance mode is
    * supported by the job type.
    *
-   * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast startup and execution times through rapid
-   * scaling and optimized cluster performance. * `STANDARD`: Starts in a few minutes with
-   * predictable completion. * `COST_OPTIMIZED`: Prioritizes the lowest cost. Startup and execution
-   * times are longer and can vary.
+   * <p>* `PERFORMANCE_OPTIMIZED`: Prioritizes fast compute startup and execution times. *
+   * `STANDARD`: Starts in a few minutes with standard execution times. * `COST_OPTIMIZED`:
+   * Prioritizes the lowest cost. Startup and execution times are longer and can vary.
    */
   @JsonProperty("effective_performance_target")
   private PerformanceTarget effectivePerformanceTarget;

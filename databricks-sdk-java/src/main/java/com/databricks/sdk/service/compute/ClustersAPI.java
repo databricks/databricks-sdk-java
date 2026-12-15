@@ -225,7 +225,8 @@ public class ClustersAPI {
 
   /**
    * Retrieves the information for a cluster given its identifier. Clusters can be described while
-   * they are running, or up to 60 days after they are terminated.
+   * they are running, or up to 30 days after they are terminated. Pinned clusters can be described
+   * indefinitely.
    */
   public ClusterDetails get(GetClusterRequest request) {
     return impl.get(request);

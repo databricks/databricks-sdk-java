@@ -24,8 +24,11 @@ public class AuthorizationDetails {
   /**
    * The resource name to which the authorization rule applies. This field is specific to the
    * `workspace_rule_set` constraint. Format: `workspaces/{workspace_id}` for a workspace-level
-   * rule, `workspaces/{workspace_id}/dashboards/{dashboard_id}` for a rule on a dashboard, or
+   * rule, `workspaces/{workspace_id}/dashboards/{dashboard_id}` or
+   * `workspaces/{workspace_id}/dashboards/{tree_node_id}` for a rule on a dashboard, or
    * `workspaces/{workspace_id}/inference-endpoints/{endpoint_id}` for a rule on a serving endpoint.
+   * The dashboard's access check uses the `{tree_node_id}` form. Pass the entries returned by
+   * `GetPublishedDashboardTokenInfo` rather than building them.
    */
   @JsonProperty("resource_name")
   private String resourceName;

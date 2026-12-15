@@ -17,7 +17,10 @@ public class SourceConfig {
   @JsonProperty("catalog")
   private SourceCatalogConfig catalog;
 
-  /** */
+  /**
+   * Pipeline-level Google Ads configuration, such as the manager account used to list customer
+   * accounts during source selection. Object-level google_ads_options override it.
+   */
   @JsonProperty("google_ads_config")
   private GoogleAdsConfig googleAdsConfig;
 
