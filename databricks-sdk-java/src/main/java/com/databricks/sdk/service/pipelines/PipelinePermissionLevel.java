@@ -4,7 +4,7 @@ package com.databricks.sdk.service.pipelines;
 
 import com.databricks.sdk.support.Generated;
 
-/** Permission level */
+/** Permission level. `CAN_EDIT` is supported only for pipelines stored in folders. */
 @Generated
 public enum PipelinePermissionLevel {
   CAN_EDIT,

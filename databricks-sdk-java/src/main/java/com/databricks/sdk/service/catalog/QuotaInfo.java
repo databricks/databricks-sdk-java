@@ -7,9 +7,10 @@ import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
+/** A usage count and limit for one resource quota, identified by its parent and its quota name. */
 @Generated
 public class QuotaInfo {
-  /** The timestamp that indicates when the quota count was last updated. */
+  /** The time, in epoch milliseconds, when the quota count was last updated. */
   @JsonProperty("last_refreshed_at")
   private Long lastRefreshedAt;
 
@@ -21,15 +22,18 @@ public class QuotaInfo {
   @JsonProperty("parent_securable_type")
   private SecurableType parentSecurableType;
 
-  /** The current usage of the resource quota. */
+  /**
+   * The number of resources counted against the quota. The count is refreshed asynchronously, so it
+   * can lag behind recent changes.
+   */
   @JsonProperty("quota_count")
   private Long quotaCount;
 
-  /** The current limit of the resource quota. */
+  /** The maximum number of resources allowed under the quota. */
   @JsonProperty("quota_limit")
   private Long quotaLimit;
 
-  /** The name of the quota. */
+  /** The name of the quota: the lowercase securable type followed by "-quota". */
   @JsonProperty("quota_name")
   private String quotaName;
 

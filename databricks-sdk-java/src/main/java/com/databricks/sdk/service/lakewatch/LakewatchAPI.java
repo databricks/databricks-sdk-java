@@ -126,6 +126,15 @@ public class LakewatchAPI {
     return impl.getCommonConfig(request);
   }
 
+  public ContentLibraryRule getContentLibraryRule(String name) {
+    return getContentLibraryRule(new GetContentLibraryRuleRequest().setName(name));
+  }
+
+  /** Returns one Content Library rule by name, with every field including `template`. */
+  public ContentLibraryRule getContentLibraryRule(GetContentLibraryRuleRequest request) {
+    return impl.getContentLibraryRule(request);
+  }
+
   public Datasource getDatasource(String name) {
     return getDatasource(new GetDatasourceRequest().setName(name));
   }
@@ -212,6 +221,25 @@ public class LakewatchAPI {
         request,
         impl::listBuiltinParsers,
         ListBuiltinParsersResponse::getBuiltinParsers,
+        response -> {
+          String token = response.getNextPageToken();
+          if (token == null || token.isEmpty()) {
+            return null;
+          }
+          return request.setPageToken(token);
+        });
+  }
+
+  /**
+   * Lists Content Library rules. List omits `template`; GetContentLibraryRule always returns it.
+   * Rules without valid identifiers are omitted.
+   */
+  public Iterable<ContentLibraryRule> listContentLibraryRules(
+      ListContentLibraryRulesRequest request) {
+    return Paginator.newTokenPagination(
+        request,
+        impl::listContentLibraryRules,
+        ListContentLibraryRulesResponse::getContentLibraryRules,
         response -> {
           String token = response.getNextPageToken();
           if (token == null || token.isEmpty()) {

@@ -84,6 +84,24 @@ public class ProvidersAPI {
         });
   }
 
+  public ListProviderShareAssetGlobalDistributionStatusesResponse
+      listProviderShareAssetGlobalDistributionStatuses(String providerName, String shareName) {
+    return listProviderShareAssetGlobalDistributionStatuses(
+        new ListProviderShareAssetGlobalDistributionStatusesRequest()
+            .setProviderName(providerName)
+            .setShareName(shareName));
+  }
+
+  /**
+   * Lists the global distribution status of every table and view in a share the caller receives, as
+   * copied to the caller's metastore region. Requires the same privileges as GetProvider.
+   */
+  public ListProviderShareAssetGlobalDistributionStatusesResponse
+      listProviderShareAssetGlobalDistributionStatuses(
+          ListProviderShareAssetGlobalDistributionStatusesRequest request) {
+    return impl.listProviderShareAssetGlobalDistributionStatuses(request);
+  }
+
   public ListProviderShareAssetsResponse listProviderShareAssets(
       String providerName, String shareName) {
     return listProviderShareAssets(

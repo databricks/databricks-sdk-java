@@ -114,6 +114,28 @@ public class AiSearchAPI {
         });
   }
 
+  /**
+   * Read the metrics of an AI Search endpoint over a time range. A series for an index is returned
+   * only if the caller can access that index: series for indexes the caller cannot access or that
+   * no longer exist are omitted, and so can series for an index created in the last minute. Series
+   * whose `index_name` is `UNKNOWN` or empty are returned. The request fails if access cannot be
+   * determined. Series not split by `index_name` cover every index on the endpoint. Series are
+   * returned in pages, ordered by metric name, percentile and labels.
+   */
+  public Iterable<EndpointMetricSeries> metricsEndpoint(MetricsEndpointRequest request) {
+    return Paginator.newTokenPagination(
+        request,
+        impl::metricsEndpoint,
+        MetricsEndpointResponse::getSeries,
+        response -> {
+          String token = response.getNextPageToken();
+          if (token == null || token.isEmpty()) {
+            return null;
+          }
+          return request.setPageToken(token);
+        });
+  }
+
   /** Query (search) an AI Search index. Read-only, so a read-scoped token may invoke it. */
   public QueryIndexResponse queryIndex(QueryIndexRequest request) {
     return impl.queryIndex(request);

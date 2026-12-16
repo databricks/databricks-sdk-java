@@ -16,7 +16,8 @@ public class ClusterInstance {
    * `/#setting/sparkui/$cluster_id/driver-logs`. The logs continue to be available after the run
    * completes.
    *
-   * <p>The response won’t include this field if the identifier is not available yet.
+   * <p>The response won’t include this field if the identifier is not available yet. For serverless
+   * runs, the cluster identifier is not returned.
    */
   @JsonProperty("cluster_id")
   private String clusterId;
@@ -27,7 +28,8 @@ public class ClusterInstance {
    * `/#setting/sparkui/$cluster_id/$spark_context_id`. The Spark UI continues to be available after
    * the run has completed.
    *
-   * <p>The response won’t include this field if the identifier is not available yet.
+   * <p>The response won’t include this field if the identifier is not available yet. For serverless
+   * runs, the Spark context identifier is not returned.
    */
   @JsonProperty("spark_context_id")
   private String sparkContextId;

@@ -13,8 +13,8 @@ import java.util.Objects;
 @Generated
 public class UpdateZeroOpsAgentRequest {
   /**
-   * The agent's immutable resource name, in the format `agents/{agent_id}`. Ignored when creating
-   * an agent; identifies the agent when updating it.
+   * The agent's immutable resource name, in the format `agents/{zero_ops_agent_id}`. Ignored when
+   * creating an agent; identifies the agent when updating it.
    */
   @JsonIgnore private String name;
 

@@ -1,5 +1,27 @@
 # Version changelog
 
+## Release v0.194.0 (2026-12-16)
+
+### API Changes
+* Add `metricsEndpoint()` method for `workspaceClient.aiSearch()` service.
+* Add `refreshAssetReplicationConfig()` method for `accountClient.disasterRecovery()` service.
+* Add `getContentLibraryRule()` and `listContentLibraryRules()` methods for `workspaceClient.lakewatch()` service.
+* Add `listProviderShareAssetGlobalDistributionStatuses()` method for `workspaceClient.providers()` service.
+* Add `listAssetGlobalDistributionStatuses()`, `listShareGlobalDistributionRegions()` and `refreshGlobalDistribution()` methods for `workspaceClient.shares()` service.
+* Add `guidance` field for `com.databricks.sdk.service.aisearch.Endpoint`.
+* Add `cleanRoomSecureConnectEnablement` and `deltaSharingSecureConnectEnablement` fields for `com.databricks.sdk.service.catalog.GetMetastoreSummaryResponse`.
+* Add `cleanRoomSecureConnectEnablement` and `deltaSharingSecureConnectEnablement` fields for `com.databricks.sdk.service.catalog.MetastoreInfo`.
+* Add `cleanRoomSecureConnectEnablement` and `deltaSharingSecureConnectEnablement` fields for `com.databricks.sdk.service.catalog.UpdateAccountsMetastore`.
+* Add `cleanRoomSecureConnectEnablement` and `deltaSharingSecureConnectEnablement` fields for `com.databricks.sdk.service.catalog.UpdateMetastore`.
+* Add `maxRowsPerSecond` field for `com.databricks.sdk.service.ml.StreamingMode`.
+* Add `repairRequests` field for `com.databricks.sdk.service.pipelines.StartUpdate`.
+* Add `secureConnectEnablement` field for `com.databricks.sdk.service.sharing.CreateRecipient`.
+* Add `effectiveSecureConnectEnablement` field for `com.databricks.sdk.service.sharing.ProviderInfo`.
+* Add `secureConnectEnablement` field for `com.databricks.sdk.service.sharing.RecipientInfo`.
+* Add `secureConnectEnablement` field for `com.databricks.sdk.service.sharing.UpdateRecipient`.
+* Add `zeroOpsAgentId` field for `com.databricks.sdk.service.zeroops.CreateZeroOpsAgentRequest`.
+* Add `automaticMaintenance` field for `com.databricks.sdk.service.zeroops.ZeroOpsAgent`.
+
 ## Release v0.193.0 (2026-12-15)
 
 ### API Changes

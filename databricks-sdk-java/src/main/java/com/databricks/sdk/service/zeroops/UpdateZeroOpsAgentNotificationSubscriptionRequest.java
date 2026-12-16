@@ -14,7 +14,7 @@ import java.util.Objects;
 public class UpdateZeroOpsAgentNotificationSubscriptionRequest {
   /**
    * The notification subscription's resource name, in the format
-   * `agents/{agent_id}/notificationSubscription`.
+   * `agents/{zero_ops_agent_id}/notificationSubscription`.
    */
   @JsonIgnore private String name;
 

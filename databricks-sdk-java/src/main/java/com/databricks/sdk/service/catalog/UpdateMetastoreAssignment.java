@@ -17,11 +17,11 @@ public class UpdateMetastoreAssignment {
   @JsonProperty("default_catalog_name")
   private String defaultCatalogName;
 
-  /** The unique ID of the metastore. */
+  /** The unique ID of the metastore. Omit it to keep the current metastore. */
   @JsonProperty("metastore_id")
   private String metastoreId;
 
-  /** A workspace ID. */
+  /** The ID of the workspace whose metastore assignment is being updated. */
   @JsonIgnore private Long workspaceId;
 
   public UpdateMetastoreAssignment setDefaultCatalogName(String defaultCatalogName) {

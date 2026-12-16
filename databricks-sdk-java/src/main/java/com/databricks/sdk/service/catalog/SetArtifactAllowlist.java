@@ -11,7 +11,9 @@ import java.util.Objects;
 
 @Generated
 public class SetArtifactAllowlist {
-  /** A list of allowed artifact match patterns. */
+  /**
+   * A list of allowed artifact match patterns. The server caps the number of patterns in the list.
+   */
   @JsonProperty("artifact_matchers")
   private Collection<ArtifactMatcher> artifactMatchers;
 

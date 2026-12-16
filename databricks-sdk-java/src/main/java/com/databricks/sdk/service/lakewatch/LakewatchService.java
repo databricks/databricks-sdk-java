@@ -57,6 +57,10 @@ public interface LakewatchService {
   /** Returns the common Lakewatch configuration for a catalog. */
   CommonConfig getCommonConfig(GetCommonConfigRequest getCommonConfigRequest);
 
+  /** Returns one Content Library rule by name, with every field including `template`. */
+  ContentLibraryRule getContentLibraryRule(
+      GetContentLibraryRuleRequest getContentLibraryRuleRequest);
+
   /** Returns a single datasource by its resource name. */
   Datasource getDatasource(GetDatasourceRequest getDatasourceRequest);
 
@@ -88,6 +92,13 @@ public interface LakewatchService {
   /** Lists the built-in parsers Databricks publishes, without their specs. */
   ListBuiltinParsersResponse listBuiltinParsers(
       ListBuiltinParsersRequest listBuiltinParsersRequest);
+
+  /**
+   * Lists Content Library rules. List omits `template`; GetContentLibraryRule always returns it.
+   * Rules without valid identifiers are omitted.
+   */
+  ListContentLibraryRulesResponse listContentLibraryRules(
+      ListContentLibraryRulesRequest listContentLibraryRulesRequest);
 
   /**
    * Lists the datasources in a Unity Catalog catalog, optionally narrowed to one schema or filtered

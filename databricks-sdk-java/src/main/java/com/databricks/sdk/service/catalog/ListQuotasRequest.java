@@ -10,7 +10,10 @@ import java.util.Objects;
 
 @Generated
 public class ListQuotasRequest {
-  /** The number of quotas to return. */
+  /**
+   * The maximum number of quotas to return in one page. Defaults to 100 when not set, and the
+   * server caps the page size at 500.
+   */
   @JsonIgnore
   @QueryParam("max_results")
   private Long maxResults;

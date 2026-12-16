@@ -54,6 +54,14 @@ public class Endpoint {
   @JsonProperty("endpoint_type")
   private EndpointType endpointType;
 
+  /**
+   * Guidance for this endpoint: the guidance types that can apply to it and when Target QPS was
+   * last changed. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+   * available in the workspace; unset otherwise.
+   */
+  @JsonProperty("guidance")
+  private EndpointGuidance guidance;
+
   /** System-generated UUID that uniquely identifies the endpoint. */
   @JsonProperty("id")
   private String id;
@@ -172,6 +180,15 @@ public class Endpoint {
     return endpointType;
   }
 
+  public Endpoint setGuidance(EndpointGuidance guidance) {
+    this.guidance = guidance;
+    return this;
+  }
+
+  public EndpointGuidance getGuidance() {
+    return guidance;
+  }
+
   public Endpoint setId(String id) {
     this.id = id;
     return this;
@@ -274,6 +291,7 @@ public class Endpoint {
         && Objects.equals(effectiveBudgetPolicyId, that.effectiveBudgetPolicyId)
         && Objects.equals(endpointStatus, that.endpointStatus)
         && Objects.equals(endpointType, that.endpointType)
+        && Objects.equals(guidance, that.guidance)
         && Objects.equals(id, that.id)
         && Objects.equals(indexCount, that.indexCount)
         && Objects.equals(lastUpdatedUser, that.lastUpdatedUser)
@@ -296,6 +314,7 @@ public class Endpoint {
         effectiveBudgetPolicyId,
         endpointStatus,
         endpointType,
+        guidance,
         id,
         indexCount,
         lastUpdatedUser,
@@ -318,6 +337,7 @@ public class Endpoint {
         .add("effectiveBudgetPolicyId", effectiveBudgetPolicyId)
         .add("endpointStatus", endpointStatus)
         .add("endpointType", endpointType)
+        .add("guidance", guidance)
         .add("id", id)
         .add("indexCount", indexCount)
         .add("lastUpdatedUser", lastUpdatedUser)

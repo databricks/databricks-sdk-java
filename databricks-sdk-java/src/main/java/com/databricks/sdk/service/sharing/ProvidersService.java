@@ -41,6 +41,15 @@ public interface ProvidersService {
   ListProvidersResponse list(ListProvidersRequest listProvidersRequest);
 
   /**
+   * Lists the global distribution status of every table and view in a share the caller receives, as
+   * copied to the caller's metastore region. Requires the same privileges as GetProvider.
+   */
+  ListProviderShareAssetGlobalDistributionStatusesResponse
+      listProviderShareAssetGlobalDistributionStatuses(
+          ListProviderShareAssetGlobalDistributionStatusesRequest
+              listProviderShareAssetGlobalDistributionStatusesRequest);
+
+  /**
    * Get arrays of assets associated with a specified provider's share. The caller is the recipient
    * of the share.
    */

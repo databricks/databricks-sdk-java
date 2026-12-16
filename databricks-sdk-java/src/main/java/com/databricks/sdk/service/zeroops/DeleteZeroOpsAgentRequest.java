@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class DeleteZeroOpsAgentRequest {
-  /** The agent to delete, identified by its resource name: `agents/{agent_id}`. */
+  /** The agent to delete, identified by its resource name: `agents/{zero_ops_agent_id}`. */
   @JsonIgnore private String name;
 
   public DeleteZeroOpsAgentRequest setName(String name) {

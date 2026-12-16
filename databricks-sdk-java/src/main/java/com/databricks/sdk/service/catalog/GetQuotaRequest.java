@@ -12,10 +12,13 @@ public class GetQuotaRequest {
   /** Full name of the parent resource. Provide the metastore ID if the parent is a metastore. */
   @JsonIgnore private String parentFullName;
 
-  /** Securable type of the quota parent. */
+  /** Securable type of the quota parent, in lowercase, such as schema or metastore. */
   @JsonIgnore private String parentSecurableType;
 
-  /** Name of the quota. Follows the pattern of the quota type, with "-quota" added as a suffix. */
+  /**
+   * Name of the quota: the lowercase securable type followed by "-quota", such as table-quota or
+   * schema-quota.
+   */
   @JsonIgnore private String quotaName;
 
   public GetQuotaRequest setParentFullName(String parentFullName) {

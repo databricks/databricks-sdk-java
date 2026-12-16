@@ -35,7 +35,7 @@ public class IncludeAssetSelector {
 
   /**
    * Fully qualified name of a Unity Catalog schema whose tables the agent monitors, in the format
-   * `catalog.schema`. Supports up to 1,000 schema selectors per scope list.
+   * `catalog.schema`. Supports up to 500 schema selectors per scope list.
    */
   @JsonProperty("schema")
   private String schema;

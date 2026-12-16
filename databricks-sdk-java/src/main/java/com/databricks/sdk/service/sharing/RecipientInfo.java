@@ -141,6 +141,18 @@ public class RecipientInfo {
   private String region;
 
   /**
+   * The recipient-level SecureConnect setting. Share-level settings can override it. If unset at
+   * creation and the metastore's `delta_sharing_secure_connect_enablement` is
+   * `NEW_RECIPIENTS_ENABLED`, it is set to `ENABLED`; otherwise it stays unset, which means
+   * disabled. Clean room recipients are created without it and follow the metastore's
+   * `clean_room_secure_connect_enablement`; setting `ENABLED` later opts a clean room recipient in,
+   * but `DISABLED` does not opt it out. Has no effect, and is returned unset, for accounts where
+   * this setting is not supported.
+   */
+  @JsonProperty("secure_connect_enablement")
+  private SecureConnectEnablementEnum secureConnectEnablement;
+
+  /**
    * The one-time sharing code provided by the data recipient. This field is only present when the
    * __authentication_type__ is **DATABRICKS**.
    */
@@ -335,6 +347,16 @@ public class RecipientInfo {
     return region;
   }
 
+  public RecipientInfo setSecureConnectEnablement(
+      SecureConnectEnablementEnum secureConnectEnablement) {
+    this.secureConnectEnablement = secureConnectEnablement;
+    return this;
+  }
+
+  public SecureConnectEnablementEnum getSecureConnectEnablement() {
+    return secureConnectEnablement;
+  }
+
   public RecipientInfo setSharingCode(String sharingCode) {
     this.sharingCode = sharingCode;
     return this;
@@ -396,6 +418,7 @@ public class RecipientInfo {
         && Objects.equals(owner, that.owner)
         && Objects.equals(propertiesKvpairs, that.propertiesKvpairs)
         && Objects.equals(region, that.region)
+        && Objects.equals(secureConnectEnablement, that.secureConnectEnablement)
         && Objects.equals(sharingCode, that.sharingCode)
         && Objects.equals(tokens, that.tokens)
         && Objects.equals(updatedAt, that.updatedAt)
@@ -424,6 +447,7 @@ public class RecipientInfo {
         owner,
         propertiesKvpairs,
         region,
+        secureConnectEnablement,
         sharingCode,
         tokens,
         updatedAt,
@@ -452,6 +476,7 @@ public class RecipientInfo {
         .add("owner", owner)
         .add("propertiesKvpairs", propertiesKvpairs)
         .add("region", region)
+        .add("secureConnectEnablement", secureConnectEnablement)
         .add("sharingCode", sharingCode)
         .add("tokens", tokens)
         .add("updatedAt", updatedAt)

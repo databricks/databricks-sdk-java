@@ -10,6 +10,17 @@ import java.util.Objects;
 @Generated
 public class UpdateAccountsMetastore {
   /**
+   * Whether clean room recipients on the metastore use SecureConnect. Applies to existing and new
+   * clean rooms. A clean room recipient set to `ENABLED` uses SecureConnect regardless of this
+   * setting, but setting it to `DISABLED` does not opt it out. Share-level settings can override
+   * it. Unset behaves as `DISABLED`. Returned unset for accounts where this setting is not
+   * supported. On those accounts, requests that set `ENABLED` can be rejected; otherwise the
+   * setting is ignored.
+   */
+  @JsonProperty("clean_room_secure_connect_enablement")
+  private CleanRoomSecureConnectEnablementEnum cleanRoomSecureConnectEnablement;
+
+  /**
    * The organization name of a Delta Sharing entity, to be used in Databricks-to-Databricks Delta
    * Sharing as the official name.
    */
@@ -23,6 +34,16 @@ public class UpdateAccountsMetastore {
   /** The scope of Delta Sharing enabled for the metastore. */
   @JsonProperty("delta_sharing_scope")
   private DeltaSharingScopeEnum deltaSharingScope;
+
+  /**
+   * The default SecureConnect setting applied to new Delta Sharing recipients, except clean room
+   * recipients, created on the metastore. Changing it does not affect existing recipients. Unset
+   * behaves as `PER_RECIPIENT_ENABLEMENT`. Returned unset for accounts where this setting is not
+   * supported. On those accounts, requests that set `NEW_RECIPIENTS_ENABLED` can be rejected;
+   * otherwise the setting is ignored.
+   */
+  @JsonProperty("delta_sharing_secure_connect_enablement")
+  private DeltaSharingSecureConnectEnablementEnum deltaSharingSecureConnectEnablement;
 
   /** Whether to allow non-DBR clients to directly access entities under the metastore. */
   @JsonProperty("external_access_enabled")
@@ -39,6 +60,16 @@ public class UpdateAccountsMetastore {
   /** UUID of storage credential to access the metastore storage_root. */
   @JsonProperty("storage_root_credential_id")
   private String storageRootCredentialId;
+
+  public UpdateAccountsMetastore setCleanRoomSecureConnectEnablement(
+      CleanRoomSecureConnectEnablementEnum cleanRoomSecureConnectEnablement) {
+    this.cleanRoomSecureConnectEnablement = cleanRoomSecureConnectEnablement;
+    return this;
+  }
+
+  public CleanRoomSecureConnectEnablementEnum getCleanRoomSecureConnectEnablement() {
+    return cleanRoomSecureConnectEnablement;
+  }
 
   public UpdateAccountsMetastore setDeltaSharingOrganizationName(
       String deltaSharingOrganizationName) {
@@ -67,6 +98,16 @@ public class UpdateAccountsMetastore {
 
   public DeltaSharingScopeEnum getDeltaSharingScope() {
     return deltaSharingScope;
+  }
+
+  public UpdateAccountsMetastore setDeltaSharingSecureConnectEnablement(
+      DeltaSharingSecureConnectEnablementEnum deltaSharingSecureConnectEnablement) {
+    this.deltaSharingSecureConnectEnablement = deltaSharingSecureConnectEnablement;
+    return this;
+  }
+
+  public DeltaSharingSecureConnectEnablementEnum getDeltaSharingSecureConnectEnablement() {
+    return deltaSharingSecureConnectEnablement;
   }
 
   public UpdateAccountsMetastore setExternalAccessEnabled(Boolean externalAccessEnabled) {
@@ -110,11 +151,14 @@ public class UpdateAccountsMetastore {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     UpdateAccountsMetastore that = (UpdateAccountsMetastore) o;
-    return Objects.equals(deltaSharingOrganizationName, that.deltaSharingOrganizationName)
+    return Objects.equals(cleanRoomSecureConnectEnablement, that.cleanRoomSecureConnectEnablement)
+        && Objects.equals(deltaSharingOrganizationName, that.deltaSharingOrganizationName)
         && Objects.equals(
             deltaSharingRecipientTokenLifetimeInSeconds,
             that.deltaSharingRecipientTokenLifetimeInSeconds)
         && Objects.equals(deltaSharingScope, that.deltaSharingScope)
+        && Objects.equals(
+            deltaSharingSecureConnectEnablement, that.deltaSharingSecureConnectEnablement)
         && Objects.equals(externalAccessEnabled, that.externalAccessEnabled)
         && Objects.equals(owner, that.owner)
         && Objects.equals(privilegeModelVersion, that.privilegeModelVersion)
@@ -124,9 +168,11 @@ public class UpdateAccountsMetastore {
   @Override
   public int hashCode() {
     return Objects.hash(
+        cleanRoomSecureConnectEnablement,
         deltaSharingOrganizationName,
         deltaSharingRecipientTokenLifetimeInSeconds,
         deltaSharingScope,
+        deltaSharingSecureConnectEnablement,
         externalAccessEnabled,
         owner,
         privilegeModelVersion,
@@ -136,11 +182,13 @@ public class UpdateAccountsMetastore {
   @Override
   public String toString() {
     return new ToStringer(UpdateAccountsMetastore.class)
+        .add("cleanRoomSecureConnectEnablement", cleanRoomSecureConnectEnablement)
         .add("deltaSharingOrganizationName", deltaSharingOrganizationName)
         .add(
             "deltaSharingRecipientTokenLifetimeInSeconds",
             deltaSharingRecipientTokenLifetimeInSeconds)
         .add("deltaSharingScope", deltaSharingScope)
+        .add("deltaSharingSecureConnectEnablement", deltaSharingSecureConnectEnablement)
         .add("externalAccessEnabled", externalAccessEnabled)
         .add("owner", owner)
         .add("privilegeModelVersion", privilegeModelVersion)

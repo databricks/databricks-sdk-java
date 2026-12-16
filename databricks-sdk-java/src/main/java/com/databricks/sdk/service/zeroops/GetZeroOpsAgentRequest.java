@@ -9,7 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GetZeroOpsAgentRequest {
-  /** The agent to retrieve, identified by its resource name: `agents/{agent_id}`. */
+  /** The agent to retrieve, identified by its resource name: `agents/{zero_ops_agent_id}`. */
   @JsonIgnore private String name;
 
   public GetZeroOpsAgentRequest setName(String name) {
