@@ -148,6 +148,24 @@ class DisasterRecoveryImpl implements DisasterRecoveryService {
   }
 
   @Override
+  public RefreshAssetReplicationConfigResponse refreshAssetReplicationConfig(
+      RefreshAssetReplicationConfigRequest request) {
+    String path =
+        String.format(
+            "/api/disaster-recovery/v1/%s/refreshAssetReplicationConfig", request.getName());
+    try {
+      Request req = new Request("POST", path, apiClient.serialize(request));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      return apiClient.execute(req, RefreshAssetReplicationConfigResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public FailoverGroup updateFailoverGroup(UpdateFailoverGroupRequest request) {
     String path = String.format("/api/disaster-recovery/v1/%s", request.getName());
     try {

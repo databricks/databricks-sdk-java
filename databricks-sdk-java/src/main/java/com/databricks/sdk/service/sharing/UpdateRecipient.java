@@ -51,6 +51,18 @@ public class UpdateRecipient {
   @JsonProperty("properties_kvpairs")
   private SecurablePropertiesKvPairs propertiesKvpairs;
 
+  /**
+   * The recipient-level SecureConnect setting. Share-level settings can override it. If unset at
+   * creation and the metastore's `delta_sharing_secure_connect_enablement` is
+   * `NEW_RECIPIENTS_ENABLED`, it is set to `ENABLED`; otherwise it stays unset, which means
+   * disabled. Clean room recipients are created without it and follow the metastore's
+   * `clean_room_secure_connect_enablement`; setting `ENABLED` later opts a clean room recipient in,
+   * but `DISABLED` does not opt it out. Has no effect, and is returned unset, for accounts where
+   * this setting is not supported.
+   */
+  @JsonProperty("secure_connect_enablement")
+  private SecureConnectEnablementEnum secureConnectEnablement;
+
   public UpdateRecipient setComment(String comment) {
     this.comment = comment;
     return this;
@@ -123,6 +135,16 @@ public class UpdateRecipient {
     return propertiesKvpairs;
   }
 
+  public UpdateRecipient setSecureConnectEnablement(
+      SecureConnectEnablementEnum secureConnectEnablement) {
+    this.secureConnectEnablement = secureConnectEnablement;
+    return this;
+  }
+
+  public SecureConnectEnablementEnum getSecureConnectEnablement() {
+    return secureConnectEnablement;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -135,13 +157,22 @@ public class UpdateRecipient {
         && Objects.equals(name, that.name)
         && Objects.equals(newName, that.newName)
         && Objects.equals(owner, that.owner)
-        && Objects.equals(propertiesKvpairs, that.propertiesKvpairs);
+        && Objects.equals(propertiesKvpairs, that.propertiesKvpairs)
+        && Objects.equals(secureConnectEnablement, that.secureConnectEnablement);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        comment, expirationTime, id, ipAccessList, name, newName, owner, propertiesKvpairs);
+        comment,
+        expirationTime,
+        id,
+        ipAccessList,
+        name,
+        newName,
+        owner,
+        propertiesKvpairs,
+        secureConnectEnablement);
   }
 
   @Override
@@ -155,6 +186,7 @@ public class UpdateRecipient {
         .add("newName", newName)
         .add("owner", owner)
         .add("propertiesKvpairs", propertiesKvpairs)
+        .add("secureConnectEnablement", secureConnectEnablement)
         .toString();
   }
 }

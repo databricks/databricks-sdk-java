@@ -19,8 +19,9 @@ public class AppDeploymentScanFinding {
   private String filePath;
 
   /**
-   * The stable id of the finding (the last segment of `name`), derived from the rule, file, and
-   * line so the same issue keeps its triage status across re-scans.
+   * The stable ID of the finding (the last segment of `name`). Code and secret IDs are derived from
+   * the rule, file and line; dependency IDs use the rule, lockfile and full versioned package URL.
+   * A dependency version change creates a new finding and does not carry over triage.
    */
   @JsonProperty("finding_id")
   private String findingId;
@@ -44,7 +45,10 @@ public class AppDeploymentScanFinding {
   @JsonProperty("rule_id")
   private String ruleId;
 
-  /** The scanner that produced the finding. Unset when the scanner is not recognized. */
+  /**
+   * Deprecated: use `category`. Set to `SCAN_FINDING_SCANNER_TYPE_SEMGREP` only for code-analysis
+   * findings; unset for other categories.
+   */
   @JsonProperty("scanner_type")
   private ScanFindingScannerType scannerType;
 

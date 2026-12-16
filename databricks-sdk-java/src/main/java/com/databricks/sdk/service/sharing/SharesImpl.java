@@ -66,6 +66,47 @@ class SharesImpl extends SharesExtImpl implements SharesService {
   }
 
   @Override
+  public ListAssetGlobalDistributionStatusesResponse listAssetGlobalDistributionStatuses(
+      ListAssetGlobalDistributionStatusesRequest request) {
+    String path =
+        String.format(
+            "/api/2.1/data-sharing/shares/%s/asset-global-distribution-statuses",
+            request.getShareName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ListAssetGlobalDistributionStatusesResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public ListShareGlobalDistributionRegionsResponse listShareGlobalDistributionRegions(
+      ListShareGlobalDistributionRegionsRequest request) {
+    String path =
+        String.format(
+            "/api/2.1/data-sharing/shares/%s/global-distribution-regions", request.getShareName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ListShareGlobalDistributionRegionsResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public ListSharesResponse listShares(SharesListRequest request) {
     String path = "/api/2.1/unity-catalog/shares";
     try {
@@ -77,6 +118,26 @@ class SharesImpl extends SharesExtImpl implements SharesService {
         req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
       }
       return apiClient.execute(req, ListSharesResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public RefreshShareGlobalDistributionResponse refreshGlobalDistribution(
+      RefreshShareGlobalDistributionRequest request) {
+    String path =
+        String.format("/api/2.1/unity-catalog/%s/refresh-global-distribution", request.getName());
+    try {
+      Request req = new Request("POST", path, apiClient.serialize(request));
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      req.withHeader("Content-Type", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, RefreshShareGlobalDistributionResponse.class);
     } catch (IOException e) {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }

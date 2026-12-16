@@ -37,7 +37,10 @@ public interface MetastoresService {
    */
   MetastoreInfo create(CreateMetastore createMetastore);
 
-  /** Gets the metastore assignment for the workspace being accessed. */
+  /**
+   * Gets the metastore assignment for the workspace being accessed. The response contains the
+   * workspace ID and the ID of the assigned metastore.
+   */
   MetastoreAssignment current();
 
   /** Deletes a metastore. The caller must be a metastore admin. */
@@ -70,7 +73,10 @@ public interface MetastoresService {
    */
   GetMetastoreSummaryResponse summary();
 
-  /** Deletes a metastore assignment. The caller must be an account administrator. */
+  /**
+   * Deletes a metastore assignment, which unassigns the workspace from its metastore. The metastore
+   * itself is not deleted. The caller must be an account administrator.
+   */
   void unassign(UnassignRequest unassignRequest);
 
   /**
@@ -90,8 +96,8 @@ public interface MetastoresService {
   /**
    * Updates a metastore assignment. This operation can be used to update __metastore_id__ or
    * __default_catalog_name__ for a specified Workspace, if the Workspace is already assigned a
-   * metastore. The caller must be an account admin to update __metastore_id__; otherwise, the
-   * caller can be a Workspace admin.
+   * metastore. Fields that you omit keep their current values. The caller must be an account admin
+   * to update __metastore_id__; otherwise, the caller can be a Workspace admin.
    */
   void updateAssignment(UpdateMetastoreAssignment updateMetastoreAssignment);
 }

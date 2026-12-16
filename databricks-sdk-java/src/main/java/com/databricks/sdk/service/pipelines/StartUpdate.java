@@ -60,6 +60,17 @@ public class StartUpdate {
   private Collection<String> refreshSelectionByPath;
 
   /**
+   * A list of repair requests to fix broken destination tables in a CDC managed ingestion pipeline.
+   * Each request specifies a repair action and the tables it applies to. When repair requests are
+   * specified, `full_refresh` must be false and `full_refresh_selection` must be empty.
+   * `refresh_selection` can name tables to refresh or use `"*"` to refresh all tables. Other
+   * selection fields must be empty. A table listed in both `refresh_selection` and
+   * `tables_to_repair` receives the requested repair.
+   */
+  @JsonProperty("repair_requests")
+  private Collection<RepairRequest> repairRequests;
+
+  /**
    * A list of predicate overrides for replace_where flows in this update. Only replace_where flows
    * may be specified. Flows not listed use their original predicate.
    */
@@ -188,6 +199,15 @@ public class StartUpdate {
     return refreshSelectionByPath;
   }
 
+  public StartUpdate setRepairRequests(Collection<RepairRequest> repairRequests) {
+    this.repairRequests = repairRequests;
+    return this;
+  }
+
+  public Collection<RepairRequest> getRepairRequests() {
+    return repairRequests;
+  }
+
   public StartUpdate setReplaceWhereOverrides(
       Collection<ReplaceWhereOverride> replaceWhereOverrides) {
     this.replaceWhereOverrides = replaceWhereOverrides;
@@ -257,6 +277,7 @@ public class StartUpdate {
         && Objects.equals(pipelineId, that.pipelineId)
         && Objects.equals(refreshSelection, that.refreshSelection)
         && Objects.equals(refreshSelectionByPath, that.refreshSelectionByPath)
+        && Objects.equals(repairRequests, that.repairRequests)
         && Objects.equals(replaceWhereOverrides, that.replaceWhereOverrides)
         && Objects.equals(resetCheckpointSelection, that.resetCheckpointSelection)
         && Objects.equals(rewindSpec, that.rewindSpec)
@@ -277,6 +298,7 @@ public class StartUpdate {
         pipelineId,
         refreshSelection,
         refreshSelectionByPath,
+        repairRequests,
         replaceWhereOverrides,
         resetCheckpointSelection,
         rewindSpec,
@@ -297,6 +319,7 @@ public class StartUpdate {
         .add("pipelineId", pipelineId)
         .add("refreshSelection", refreshSelection)
         .add("refreshSelectionByPath", refreshSelectionByPath)
+        .add("repairRequests", repairRequests)
         .add("replaceWhereOverrides", replaceWhereOverrides)
         .add("resetCheckpointSelection", resetCheckpointSelection)
         .add("rewindSpec", rewindSpec)

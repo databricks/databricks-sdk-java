@@ -41,6 +41,15 @@ public class ProviderInfo {
   private String dataProviderGlobalMetastoreId;
 
   /**
+   * Provider-level SecureConnect status for this recipient, from the last asynchronous computation
+   * of the provider's settings. Share- and table-level settings are not reflected. May lag
+   * provider-side changes. Set only for Databricks-to-Databricks providers, and unset until first
+   * computed.
+   */
+  @JsonProperty("effective_secure_connect_enablement")
+  private EffectiveSecureConnectEnablementEnum effectiveSecureConnectEnablement;
+
+  /**
    * UUID of the provider's UC metastore. This field is only present when the
    * __authentication_type__ is **DATABRICKS**.
    */
@@ -138,6 +147,16 @@ public class ProviderInfo {
     return dataProviderGlobalMetastoreId;
   }
 
+  public ProviderInfo setEffectiveSecureConnectEnablement(
+      EffectiveSecureConnectEnablementEnum effectiveSecureConnectEnablement) {
+    this.effectiveSecureConnectEnablement = effectiveSecureConnectEnablement;
+    return this;
+  }
+
+  public EffectiveSecureConnectEnablementEnum getEffectiveSecureConnectEnablement() {
+    return effectiveSecureConnectEnablement;
+  }
+
   public ProviderInfo setMetastoreId(String metastoreId) {
     this.metastoreId = metastoreId;
     return this;
@@ -221,6 +240,7 @@ public class ProviderInfo {
         && Objects.equals(createdAt, that.createdAt)
         && Objects.equals(createdBy, that.createdBy)
         && Objects.equals(dataProviderGlobalMetastoreId, that.dataProviderGlobalMetastoreId)
+        && Objects.equals(effectiveSecureConnectEnablement, that.effectiveSecureConnectEnablement)
         && Objects.equals(metastoreId, that.metastoreId)
         && Objects.equals(name, that.name)
         && Objects.equals(owner, that.owner)
@@ -240,6 +260,7 @@ public class ProviderInfo {
         createdAt,
         createdBy,
         dataProviderGlobalMetastoreId,
+        effectiveSecureConnectEnablement,
         metastoreId,
         name,
         owner,
@@ -259,6 +280,7 @@ public class ProviderInfo {
         .add("createdAt", createdAt)
         .add("createdBy", createdBy)
         .add("dataProviderGlobalMetastoreId", dataProviderGlobalMetastoreId)
+        .add("effectiveSecureConnectEnablement", effectiveSecureConnectEnablement)
         .add("metastoreId", metastoreId)
         .add("name", name)
         .add("owner", owner)

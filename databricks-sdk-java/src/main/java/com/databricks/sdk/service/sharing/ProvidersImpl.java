@@ -85,6 +85,28 @@ class ProvidersImpl implements ProvidersService {
   }
 
   @Override
+  public ListProviderShareAssetGlobalDistributionStatusesResponse
+      listProviderShareAssetGlobalDistributionStatuses(
+          ListProviderShareAssetGlobalDistributionStatusesRequest request) {
+    String path =
+        String.format(
+            "/api/2.1/data-sharing/providers/%s/shares/%s/asset-global-distribution-statuses",
+            request.getProviderName(), request.getShareName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ListProviderShareAssetGlobalDistributionStatusesResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public ListProviderShareAssetsResponse listProviderShareAssets(
       ListProviderShareAssetsRequest request) {
     String path =

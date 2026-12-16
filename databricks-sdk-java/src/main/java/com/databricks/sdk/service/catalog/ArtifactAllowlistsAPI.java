@@ -31,8 +31,9 @@ public class ArtifactAllowlistsAPI {
   }
 
   /**
-   * Get the artifact allowlist of a certain artifact type. The caller must be a metastore admin or
-   * have the **MANAGE ALLOWLIST** privilege on the metastore.
+   * Get the artifact allowlist of a certain artifact type. If no allowlist is set for the artifact
+   * type, the response contains no artifact matchers. The caller must be a metastore admin or have
+   * the **MANAGE ALLOWLIST** privilege on the metastore.
    */
   public ArtifactAllowlistInfo get(GetArtifactAllowlistRequest request) {
     return impl.get(request);

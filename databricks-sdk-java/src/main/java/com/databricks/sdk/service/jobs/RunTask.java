@@ -58,7 +58,8 @@ public class RunTask {
 
   /**
    * The cluster used for this run. If the run is specified to use a new cluster, this field is set
-   * once the Jobs service has requested a cluster for the run.
+   * once the Jobs service has requested a cluster for the run. For serverless runs, cluster and
+   * Spark context identifiers are not returned; `cluster_instance` may be absent or empty.
    */
   @JsonProperty("cluster_instance")
   private ClusterInstance clusterInstance;

@@ -4,7 +4,10 @@ package com.databricks.sdk.service.jobs;
 
 import com.databricks.sdk.support.Generated;
 
-/** Permission level */
+/**
+ * Permission level. `CAN_EDIT` is supported only for jobs stored in folders. The Submit Run API
+ * does not support `CAN_EDIT`.
+ */
 @Generated
 public enum JobPermissionLevel {
   CAN_EDIT,

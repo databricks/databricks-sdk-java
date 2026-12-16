@@ -17,6 +17,10 @@ import java.util.Objects;
  */
 @Generated
 public class ZeroOpsAgent {
+  /** Configures automatic maintenance. This field must be explicitly set. */
+  @JsonProperty("automatic_maintenance")
+  private ZeroOpsAgentAutomaticMaintenance automaticMaintenance;
+
   /** Time the agent was created, in UTC. */
   @JsonProperty("create_time")
   private Timestamp createTime;
@@ -45,8 +49,8 @@ public class ZeroOpsAgent {
   private String displayName;
 
   /**
-   * The agent's immutable resource name, in the format `agents/{agent_id}`. Ignored when creating
-   * an agent; identifies the agent when updating it.
+   * The agent's immutable resource name, in the format `agents/{zero_ops_agent_id}`. Ignored when
+   * creating an agent; identifies the agent when updating it.
    */
   @JsonProperty("name")
   private String name;
@@ -81,6 +85,16 @@ public class ZeroOpsAgent {
   /** Time the agent configuration last changed, in UTC. */
   @JsonProperty("update_time")
   private Timestamp updateTime;
+
+  public ZeroOpsAgent setAutomaticMaintenance(
+      ZeroOpsAgentAutomaticMaintenance automaticMaintenance) {
+    this.automaticMaintenance = automaticMaintenance;
+    return this;
+  }
+
+  public ZeroOpsAgentAutomaticMaintenance getAutomaticMaintenance() {
+    return automaticMaintenance;
+  }
 
   public ZeroOpsAgent setCreateTime(Timestamp createTime) {
     this.createTime = createTime;
@@ -168,7 +182,8 @@ public class ZeroOpsAgent {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     ZeroOpsAgent that = (ZeroOpsAgent) o;
-    return Objects.equals(createTime, that.createTime)
+    return Objects.equals(automaticMaintenance, that.automaticMaintenance)
+        && Objects.equals(createTime, that.createTime)
         && Objects.equals(customInstructionsPath, that.customInstructionsPath)
         && Objects.equals(description, that.description)
         && Objects.equals(displayName, that.displayName)
@@ -182,6 +197,7 @@ public class ZeroOpsAgent {
   @Override
   public int hashCode() {
     return Objects.hash(
+        automaticMaintenance,
         createTime,
         customInstructionsPath,
         description,
@@ -196,6 +212,7 @@ public class ZeroOpsAgent {
   @Override
   public String toString() {
     return new ToStringer(ZeroOpsAgent.class)
+        .add("automaticMaintenance", automaticMaintenance)
         .add("createTime", createTime)
         .add("customInstructionsPath", customInstructionsPath)
         .add("description", description)

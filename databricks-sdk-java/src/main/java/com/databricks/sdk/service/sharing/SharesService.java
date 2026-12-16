@@ -31,11 +31,29 @@ public interface SharesService extends SharesExtService {
   ShareInfo get(GetShareRequest getShareRequest);
 
   /**
+   * Lists the global distribution status of every asset in a share for one region. Requires the
+   * same privileges as GetShare.
+   */
+  ListAssetGlobalDistributionStatusesResponse listAssetGlobalDistributionStatuses(
+      ListAssetGlobalDistributionStatusesRequest listAssetGlobalDistributionStatusesRequest);
+
+  /** Lists the regions a share is distributed to. Requires the same privileges as GetShare. */
+  ListShareGlobalDistributionRegionsResponse listShareGlobalDistributionRegions(
+      ListShareGlobalDistributionRegionsRequest listShareGlobalDistributionRegionsRequest);
+
+  /**
    * Gets an array of data object shares from the metastore. If the caller has the USE_SHARE
    * privilege on the metastore, all shares are returned. Otherwise, only shares owned by the caller
    * are returned. There is no guarantee of a specific ordering of the elements in the array.
    */
   ListSharesResponse listShares(SharesListRequest sharesListRequest);
+
+  /**
+   * Starts an on-demand Global Distribution refresh for a share. Returns once the refresh is
+   * accepted, without waiting for it to finish.
+   */
+  RefreshShareGlobalDistributionResponse refreshGlobalDistribution(
+      RefreshShareGlobalDistributionRequest refreshShareGlobalDistributionRequest);
 
   /**
    * Gets the permissions for a data share from the metastore. The caller must have the USE_SHARE

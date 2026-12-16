@@ -10,12 +10,12 @@ import java.util.Objects;
 
 @Generated
 public class UnassignRequest {
-  /** Query for the ID of the metastore to delete. */
+  /** The ID of the metastore to unassign from the workspace. */
   @JsonIgnore
   @QueryParam("metastore_id")
   private String metastoreId;
 
-  /** A workspace ID. */
+  /** The ID of the workspace to unassign from its metastore. */
   @JsonIgnore private Long workspaceId;
 
   public UnassignRequest setMetastoreId(String metastoreId) {

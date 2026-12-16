@@ -98,7 +98,8 @@ public interface RegisteredModelsService {
   ListRegisteredModelsResponse list(ListRegisteredModelsRequest listRegisteredModelsRequest);
 
   /**
-   * Set an alias on the specified registered model.
+   * Set an alias on the specified registered model. If the alias already exists, it is moved to the
+   * given model version, which must have the READY status.
    *
    * <p>The caller must be a metastore admin or an owner of the registered model. For the latter
    * case, the caller must also be the owner or have the **USE_CATALOG** privilege on the parent

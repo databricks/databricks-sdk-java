@@ -225,6 +225,23 @@ class LakewatchImpl implements LakewatchService {
   }
 
   @Override
+  public ContentLibraryRule getContentLibraryRule(GetContentLibraryRuleRequest request) {
+    String path = String.format("/api/2.0/lakewatch/%s", request.getName());
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ContentLibraryRule.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
   public Datasource getDatasource(GetDatasourceRequest request) {
     String path = String.format("/api/2.0/lakewatch/%s", request.getName());
     try {
@@ -356,6 +373,24 @@ class LakewatchImpl implements LakewatchService {
         req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
       }
       return apiClient.execute(req, ListBuiltinParsersResponse.class);
+    } catch (IOException e) {
+      throw new DatabricksException("IO error: " + e.getMessage(), e);
+    }
+  }
+
+  @Override
+  public ListContentLibraryRulesResponse listContentLibraryRules(
+      ListContentLibraryRulesRequest request) {
+    String path = "/api/2.0/lakewatch/content-library/rules";
+    try {
+      Request req = new Request("GET", path);
+
+      ApiClient.setQuery(req, request);
+      req.withHeader("Accept", "application/json");
+      if (apiClient.workspaceId() != null) {
+        req.withHeader("X-Databricks-Workspace-Id", apiClient.workspaceId());
+      }
+      return apiClient.execute(req, ListContentLibraryRulesResponse.class);
     } catch (IOException e) {
       throw new DatabricksException("IO error: " + e.getMessage(), e);
     }

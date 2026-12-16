@@ -11,7 +11,7 @@ import java.util.Objects;
 public class GetZeroOpsAgentNotificationSubscriptionRequest {
   /**
    * The notification subscription to retrieve, identified by the resource name
-   * `agents/{agent_id}/notificationSubscription`.
+   * `agents/{zero_ops_agent_id}/notificationSubscription`.
    */
   @JsonIgnore private String name;
 

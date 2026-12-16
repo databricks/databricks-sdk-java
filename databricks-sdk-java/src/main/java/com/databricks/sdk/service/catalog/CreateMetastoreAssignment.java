@@ -21,7 +21,7 @@ public class CreateMetastoreAssignment {
   @JsonProperty("metastore_id")
   private String metastoreId;
 
-  /** A workspace ID. */
+  /** The ID of the workspace to assign the metastore to. */
   @JsonIgnore private Long workspaceId;
 
   public CreateMetastoreAssignment setDefaultCatalogName(String defaultCatalogName) {

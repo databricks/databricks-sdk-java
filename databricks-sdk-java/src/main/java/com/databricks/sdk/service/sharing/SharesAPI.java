@@ -56,6 +56,36 @@ public class SharesAPI extends SharesExtAPI {
     return impl.get(request);
   }
 
+  public ListAssetGlobalDistributionStatusesResponse listAssetGlobalDistributionStatuses(
+      String shareName, String cloud, String region) {
+    return listAssetGlobalDistributionStatuses(
+        new ListAssetGlobalDistributionStatusesRequest()
+            .setShareName(shareName)
+            .setCloud(cloud)
+            .setRegion(region));
+  }
+
+  /**
+   * Lists the global distribution status of every asset in a share for one region. Requires the
+   * same privileges as GetShare.
+   */
+  public ListAssetGlobalDistributionStatusesResponse listAssetGlobalDistributionStatuses(
+      ListAssetGlobalDistributionStatusesRequest request) {
+    return impl.listAssetGlobalDistributionStatuses(request);
+  }
+
+  public ListShareGlobalDistributionRegionsResponse listShareGlobalDistributionRegions(
+      String shareName) {
+    return listShareGlobalDistributionRegions(
+        new ListShareGlobalDistributionRegionsRequest().setShareName(shareName));
+  }
+
+  /** Lists the regions a share is distributed to. Requires the same privileges as GetShare. */
+  public ListShareGlobalDistributionRegionsResponse listShareGlobalDistributionRegions(
+      ListShareGlobalDistributionRegionsRequest request) {
+    return impl.listShareGlobalDistributionRegions(request);
+  }
+
   /**
    * Gets an array of data object shares from the metastore. If the caller has the USE_SHARE
    * privilege on the metastore, all shares are returned. Otherwise, only shares owned by the caller
@@ -77,6 +107,15 @@ public class SharesAPI extends SharesExtAPI {
           }
           return request.setPageToken(token);
         });
+  }
+
+  /**
+   * Starts an on-demand Global Distribution refresh for a share. Returns once the refresh is
+   * accepted, without waiting for it to finish.
+   */
+  public RefreshShareGlobalDistributionResponse refreshGlobalDistribution(
+      RefreshShareGlobalDistributionRequest request) {
+    return impl.refreshGlobalDistribution(request);
   }
 
   public GetSharePermissionsResponse sharePermissions(String name) {

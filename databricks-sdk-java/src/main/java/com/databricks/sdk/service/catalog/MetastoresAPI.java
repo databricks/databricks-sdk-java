@@ -55,7 +55,10 @@ public class MetastoresAPI {
     return impl.create(request);
   }
 
-  /** Gets the metastore assignment for the workspace being accessed. */
+  /**
+   * Gets the metastore assignment for the workspace being accessed. The response contains the
+   * workspace ID and the ID of the assigned metastore.
+   */
   public MetastoreAssignment current() {
     return impl.current();
   }
@@ -124,7 +127,10 @@ public class MetastoresAPI {
     unassign(new UnassignRequest().setWorkspaceId(workspaceId));
   }
 
-  /** Deletes a metastore assignment. The caller must be an account administrator. */
+  /**
+   * Deletes a metastore assignment, which unassigns the workspace from its metastore. The metastore
+   * itself is not deleted. The caller must be an account administrator.
+   */
   public void unassign(UnassignRequest request) {
     impl.unassign(request);
   }
@@ -150,8 +156,8 @@ public class MetastoresAPI {
   /**
    * Updates a metastore assignment. This operation can be used to update __metastore_id__ or
    * __default_catalog_name__ for a specified Workspace, if the Workspace is already assigned a
-   * metastore. The caller must be an account admin to update __metastore_id__; otherwise, the
-   * caller can be a Workspace admin.
+   * metastore. Fields that you omit keep their current values. The caller must be an account admin
+   * to update __metastore_id__; otherwise, the caller can be a Workspace admin.
    */
   public void updateAssignment(UpdateMetastoreAssignment request) {
     impl.updateAssignment(request);

@@ -9,11 +9,19 @@ import java.util.Objects;
 
 @Generated
 public class ArtifactMatcher {
-  /** The artifact path or maven coordinate */
+  /**
+   * The artifact to allow, at most 1044 characters. For INIT_SCRIPT and LIBRARY_JAR, use a cloud
+   * storage URI with an s3, abfss or gs scheme, such as s3://bucket/init-scripts/. For
+   * LIBRARY_MAVEN, use a Maven coordinate in the form groupId, groupId:artifactId or
+   * groupId:artifactId:version.
+   */
   @JsonProperty("artifact")
   private String artifact;
 
-  /** The pattern matching type of the artifact */
+  /**
+   * The pattern matching type of the artifact. Only PREFIX_MATCH is supported, which allows any
+   * artifact that starts with the artifact value.
+   */
   @JsonProperty("match_type")
   private MatchType matchType;
 

@@ -9,7 +9,10 @@ import java.util.Objects;
 
 @Generated
 public class DeleteAliasRequest {
-  /** The name of the alias */
+  /**
+   * The name of the alias, at most 255 characters. Names in the form v followed by a number are
+   * reserved.
+   */
   @JsonIgnore private String alias;
 
   /** The three-level (fully qualified) name of the registered model */

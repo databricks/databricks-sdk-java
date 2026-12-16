@@ -8,8 +8,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * The origin of a private access request, identified by the endpoint through which the request
- * arrives.
+ * A private access rule matches requests that arrive through a private endpoint, or requests from
+ * the Databricks Slack App or Teams App that reach the workspace through Databricks' own network.
  */
 @Generated
 public class CustomerFacingIngressNetworkPolicyPrivateRequestOrigin {

@@ -12,8 +12,8 @@ import java.util.Objects;
 public class ListZeroOpsAgentsRequest {
   /**
    * Maximum number of agents to return. If `page_size` is omitted or set to 0, the default is 20.
-   * Values greater than 100 are reduced to 100; negative values return `INVALID_PARAMETER_VALUE`.
-   * The service may return fewer results, including zero, with a next-page token.
+   * Values greater than 20 are reduced to 20; negative values return `INVALID_PARAMETER_VALUE`. The
+   * service may return fewer results, including zero, with a next-page token.
    */
   @JsonIgnore
   @QueryParam("page_size")

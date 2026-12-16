@@ -17,6 +17,15 @@ public class StreamingMode {
   @JsonProperty("freshness_target")
   private String freshnessTarget;
 
+  /**
+   * Maximum rows per second written to the online store by this feature's streaming flow. Unset
+   * means no cap. Rolling-window and sawtooth-window aggregation features support it on their
+   * streaming leg; column-selection features do not. Materialized features which are computed
+   * together use the smallest value set among them.
+   */
+  @JsonProperty("max_rows_per_second")
+  private Long maxRowsPerSecond;
+
   /** The type of streaming mode used by the materialization pipeline. */
   @JsonProperty("mode")
   private StreamingModeStreamingModeType mode;
@@ -36,6 +45,15 @@ public class StreamingMode {
 
   public String getFreshnessTarget() {
     return freshnessTarget;
+  }
+
+  public StreamingMode setMaxRowsPerSecond(Long maxRowsPerSecond) {
+    this.maxRowsPerSecond = maxRowsPerSecond;
+    return this;
+  }
+
+  public Long getMaxRowsPerSecond() {
+    return maxRowsPerSecond;
   }
 
   public StreamingMode setMode(StreamingModeStreamingModeType mode) {
@@ -62,19 +80,21 @@ public class StreamingMode {
     if (o == null || getClass() != o.getClass()) return false;
     StreamingMode that = (StreamingMode) o;
     return Objects.equals(freshnessTarget, that.freshnessTarget)
+        && Objects.equals(maxRowsPerSecond, that.maxRowsPerSecond)
         && Objects.equals(mode, that.mode)
         && Objects.equals(shufflePartitions, that.shufflePartitions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(freshnessTarget, mode, shufflePartitions);
+    return Objects.hash(freshnessTarget, maxRowsPerSecond, mode, shufflePartitions);
   }
 
   @Override
   public String toString() {
     return new ToStringer(StreamingMode.class)
         .add("freshnessTarget", freshnessTarget)
+        .add("maxRowsPerSecond", maxRowsPerSecond)
         .add("mode", mode)
         .add("shufflePartitions", shufflePartitions)
         .toString();
