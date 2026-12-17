@@ -2,12 +2,14 @@ package com.databricks.sdk;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.databricks.sdk.core.ApiClient;
 import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.core.DummyCredentialsProvider;
 import com.databricks.sdk.core.FixtureServer;
 import com.databricks.sdk.core.FixtureServer.FixtureMapping;
 import com.databricks.sdk.service.files.DirectoryEntry;
 import com.databricks.sdk.service.files.DownloadResponse;
+import com.databricks.sdk.service.files.FilesAPI;
 import com.databricks.sdk.service.files.GetMetadataResponse;
 import com.databricks.sdk.service.files.ListDirectoryContentsRequest;
 import com.databricks.sdk.service.files.UploadRequest;
@@ -61,14 +63,13 @@ class FilesHttpFixtureTest {
             .build();
 
     try (FixtureServer server = new FixtureServer().with(upload).with(download)) {
-      WorkspaceClient workspace = workspace(server);
-      workspace
-          .files()
-          .upload(
-              new UploadRequest()
-                  .setFilePath(FILE_PATH)
-                  .setContents(new ByteArrayInputStream(contents)));
-      DownloadResponse response = workspace.files().download(FILE_PATH);
+      // The generated FilesAPI, whose requests are the ones these fixtures script.
+      FilesAPI files = new FilesAPI(new ApiClient(config(server)));
+      files.upload(
+          new UploadRequest()
+              .setFilePath(FILE_PATH)
+              .setContents(new ByteArrayInputStream(contents)));
+      DownloadResponse response = files.download(FILE_PATH);
 
       assertEquals(
           "fixture contents", IOUtils.toString(response.getContents(), StandardCharsets.UTF_8));
@@ -127,11 +128,14 @@ class FilesHttpFixtureTest {
   }
 
   private static WorkspaceClient workspace(FixtureServer server) {
-    return new WorkspaceClient(
-        new DatabricksConfig()
-            .setHost(server.getUrl())
-            .setCredentialsProvider(new DummyCredentialsProvider())
-            .setDisableRetries(true));
+    return new WorkspaceClient(config(server));
+  }
+
+  private static DatabricksConfig config(FixtureServer server) {
+    return new DatabricksConfig()
+        .setHost(server.getUrl())
+        .setCredentialsProvider(new DummyCredentialsProvider())
+        .setDisableRetries(true);
   }
 
   private static FixtureMapping fixture(String method, String path, String response) {

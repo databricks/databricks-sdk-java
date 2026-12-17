@@ -4,7 +4,7 @@ package com.databricks.sdk.service.sandbox;
 
 import com.databricks.sdk.support.Generated;
 
-/** Terminal status of a unary command execution. */
+/** Terminal status of a command execution. */
 @Generated
 public enum ExecuteCommandStatus {
   EXECUTE_COMMAND_STATUS_COMPLETED,

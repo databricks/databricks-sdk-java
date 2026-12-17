@@ -91,6 +91,13 @@ public interface AppsService {
   ListSpacesResponse listSpaces(ListSpacesRequest listSpacesRequest);
 
   /**
+   * Rolls back an app to a previously succeeded deployment. For scalable/container apps this
+   * relaunches the image the target deployment already built, skipping the source download and
+   * build phases, so a rollback is significantly faster than a fresh deployment.
+   */
+  AppDeployment rollback(RollbackAppDeploymentRequest rollbackAppDeploymentRequest);
+
+  /**
    * Sets permissions on an object, replacing existing permissions if they exist. Deletes all direct
    * permissions if none are specified. Objects can inherit permissions from their root object.
    */

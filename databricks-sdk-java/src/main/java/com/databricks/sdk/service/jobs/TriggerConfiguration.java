@@ -32,6 +32,10 @@ public class TriggerConfiguration {
   @JsonProperty("model")
   private ModelTriggerConfiguration model;
 
+  /** Overrides applied to runs started by this trigger. */
+  @JsonProperty("overrides")
+  private TriggerConfigurationOverrides overrides;
+
   /**
    * Whether this trigger is paused. Defaults to UNPAUSED when unset; the server always returns an
    * explicit value on read.
@@ -94,6 +98,15 @@ public class TriggerConfiguration {
     return model;
   }
 
+  public TriggerConfiguration setOverrides(TriggerConfigurationOverrides overrides) {
+    this.overrides = overrides;
+    return this;
+  }
+
+  public TriggerConfigurationOverrides getOverrides() {
+    return overrides;
+  }
+
   public TriggerConfiguration setPauseStatus(PauseStatus pauseStatus) {
     this.pauseStatus = pauseStatus;
     return this;
@@ -148,6 +161,7 @@ public class TriggerConfiguration {
         && Objects.equals(fileArrival, that.fileArrival)
         && Objects.equals(jobCompletion, that.jobCompletion)
         && Objects.equals(model, that.model)
+        && Objects.equals(overrides, that.overrides)
         && Objects.equals(pauseStatus, that.pauseStatus)
         && Objects.equals(periodic, that.periodic)
         && Objects.equals(schedule, that.schedule)
@@ -162,6 +176,7 @@ public class TriggerConfiguration {
         fileArrival,
         jobCompletion,
         model,
+        overrides,
         pauseStatus,
         periodic,
         schedule,
@@ -176,6 +191,7 @@ public class TriggerConfiguration {
         .add("fileArrival", fileArrival)
         .add("jobCompletion", jobCompletion)
         .add("model", model)
+        .add("overrides", overrides)
         .add("pauseStatus", pauseStatus)
         .add("periodic", periodic)
         .add("schedule", schedule)

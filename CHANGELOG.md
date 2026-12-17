@@ -1,5 +1,19 @@
 # Version changelog
 
+## Release v0.195.0 (2026-12-17)
+
+### Bug Fixes
+* A failure to read the local data of a `FilesExt` upload (a stream, a `Path` or a `SeekableByteChannel`) now throws `DatabricksError` with error code `IO_ERROR`, as `FilesAPI.upload` does. It was a `DatabricksException` with an `IO error: ` prefix in its message. `DatabricksError` extends `DatabricksException`, so code that catches `DatabricksException` still catches it. Its message is now the read error's own message, without the prefix.
+
+### API Changes
+* Add `rollback()` method for `workspaceClient.apps()` service.
+* Add `warnings` field for `com.databricks.sdk.service.aisearch.Endpoint`.
+* Add `source` field for `com.databricks.sdk.service.bundledeployments.Version`.
+* Add `overrides` field for `com.databricks.sdk.service.jobs.TriggerConfiguration`.
+* Add `refreshCutoffOffset` field for `com.databricks.sdk.service.ml.SawtoothWindow`.
+* Add `crossWorkspacePolicy` field for `com.databricks.sdk.service.settings.AccountNetworkPolicy`.
+* [Breaking] Remove `releaseNotes` and `revision` fields for `com.databricks.sdk.service.lakewatch.ContentLibraryRule`.
+
 ## Release v0.194.0 (2026-12-16)
 
 ### API Changes

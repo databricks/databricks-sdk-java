@@ -1,6 +1,7 @@
 package com.databricks.sdk.mixin;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -28,7 +29,14 @@ import com.databricks.sdk.service.files.FilesAPI;
 import com.databricks.sdk.service.files.FilesService;
 import com.databricks.sdk.service.files.UploadRequest;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.SeekableByteChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +44,9 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -278,6 +288,240 @@ public class FilesExtTest {
         public void error(Supplier<String> msgSupplier) {}
       };
     }
+  }
+
+  @Test
+  void workspaceClient_buildsAFilesExtWithTheExtension() {
+    WorkspaceClient w = new WorkspaceClient(config(new FakeServer()));
+
+    assertTrue(w.files() instanceof FilesExt, w.files().getClass().getName());
+    assertTrue(((FilesExt) w.files()).hasTransferExtension());
+    assertSame(w.files(), FilesExt.of(w));
+  }
+
+  /** An upload whose data cannot be read: each row fails a different upload overload. */
+  interface FailingUpload {
+    void run(FilesExt files) throws IOException;
+  }
+
+  static Stream<Arguments> localReadFailures() {
+    Path missing = Paths.get("does-not-exist", "file.bin");
+    return Stream.of(
+        Arguments.of(
+            "upload(UploadRequest)",
+            (FailingUpload)
+                files ->
+                    files.upload(
+                        new UploadRequest()
+                            .setFilePath(FilesExtClientHarness.PATH)
+                            .setContents(new FailingStream())),
+            Arrays.asList("IO_ERROR", 523, "IOException", "test read failure", true)),
+        Arguments.of(
+            "upload(String, InputStream)",
+            (FailingUpload) files -> files.upload(FilesExtClientHarness.PATH, new FailingStream()),
+            Arrays.asList("IO_ERROR", 523, "IOException", "test read failure", true)),
+        Arguments.of(
+            "upload(String, Path), a missing file",
+            (FailingUpload) files -> files.upload(FilesExtClientHarness.PATH, missing),
+            Arrays.asList("IO_ERROR", 523, "NoSuchFileException", missing.toString(), true)),
+        Arguments.of(
+            "upload(String, SeekableByteChannel), failing to read",
+            (FailingUpload)
+                files -> files.upload(FilesExtClientHarness.PATH, new FailingChannel(false)),
+            Arrays.asList("IO_ERROR", 523, "IOException", "test read failure", true)),
+        Arguments.of(
+            "upload(String, SeekableByteChannel), failing to give its size",
+            (FailingUpload)
+                files -> files.upload(FilesExtClientHarness.PATH, new FailingChannel(true)),
+            Arrays.asList("IO_ERROR", 523, "IOException", "test size failure", true)));
+  }
+
+  /**
+   * A local read failure is a {@link DatabricksError}, as the generated upload reports it, so a
+   * caller catching that type sees it whichever path the upload takes.
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("localReadFailures")
+  void workspaceClient_aLocalReadFailure_isADatabricksError(
+      String name, FailingUpload upload, List<Object> want) {
+    // This fake reads each request body, as a server does: a small channel is read only then.
+    FilesExtFakeServer fake = new FilesExtFakeServer(new FilesExtFakeServer.Config());
+    FilesExt files = (FilesExt) new WorkspaceClient(config(fake)).files();
+
+    DatabricksError e = assertThrows(DatabricksError.class, () -> upload.run(files));
+
+    Throwable root = e;
+    while (root.getCause() != null) {
+      root = root.getCause();
+    }
+    assertEquals(
+        want,
+        Arrays.asList(
+            e.getErrorCode(),
+            e.getStatusCode(),
+            root.getClass().getSimpleName(),
+            root.getMessage(),
+            fake.storedFile() == null));
+  }
+
+  private static final class FailingStream extends InputStream {
+    @Override
+    public int read() throws IOException {
+      throw new IOException("test read failure");
+    }
+  }
+
+  /** A channel of four bytes whose reads fail, or whose size does. */
+  private static final class FailingChannel implements SeekableByteChannel {
+    private final boolean failSize;
+    private long position;
+
+    FailingChannel(boolean failSize) {
+      this.failSize = failSize;
+    }
+
+    @Override
+    public int read(ByteBuffer dst) throws IOException {
+      throw new IOException("test read failure");
+    }
+
+    @Override
+    public int write(ByteBuffer src) {
+      throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public long position() {
+      return position;
+    }
+
+    @Override
+    public SeekableByteChannel position(long newPosition) {
+      position = newPosition;
+      return this;
+    }
+
+    @Override
+    public long size() throws IOException {
+      if (failSize) {
+        throw new IOException("test size failure");
+      }
+      return 4;
+    }
+
+    @Override
+    public SeekableByteChannel truncate(long size) {
+      throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean isOpen() {
+      return true;
+    }
+
+    @Override
+    public void close() {}
+  }
+
+  @Test
+  void workspaceClient_withTheDefaultHttpClient_buildsTheExtensionWithoutAWarning() {
+    // No setHttpClient: the client the config builds is the one the API client sends through.
+    DatabricksConfig config =
+        new DatabricksConfig().setHost(HOST).setCredentialsProvider(new DummyCredentialsProvider());
+    WorkspaceClient[] w = new WorkspaceClient[1];
+
+    List<String> warnings = captureWarnings(() -> w[0] = new WorkspaceClient(config));
+
+    assertTrue(((FilesExt) w[0].files()).hasTransferExtension());
+    assertEquals(Collections.emptyList(), warnings);
+  }
+
+  @Test
+  void workspaceClient_offSwitchInTheProfile_sendsTheGeneratedSingleRequests() throws IOException {
+    Path profiles = Files.createTempFile("databrickscfg", "");
+    try {
+      Files.write(
+          profiles,
+          Arrays.asList(
+              "[files]",
+              "host = " + HOST,
+              "token = dapi-test",
+              "disable_experimental_files_api_client = true"));
+      FilesExtFakeServer.Config cfg = new FilesExtFakeServer.Config();
+      byte[] content = "0123456789".getBytes(UTF_8);
+      cfg.downloadContent = content;
+      FilesExtFakeServer fake = new FilesExtFakeServer(cfg);
+      WorkspaceClient w =
+          new WorkspaceClient(
+              new DatabricksConfig()
+                  .setConfigFile(profiles.toString())
+                  .setProfile("files")
+                  .setHttpClient(fake));
+
+      w.files()
+          .upload(
+              new UploadRequest()
+                  .setFilePath(FilesExtClientHarness.PATH)
+                  .setContents(new ByteArrayInputStream(content)));
+      byte[] read;
+      try (InputStream in = w.files().download(FilesExtClientHarness.PATH).getContents()) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[4];
+        for (int n; (n = in.read(buffer)) >= 0; ) {
+          out.write(buffer, 0, n);
+        }
+        read = out.toByteArray();
+      }
+
+      assertArrayEquals(content, read);
+      assertArrayEquals(content, fake.storedFile());
+      // One generated PUT and one GET: no endpoint discovery, presigned URL or multipart call.
+      Map<String, Integer> expected = new TreeMap<>();
+      expected.put("floor.get", 1);
+      expected.put("floor.single", 1);
+      assertEquals(expected, new TreeMap<>(fake.counts()));
+    } finally {
+      Files.delete(profiles);
+    }
+  }
+
+  @Test
+  void workspaceClient_isBuiltEvenIfTheExtensionCannotBe() {
+    // Every WorkspaceClient builds a FilesExt; a failure in the extension must not fail the client.
+    DatabricksConfig config = new FailsForFilesExtConfig();
+    config
+        .setHost(HOST)
+        .setCredentialsProvider(new DummyCredentialsProvider())
+        .setHttpClient(new FakeServer());
+
+    List<String> warnings = new ArrayList<>();
+    WorkspaceClient[] w = new WorkspaceClient[1];
+    warnings.addAll(captureWarnings(() -> w[0] = new WorkspaceClient(config)));
+
+    assertTrue(w[0].files() instanceof FilesExt, w[0].files().getClass().getName());
+    assertFalse(((FilesExt) w[0].files()).hasTransferExtension());
+    assertEquals(1, warnings.size(), warnings.toString());
+  }
+
+  @Test
+  void workspaceClient_withFilesImpl_buildsAFilesExtOverTheMock() {
+    FilesService service = mock(FilesService.class);
+
+    WorkspaceClient w = new WorkspaceClient(true).withFilesImpl(service);
+
+    assertTrue(w.files() instanceof FilesExt, w.files().getClass().getName());
+    assertFalse(((FilesExt) w.files()).hasTransferExtension());
+    assertSame(service, w.files().impl());
+  }
+
+  @Test
+  void workspaceClient_keepsTheGeneratedSignatures() throws NoSuchMethodException {
+    // Code compiled against files() returning FilesAPI, or calling withFilesAPI(FilesAPI), keeps
+    // linking.
+    assertEquals(FilesAPI.class, WorkspaceClient.class.getMethod("files").getReturnType());
+    assertEquals(
+        WorkspaceClient.class,
+        WorkspaceClient.class.getMethod("withFilesAPI", FilesAPI.class).getReturnType());
   }
 
   private static DatabricksConfig config(HttpClient httpClient) {

@@ -12,16 +12,12 @@ import java.util.Objects;
  */
 @Generated
 public class ExecuteCommandSyncResponse {
-  /**
-   * Daemon-generated identifier for this command execution, for correlation (for example in
-   * `ListCommands`).
-   */
+  /** Identifier for this execution, for correlation (for example in ListCommands). */
   @JsonProperty("command_id")
   private String commandId;
 
   /**
-   * Process exit code. Unset when the process was terminated by a signal (e.g. on `TIMED_OUT`) or
-   * never started (`FAILED`) rather than exiting normally.
+   * Process exit code. Unset for signal termination (e.g. TIMED_OUT) or failure to start (FAILED).
    */
   @JsonProperty("exit_code")
   private Long exitCode;
@@ -44,7 +40,9 @@ public class ExecuteCommandSyncResponse {
   @JsonProperty("stdout")
   private String stdout;
 
-  /** True when stdout or stderr exceeded its independent 512 KiB capture cap. */
+  /**
+   * True if any output was omitted. Stdout and stderr each retain at most 512 KiB, independently.
+   */
   @JsonProperty("truncated")
   private Boolean truncated;
 

@@ -13,6 +13,10 @@ public class AccountNetworkPolicy {
   @JsonProperty("account_id")
   private String accountId;
 
+  /** Access between workspaces, controlled independently from internet access. */
+  @JsonProperty("cross_workspace_policy")
+  private CrossWorkspacePolicy crossWorkspacePolicy;
+
   /** The network policies applying for egress traffic. */
   @JsonProperty("egress")
   private NetworkPolicyEgress egress;
@@ -40,6 +44,15 @@ public class AccountNetworkPolicy {
 
   public String getAccountId() {
     return accountId;
+  }
+
+  public AccountNetworkPolicy setCrossWorkspacePolicy(CrossWorkspacePolicy crossWorkspacePolicy) {
+    this.crossWorkspacePolicy = crossWorkspacePolicy;
+    return this;
+  }
+
+  public CrossWorkspacePolicy getCrossWorkspacePolicy() {
+    return crossWorkspacePolicy;
   }
 
   public AccountNetworkPolicy setEgress(NetworkPolicyEgress egress) {
@@ -84,6 +97,7 @@ public class AccountNetworkPolicy {
     if (o == null || getClass() != o.getClass()) return false;
     AccountNetworkPolicy that = (AccountNetworkPolicy) o;
     return Objects.equals(accountId, that.accountId)
+        && Objects.equals(crossWorkspacePolicy, that.crossWorkspacePolicy)
         && Objects.equals(egress, that.egress)
         && Objects.equals(ingress, that.ingress)
         && Objects.equals(ingressDryRun, that.ingressDryRun)
@@ -92,13 +106,15 @@ public class AccountNetworkPolicy {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, egress, ingress, ingressDryRun, networkPolicyId);
+    return Objects.hash(
+        accountId, crossWorkspacePolicy, egress, ingress, ingressDryRun, networkPolicyId);
   }
 
   @Override
   public String toString() {
     return new ToStringer(AccountNetworkPolicy.class)
         .add("accountId", accountId)
+        .add("crossWorkspacePolicy", crossWorkspacePolicy)
         .add("egress", egress)
         .add("ingress", ingress)
         .add("ingressDryRun", ingressDryRun)

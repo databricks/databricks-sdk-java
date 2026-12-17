@@ -29,6 +29,14 @@ public class SawtoothWindow {
   private Duration effectiveStepDuration;
 
   /**
+   * When serving switches to a step's batch value, relative to the start of that step; before then
+   * it serves the previous step's. Resolved from effective_step_duration on every read: 18 hours
+   * for a 24-hour step. Training sets use it to match serving.
+   */
+  @JsonProperty("refresh_cutoff_offset")
+  private Duration refreshCutoffOffset;
+
+  /**
    * How often the batch-computed part of the window refreshes. The served window covers between
    * window_duration - step_duration and window_duration of data. Must be one of 1h, 2h, 3h, 4h, 6h,
    * 8h, 12h or 24h, and window_duration must be more than twice the step. Defaults to 24h.
@@ -67,6 +75,15 @@ public class SawtoothWindow {
     return effectiveStepDuration;
   }
 
+  public SawtoothWindow setRefreshCutoffOffset(Duration refreshCutoffOffset) {
+    this.refreshCutoffOffset = refreshCutoffOffset;
+    return this;
+  }
+
+  public Duration getRefreshCutoffOffset() {
+    return refreshCutoffOffset;
+  }
+
   public SawtoothWindow setStepDuration(Duration stepDuration) {
     this.stepDuration = stepDuration;
     return this;
@@ -101,6 +118,7 @@ public class SawtoothWindow {
     SawtoothWindow that = (SawtoothWindow) o;
     return Objects.equals(delay, that.delay)
         && Objects.equals(effectiveStepDuration, that.effectiveStepDuration)
+        && Objects.equals(refreshCutoffOffset, that.refreshCutoffOffset)
         && Objects.equals(stepDuration, that.stepDuration)
         && Objects.equals(stepPolicy, that.stepPolicy)
         && Objects.equals(windowDuration, that.windowDuration);
@@ -108,7 +126,13 @@ public class SawtoothWindow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(delay, effectiveStepDuration, stepDuration, stepPolicy, windowDuration);
+    return Objects.hash(
+        delay,
+        effectiveStepDuration,
+        refreshCutoffOffset,
+        stepDuration,
+        stepPolicy,
+        windowDuration);
   }
 
   @Override
@@ -116,6 +140,7 @@ public class SawtoothWindow {
     return new ToStringer(SawtoothWindow.class)
         .add("delay", delay)
         .add("effectiveStepDuration", effectiveStepDuration)
+        .add("refreshCutoffOffset", refreshCutoffOffset)
         .add("stepDuration", stepDuration)
         .add("stepPolicy", stepPolicy)
         .add("windowDuration", windowDuration)

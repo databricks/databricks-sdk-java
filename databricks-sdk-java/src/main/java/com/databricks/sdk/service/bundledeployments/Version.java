@@ -89,6 +89,13 @@ public class Version {
   @JsonProperty("previous_version_id")
   private String previousVersionId;
 
+  /**
+   * What created this version, as the client reports it. Set by the client on creation and
+   * immutable thereafter. Unset when the client does not report it.
+   */
+  @JsonProperty("source")
+  private VersionSource source;
+
   /** Status of the version: IN_PROGRESS or COMPLETED. */
   @JsonProperty("status")
   private VersionStatus status;
@@ -222,6 +229,15 @@ public class Version {
     return previousVersionId;
   }
 
+  public Version setSource(VersionSource source) {
+    this.source = source;
+    return this;
+  }
+
+  public VersionSource getSource() {
+    return source;
+  }
+
   public Version setStatus(VersionStatus status) {
     this.status = status;
     return this;
@@ -284,6 +300,7 @@ public class Version {
         && Objects.equals(name, that.name)
         && Objects.equals(operations, that.operations)
         && Objects.equals(previousVersionId, that.previousVersionId)
+        && Objects.equals(source, that.source)
         && Objects.equals(status, that.status)
         && Objects.equals(targetName, that.targetName)
         && Objects.equals(versionId, that.versionId)
@@ -306,6 +323,7 @@ public class Version {
         name,
         operations,
         previousVersionId,
+        source,
         status,
         targetName,
         versionId,
@@ -328,6 +346,7 @@ public class Version {
         .add("name", name)
         .add("operations", operations)
         .add("previousVersionId", previousVersionId)
+        .add("source", source)
         .add("status", status)
         .add("targetName", targetName)
         .add("versionId", versionId)

@@ -7,6 +7,7 @@ import com.databricks.sdk.core.ConfigLoader;
 import com.databricks.sdk.core.DatabricksConfig;
 import com.databricks.sdk.mixin.ClustersExt;
 import com.databricks.sdk.mixin.DbfsExt;
+import com.databricks.sdk.mixin.FilesExt;
 import com.databricks.sdk.mixin.SecretsExt;
 import com.databricks.sdk.service.agentbricks.AgentBricksAPI;
 import com.databricks.sdk.service.agentbricks.AgentBricksService;
@@ -516,7 +517,7 @@ public class WorkspaceClient {
     externalMetadataAPI = new ExternalMetadataAPI(apiClient);
     featureEngineeringAPI = new FeatureEngineeringAPI(apiClient);
     featureStoreAPI = new FeatureStoreAPI(apiClient);
-    filesAPI = new FilesAPI(apiClient);
+    filesAPI = new FilesExt(apiClient, config);
     forecastingAPI = new ForecastingAPI(apiClient);
     functionsAPI = new FunctionsAPI(apiClient);
     genieAPI = new GenieAPI(apiClient);
@@ -2273,8 +2274,8 @@ public class WorkspaceClient {
   }
 
   /**
-   * **Index**: An efficient representation of your embedding vectors that supports real-time and
-   * efficient approximate nearest neighbor (ANN) search queries.
+   * **Index**: An efficient representation of your data that supports real-time vector (approximate
+   * nearest neighbor, ANN), full-text keyword, and hybrid search queries.
    *
    * <p>There are 2 types of AI Search indexes: - **Delta Sync Index**: An index that automatically
    * syncs with a source Delta Table, automatically and incrementally updating the index as the
@@ -2998,7 +2999,7 @@ public class WorkspaceClient {
 
   /** Replace the default FilesService with a custom implementation. */
   public WorkspaceClient withFilesImpl(FilesService files) {
-    return this.withFilesAPI(new FilesAPI(files));
+    return this.withFilesAPI(new FilesExt(files));
   }
 
   /** Replace the default FilesAPI with a custom implementation. */
