@@ -117,6 +117,14 @@ public class Endpoint {
   @JsonProperty("usage_policy_id")
   private String usagePolicyId;
 
+  /**
+   * Advisory warnings about the endpoint's indexes that can limit its query throughput, covering
+   * only the indexes the caller can access. Returned only by `GetEndpoint`, and only for a Standard
+   * endpoint with a Target QPS set. Can be empty.
+   */
+  @JsonProperty("warnings")
+  private Collection<EndpointWarning> warnings;
+
   public Endpoint setBudgetPolicyId(String budgetPolicyId) {
     this.budgetPolicyId = budgetPolicyId;
     return this;
@@ -279,6 +287,15 @@ public class Endpoint {
     return usagePolicyId;
   }
 
+  public Endpoint setWarnings(Collection<EndpointWarning> warnings) {
+    this.warnings = warnings;
+    return this;
+  }
+
+  public Collection<EndpointWarning> getWarnings() {
+    return warnings;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -301,7 +318,8 @@ public class Endpoint {
         && Objects.equals(targetQps, that.targetQps)
         && Objects.equals(throughputInfo, that.throughputInfo)
         && Objects.equals(updateTime, that.updateTime)
-        && Objects.equals(usagePolicyId, that.usagePolicyId);
+        && Objects.equals(usagePolicyId, that.usagePolicyId)
+        && Objects.equals(warnings, that.warnings);
   }
 
   @Override
@@ -324,7 +342,8 @@ public class Endpoint {
         targetQps,
         throughputInfo,
         updateTime,
-        usagePolicyId);
+        usagePolicyId,
+        warnings);
   }
 
   @Override
@@ -348,6 +367,7 @@ public class Endpoint {
         .add("throughputInfo", throughputInfo)
         .add("updateTime", updateTime)
         .add("usagePolicyId", usagePolicyId)
+        .add("warnings", warnings)
         .toString();
   }
 }

@@ -5,6 +5,7 @@ package com.databricks.sdk.service.ml;
 import com.databricks.sdk.support.Generated;
 import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.protobuf.Timestamp;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -19,9 +20,53 @@ public class BackfillOperationMetadata {
   @JsonProperty("backfill_ranges")
   private Collection<BackfillRange> backfillRanges;
 
+  /**
+   * Estimated completion time of offline feature computation. Unset before any progress is made,
+   * after offline computation finishes, once the backfill ends, or when feature_statuses is empty
+   * or the total amount of work is unknown.
+   */
+  @JsonProperty("estimated_end_time")
+  private Timestamp estimatedEndTime;
+
   /** Full names of the features targeted by the backfill. */
   @JsonProperty("feature_full_names")
   private Collection<String> featureFullNames;
+
+  /**
+   * One entry per requested feature (feature_full_names). Empty when no requested feature has
+   * offline output (e.g. a column-selection-only backfill).
+   */
+  @JsonProperty("feature_statuses")
+  private Collection<FeatureBackfillStatus> featureStatuses;
+
+  /**
+   * When the backfill last recorded progress. Unset before the first progress report or when
+   * feature_statuses is empty.
+   */
+  @JsonProperty("last_progress_time")
+  private Timestamp lastProgressTime;
+
+  /**
+   * Rows written to offline tables so far, summed over all offline table writes. Unset until an
+   * offline write succeeds or when feature_statuses is empty.
+   */
+  @JsonProperty("offline_rows_written")
+  private Long offlineRowsWritten;
+
+  /**
+   * Overall completion percentage across all features, from 0 to 100: 0 before it starts, 100 once
+   * SUCCEEDED, and the share finished once FAILED or CANCELLED. Unset when feature_statuses is
+   * empty or the total amount of work is unknown.
+   */
+  @JsonProperty("percent_complete")
+  private Double percentComplete;
+
+  /**
+   * The phase the backfill is in now. Unset when the backfill isn't running or when
+   * feature_statuses is empty.
+   */
+  @JsonProperty("phase")
+  private BackfillOperationMetadataPhase phase;
 
   /** Current state of the backfill. */
   @JsonProperty("state")
@@ -36,6 +81,15 @@ public class BackfillOperationMetadata {
     return backfillRanges;
   }
 
+  public BackfillOperationMetadata setEstimatedEndTime(Timestamp estimatedEndTime) {
+    this.estimatedEndTime = estimatedEndTime;
+    return this;
+  }
+
+  public Timestamp getEstimatedEndTime() {
+    return estimatedEndTime;
+  }
+
   public BackfillOperationMetadata setFeatureFullNames(Collection<String> featureFullNames) {
     this.featureFullNames = featureFullNames;
     return this;
@@ -43,6 +97,52 @@ public class BackfillOperationMetadata {
 
   public Collection<String> getFeatureFullNames() {
     return featureFullNames;
+  }
+
+  public BackfillOperationMetadata setFeatureStatuses(
+      Collection<FeatureBackfillStatus> featureStatuses) {
+    this.featureStatuses = featureStatuses;
+    return this;
+  }
+
+  public Collection<FeatureBackfillStatus> getFeatureStatuses() {
+    return featureStatuses;
+  }
+
+  public BackfillOperationMetadata setLastProgressTime(Timestamp lastProgressTime) {
+    this.lastProgressTime = lastProgressTime;
+    return this;
+  }
+
+  public Timestamp getLastProgressTime() {
+    return lastProgressTime;
+  }
+
+  public BackfillOperationMetadata setOfflineRowsWritten(Long offlineRowsWritten) {
+    this.offlineRowsWritten = offlineRowsWritten;
+    return this;
+  }
+
+  public Long getOfflineRowsWritten() {
+    return offlineRowsWritten;
+  }
+
+  public BackfillOperationMetadata setPercentComplete(Double percentComplete) {
+    this.percentComplete = percentComplete;
+    return this;
+  }
+
+  public Double getPercentComplete() {
+    return percentComplete;
+  }
+
+  public BackfillOperationMetadata setPhase(BackfillOperationMetadataPhase phase) {
+    this.phase = phase;
+    return this;
+  }
+
+  public BackfillOperationMetadataPhase getPhase() {
+    return phase;
   }
 
   public BackfillOperationMetadata setState(BackfillOperationMetadataState state) {
@@ -60,20 +160,41 @@ public class BackfillOperationMetadata {
     if (o == null || getClass() != o.getClass()) return false;
     BackfillOperationMetadata that = (BackfillOperationMetadata) o;
     return Objects.equals(backfillRanges, that.backfillRanges)
+        && Objects.equals(estimatedEndTime, that.estimatedEndTime)
         && Objects.equals(featureFullNames, that.featureFullNames)
+        && Objects.equals(featureStatuses, that.featureStatuses)
+        && Objects.equals(lastProgressTime, that.lastProgressTime)
+        && Objects.equals(offlineRowsWritten, that.offlineRowsWritten)
+        && Objects.equals(percentComplete, that.percentComplete)
+        && Objects.equals(phase, that.phase)
         && Objects.equals(state, that.state);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backfillRanges, featureFullNames, state);
+    return Objects.hash(
+        backfillRanges,
+        estimatedEndTime,
+        featureFullNames,
+        featureStatuses,
+        lastProgressTime,
+        offlineRowsWritten,
+        percentComplete,
+        phase,
+        state);
   }
 
   @Override
   public String toString() {
     return new ToStringer(BackfillOperationMetadata.class)
         .add("backfillRanges", backfillRanges)
+        .add("estimatedEndTime", estimatedEndTime)
         .add("featureFullNames", featureFullNames)
+        .add("featureStatuses", featureStatuses)
+        .add("lastProgressTime", lastProgressTime)
+        .add("offlineRowsWritten", offlineRowsWritten)
+        .add("percentComplete", percentComplete)
+        .add("phase", phase)
         .add("state", state)
         .toString();
   }

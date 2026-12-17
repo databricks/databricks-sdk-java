@@ -10,7 +10,7 @@ import java.util.Objects;
 /** A connection that is dependent on a SQL object. */
 @Generated
 public class ConnectionDependency {
-  /** Full name of the dependent connection, in the form of __connection_name__. */
+  /** Name of the dependent connection: connection_name or catalog.schema.connection_name. */
   @JsonProperty("connection_name")
   private String connectionName;
 

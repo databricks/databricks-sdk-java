@@ -9,8 +9,8 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
- * A rule in the Content Library. List omits `template`, `revision` and `release_notes`, while
- * GetContentLibraryRule always returns `template` and `revision`.
+ * A rule in the Content Library. List omits `template`, while GetContentLibraryRule always returns
+ * it.
  */
 @Generated
 public class ContentLibraryRule {
@@ -53,25 +53,11 @@ public class ContentLibraryRule {
   private Collection<String> parserIds;
 
   /**
-   * Release notes for `revision`, when the publisher wrote them. Set by GetContentLibraryRule; List
-   * omits it.
-   */
-  @JsonProperty("release_notes")
-  private String releaseNotes;
-
-  /**
    * The rule's authored name in the Content Library. A rule created from it may have a different
    * name.
    */
   @JsonProperty("resource")
   private String resource;
-
-  /**
-   * The rule's own revision in the Content Library. It goes up only when this rule's published
-   * content changes. Set by GetContentLibraryRule; List omits it.
-   */
-  @JsonProperty("revision")
-  private Long revision;
 
   /**
    * How the rule runs: on a schedule or on a stream. List includes this field but omits
@@ -151,15 +137,6 @@ public class ContentLibraryRule {
     return parserIds;
   }
 
-  public ContentLibraryRule setReleaseNotes(String releaseNotes) {
-    this.releaseNotes = releaseNotes;
-    return this;
-  }
-
-  public String getReleaseNotes() {
-    return releaseNotes;
-  }
-
   public ContentLibraryRule setResource(String resource) {
     this.resource = resource;
     return this;
@@ -167,15 +144,6 @@ public class ContentLibraryRule {
 
   public String getResource() {
     return resource;
-  }
-
-  public ContentLibraryRule setRevision(Long revision) {
-    this.revision = revision;
-    return this;
-  }
-
-  public Long getRevision() {
-    return revision;
   }
 
   public ContentLibraryRule setRuleType(ContentLibraryRuleRuleType ruleType) {
@@ -217,9 +185,7 @@ public class ContentLibraryRule {
         && Objects.equals(mitreTechniques, that.mitreTechniques)
         && Objects.equals(name, that.name)
         && Objects.equals(parserIds, that.parserIds)
-        && Objects.equals(releaseNotes, that.releaseNotes)
         && Objects.equals(resource, that.resource)
-        && Objects.equals(revision, that.revision)
         && Objects.equals(ruleType, that.ruleType)
         && Objects.equals(severity, that.severity)
         && Objects.equals(template, that.template);
@@ -235,9 +201,7 @@ public class ContentLibraryRule {
         mitreTechniques,
         name,
         parserIds,
-        releaseNotes,
         resource,
-        revision,
         ruleType,
         severity,
         template);
@@ -253,9 +217,7 @@ public class ContentLibraryRule {
         .add("mitreTechniques", mitreTechniques)
         .add("name", name)
         .add("parserIds", parserIds)
-        .add("releaseNotes", releaseNotes)
         .add("resource", resource)
-        .add("revision", revision)
         .add("ruleType", ruleType)
         .add("severity", severity)
         .add("template", template)

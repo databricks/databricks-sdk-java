@@ -3,6 +3,7 @@ package com.databricks.sdk.mixin;
 import com.databricks.sdk.WorkspaceClient;
 import com.databricks.sdk.core.ApiClient;
 import com.databricks.sdk.core.DatabricksConfig;
+import com.databricks.sdk.core.DatabricksError;
 import com.databricks.sdk.core.DatabricksException;
 import com.databricks.sdk.core.logging.LoggerFactory;
 import com.databricks.sdk.core.retry.NoRetryStrategyPicker;
@@ -241,14 +242,14 @@ public class FilesExt extends FilesAPI {
       try (InputStream in = Files.newInputStream(source)) {
         generatedUpload(filePath, in, options);
       } catch (IOException e) {
-        throw new DatabricksException("IO error: " + e.getMessage(), e);
+        throw localReadFailure(e);
       }
       return;
     }
     try {
       transfer(filePath, FilesExtUploadData.fromFile(source), options);
     } catch (IOException e) {
-      throw new DatabricksException("IO error: " + e.getMessage(), e);
+      throw localReadFailure(e);
     }
   }
 
@@ -274,7 +275,7 @@ public class FilesExt extends FilesAPI {
     try {
       transfer(filePath, FilesExtUploadData.fromChannel(contents), options);
     } catch (IOException e) {
-      throw new DatabricksException("IO error: " + e.getMessage(), e);
+      throw localReadFailure(e);
     }
   }
 
@@ -494,7 +495,7 @@ public class FilesExt extends FilesAPI {
           parallelism,
           tuning.minMultipartSize);
     } catch (IOException e) {
-      throw new DatabricksException("IO error: " + e.getMessage(), e);
+      throw localReadFailure(e);
     }
   }
 
@@ -512,6 +513,14 @@ public class FilesExt extends FilesAPI {
     }
     long fit = FilesExtUploadPlan.MAX_DEFAULT_BYTES_IN_FLIGHT / partSize;
     return (int) Math.max(1, Math.min(FilesExtUploadPlan.DEFAULT_PARALLELISM, fit));
+  }
+
+  /**
+   * A local failure to read the data to upload, as the generated upload reports one, so a caller
+   * catching {@link DatabricksError} sees it through either path.
+   */
+  private static DatabricksError localReadFailure(IOException e) {
+    return new DatabricksError("IO_ERROR", 523, e);
   }
 
   private static void closeQuietly(InputStream contentsOrNull) {

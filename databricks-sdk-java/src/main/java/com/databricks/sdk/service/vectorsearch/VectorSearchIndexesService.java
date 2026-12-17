@@ -4,8 +4,8 @@ package com.databricks.sdk.service.vectorsearch;
 import com.databricks.sdk.support.Generated;
 
 /**
- * **Index**: An efficient representation of your embedding vectors that supports real-time and
- * efficient approximate nearest neighbor (ANN) search queries.
+ * **Index**: An efficient representation of your data that supports real-time vector (approximate
+ * nearest neighbor, ANN), full-text keyword, and hybrid search queries.
  *
  * <p>There are 2 types of AI Search indexes: - **Delta Sync Index**: An index that automatically
  * syncs with a source Delta Table, automatically and incrementally updating the index as the
