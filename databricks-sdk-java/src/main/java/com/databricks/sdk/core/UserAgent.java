@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -409,13 +410,14 @@ public class UserAgent {
     return metaHarnessProvider;
   }
 
+  static Environment envFrom(Map<String, String> allEnv, String path, String osName) {
+    String[] pathParts = path != null ? path.split(File.pathSeparator) : new String[0];
+    return new Environment(allEnv, pathParts, osName);
+  }
+
   private static Environment env() {
     if (env == null) {
-      env =
-          new Environment(
-              System.getenv(),
-              System.getenv("PATH").split(File.pathSeparator),
-              System.getProperty("os.name"));
+      env = envFrom(System.getenv(), System.getenv("PATH"), System.getProperty("os.name"));
     }
     return env;
   }
