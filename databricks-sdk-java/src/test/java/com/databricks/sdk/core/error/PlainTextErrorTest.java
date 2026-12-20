@@ -3,8 +3,11 @@ package com.databricks.sdk.core.error;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.databricks.sdk.core.DatabricksError;
+import com.databricks.sdk.core.error.platform.InvalidParameterValue;
+import com.databricks.sdk.core.error.platform.InvalidState;
 import com.databricks.sdk.core.error.platform.NotFound;
 import com.databricks.sdk.core.error.platform.PermissionDenied;
+import com.databricks.sdk.core.error.platform.ResourceDoesNotExist;
 import com.databricks.sdk.core.error.platform.Unauthenticated;
 import com.databricks.sdk.core.http.Request;
 import com.databricks.sdk.core.http.Response;
@@ -40,6 +43,73 @@ class PlainTextErrorTest {
     DatabricksError error = getError(403, "Forbidden", html);
     assertInstanceOf(PermissionDenied.class, error);
     assertEquals("some error message", error.getMessage());
+  }
+
+  @Test
+  void plainTextErrorCodeAndMessageAreExtracted() {
+    DatabricksError error = getError(403, "Forbidden", "PERMISSION_DENIED: Access is denied");
+    assertInstanceOf(PermissionDenied.class, error);
+    assertEquals("PERMISSION_DENIED", error.getErrorCode());
+    assertEquals("Access is denied", error.getMessage());
+  }
+
+  @Test
+  void plainTextErrorCodeMapsToErrorCodeSpecificException() {
+    DatabricksError error = getError(400, "Bad Request", "INVALID_PARAMETER_VALUE: Invalid size");
+    assertInstanceOf(InvalidParameterValue.class, error);
+    assertEquals("INVALID_PARAMETER_VALUE", error.getErrorCode());
+    assertEquals("Invalid size", error.getMessage());
+  }
+
+  @Test
+  void plainTextInvalidStateMapsToInvalidState() {
+    DatabricksError error =
+        getError(400, "Bad Request", "INVALID_STATE: Cluster is in unexpected state Pending");
+    assertInstanceOf(InvalidState.class, error);
+    assertEquals("INVALID_STATE", error.getErrorCode());
+    assertEquals("Cluster is in unexpected state Pending", error.getMessage());
+  }
+
+  @Test
+  void plainTextErrorCodeIsMatchedByErrorOverrides() {
+    DatabricksError error =
+        getError(400, "Bad Request", "INVALID_PARAMETER_VALUE: Cluster abc does not exist");
+    assertInstanceOf(ResourceDoesNotExist.class, error);
+    assertEquals("Cluster abc does not exist", error.getMessage());
+  }
+
+  @Test
+  void htmlErrorExtractsErrorCodeFromPreContent() {
+    String html =
+        "<html><body><pre>INVALID_PARAMETER_VALUE: Invalid cluster size</pre></body></html>";
+    DatabricksError error = getError(400, "Bad Request", html);
+    assertInstanceOf(InvalidParameterValue.class, error);
+    assertEquals("INVALID_PARAMETER_VALUE", error.getErrorCode());
+    assertEquals("Invalid cluster size", error.getMessage());
+  }
+
+  @Test
+  void plainTextErrorCodeWithTrailingWhitespaceAndDigitsIsExtracted() {
+    DatabricksError error = getError(400, "Bad Request", "  SCIM_400: Invalid request\n");
+    assertEquals("SCIM_400", error.getErrorCode());
+    assertEquals("Invalid request", error.getMessage());
+  }
+
+  @Test
+  void plainTextWithoutErrorCodePrefixIsUnchanged() {
+    DatabricksError error = getError(403, "Forbidden", "Error: Access is denied");
+    assertInstanceOf(PermissionDenied.class, error);
+    assertEquals("", error.getErrorCode());
+    assertEquals("Error: Access is denied", error.getMessage());
+
+    DatabricksError numeric = getError(404, "Not Found", "404: no such endpoint");
+    assertInstanceOf(NotFound.class, numeric);
+    assertEquals("", numeric.getErrorCode());
+    assertEquals("404: no such endpoint", numeric.getMessage());
+
+    DatabricksError noMessage = getError(400, "Bad Request", "INVALID_STATE:");
+    assertEquals("", noMessage.getErrorCode());
+    assertEquals("INVALID_STATE:", noMessage.getMessage());
   }
 
   @Test
