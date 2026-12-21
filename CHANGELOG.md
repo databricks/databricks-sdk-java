@@ -1,5 +1,24 @@
 # Version changelog
 
+## Release v0.196.0 (2026-12-21)
+
+### API Changes
+* Add `com.databricks.sdk.service.knowledge` package.
+* Add `workspaceClient.knowledge()` service.
+* Add `targetQpsIncrease` and `targetQpsRecommendation` fields for `com.databricks.sdk.service.aisearch.EndpointGuidance`.
+* Add `includeWarnings` and `includeTargetQpsRecommendation` fields for `com.databricks.sdk.service.aisearch.GetEndpointRequest`.
+* Add `scanIntegrityProtected`, `scanSuppressedFindingsCount` and `scanVulnerabilityDbUpdateTime` fields for `com.databricks.sdk.service.apps.AppDeployment`.
+* Add `aliases`, `category`, `cvssScore`, `cvssVector`, `fixedVersion`, `installedVersion`, `purl` and `suppressedInSource` fields for `com.databricks.sdk.service.apps.AppDeploymentScanFinding`.
+* Add `servingEndpointIds` field for `com.databricks.sdk.service.dashboards.GetPublishedDashboardTokenInfoRequest`.
+* Add `effectiveEventRecoveryQueue`, `effectiveHealthChecks`, `eventRecoveryQueue` and `healthChecks` fields for `com.databricks.sdk.service.lakewatch.Datasource`.
+* Add `managedClientApplication` field for `com.databricks.sdk.service.settings.CustomerFacingIngressNetworkPolicyPublicRequestOrigin`.
+* Add `USE_PATH` enum value for `com.databricks.sdk.service.catalog.Privilege`.
+* Add `COST_OPTIMIZED` enum value for `com.databricks.sdk.service.jobs.PerformanceTarget`.
+* [Breaking] Change `state` field for `com.databricks.sdk.service.sharing.AssetGlobalDistributionStatus` to type `com.databricks.sdk.service.sharing.AssetGlobalDistributionStatusState`.
+* [Breaking] Change `state` field for `com.databricks.sdk.service.sharing.ProviderShareAssetGlobalDistributionStatus` to type `com.databricks.sdk.service.sharing.AssetGlobalDistributionStatusState`.
+* Change `runAs` field for `com.databricks.sdk.service.zeroops.ZeroOpsAgent` to no longer be required.
+* [Breaking] Change `runAs` field for `com.databricks.sdk.service.zeroops.ZeroOpsAgent` to no longer be required.
+
 ## Release v0.195.0 (2026-12-17)
 
 ### Bug Fixes

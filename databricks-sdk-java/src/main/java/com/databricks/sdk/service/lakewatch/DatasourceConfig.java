@@ -16,7 +16,7 @@ import java.util.Objects;
 public class DatasourceConfig {
   /**
    * Default compute mode applied to datasource ingestion jobs when the individual datasource
-   * doesn't override it. v1 `datasources.defaultComputeMode`.
+   * doesn't override it.
    */
   @JsonProperty("default_compute_mode")
   private DatasourceComputeMode defaultComputeMode;

@@ -84,19 +84,19 @@ public class AutoLoader {
    * URL of a customer-managed Amazon SQS queue that receives file-arrival notifications. Set it to
    * discover new files through the queue. If unset, new files are discovered through the file
    * events of the source's Unity Catalog external location when it has them configured, and by
-   * directory listing otherwise. A datasource that sets `update_mode` can't set this field; one
-   * that reads content appended to files it has already ingested uses directory listing, since
-   * appends raise no file events. Cannot be changed after creation.
+   * directory listing otherwise. Cannot be changed after creation.
    */
   @JsonProperty("queue_url")
   private String queueUrl;
 
   /**
-   * Table that stores the raw data before parsers schematize it. Every Auto Loader datasource
-   * writes its raw rows to this table before any parser reads them. The table must be in the
-   * datasource's catalog and schema; an omitted `catalog_name` or `schema_name` defaults to them.
-   * Cannot be changed after creation. Reads return the value as supplied; the table the data is
-   * written to is reported in `effective_raw_table`.
+   * Table that stores the raw data before parsers schematize it. Lakewatch manages this table. Do
+   * not write to it or alter it. When `status.ingestion_pipeline` is set, this is the pipeline's
+   * streaming table. Every Auto Loader datasource writes its raw rows to this table before any
+   * parser reads them. The table must be in the datasource's catalog and schema; an omitted
+   * `catalog_name` or `schema_name` defaults to them. Cannot be changed after creation. Reads
+   * return the value as supplied; the table the data is written to is reported in
+   * `effective_raw_table`.
    */
   @JsonProperty("raw_table")
   private TableName rawTable;

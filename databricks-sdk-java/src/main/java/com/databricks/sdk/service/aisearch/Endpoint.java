@@ -55,8 +55,9 @@ public class Endpoint {
   private EndpointType endpointType;
 
   /**
-   * Guidance for this endpoint: the guidance types that can apply to it and when Target QPS was
-   * last changed. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
+   * Guidance for this endpoint: the guidance types that can apply to it, when Target QPS was last
+   * changed and, when the `GetEndpoint` request sets `include_target_qps_recommendation`, Target
+   * QPS recommendations. Returned by `GetEndpoint` and `UpdateEndpoint` when endpoint guidance is
    * available in the workspace; unset otherwise.
    */
   @JsonProperty("guidance")
@@ -119,8 +120,8 @@ public class Endpoint {
 
   /**
    * Advisory warnings about the endpoint's indexes that can limit its query throughput, covering
-   * only the indexes the caller can access. Returned only by `GetEndpoint`, and only for a Standard
-   * endpoint with a Target QPS set. Can be empty.
+   * only the indexes the caller can access. Returned only by `GetEndpoint` when the request sets
+   * `include_warnings`, and only for a Standard endpoint with a Target QPS set. Can be empty.
    */
   @JsonProperty("warnings")
   private Collection<EndpointWarning> warnings;

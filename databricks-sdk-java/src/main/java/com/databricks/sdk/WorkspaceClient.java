@@ -167,6 +167,8 @@ import com.databricks.sdk.service.jobs.JobsAPI;
 import com.databricks.sdk.service.jobs.JobsService;
 import com.databricks.sdk.service.jobs.PolicyComplianceForJobsAPI;
 import com.databricks.sdk.service.jobs.PolicyComplianceForJobsService;
+import com.databricks.sdk.service.knowledge.KnowledgeAPI;
+import com.databricks.sdk.service.knowledge.KnowledgeService;
 import com.databricks.sdk.service.knowledgeassistants.KnowledgeAssistantsAPI;
 import com.databricks.sdk.service.knowledgeassistants.KnowledgeAssistantsService;
 import com.databricks.sdk.service.lakewatch.LakewatchAPI;
@@ -375,6 +377,7 @@ public class WorkspaceClient {
   private InstanceProfilesAPI instanceProfilesAPI;
   private IpAccessListsAPI ipAccessListsAPI;
   private JobsAPI jobsAPI;
+  private KnowledgeAPI knowledgeAPI;
   private KnowledgeAssistantsAPI knowledgeAssistantsAPI;
   private LakeviewAPI lakeviewAPI;
   private LakeviewEmbeddedAPI lakeviewEmbeddedAPI;
@@ -531,6 +534,7 @@ public class WorkspaceClient {
     instanceProfilesAPI = new InstanceProfilesAPI(apiClient);
     ipAccessListsAPI = new IpAccessListsAPI(apiClient);
     jobsAPI = new JobsAPI(apiClient);
+    knowledgeAPI = new KnowledgeAPI(apiClient);
     knowledgeAssistantsAPI = new KnowledgeAssistantsAPI(apiClient);
     lakeviewAPI = new LakeviewAPI(apiClient);
     lakeviewEmbeddedAPI = new LakeviewEmbeddedAPI(apiClient);
@@ -1328,6 +1332,15 @@ public class WorkspaceClient {
    */
   public JobsAPI jobs() {
     return jobsAPI;
+  }
+
+  /**
+   * Create and manage knowledge pages — business terms and concepts organized by domain and linked
+   * to tables, dashboards, notebooks, and other assets so users can discover trusted, governed
+   * definitions.
+   */
+  public KnowledgeAPI knowledge() {
+    return knowledgeAPI;
   }
 
   /** Manage legacy Knowledge Assistants and related resources. */
@@ -3148,6 +3161,17 @@ public class WorkspaceClient {
   /** Replace the default JobsAPI with a custom implementation. */
   public WorkspaceClient withJobsAPI(JobsAPI jobs) {
     this.jobsAPI = jobs;
+    return this;
+  }
+
+  /** Replace the default KnowledgeService with a custom implementation. */
+  public WorkspaceClient withKnowledgeImpl(KnowledgeService knowledge) {
+    return this.withKnowledgeAPI(new KnowledgeAPI(knowledge));
+  }
+
+  /** Replace the default KnowledgeAPI with a custom implementation. */
+  public WorkspaceClient withKnowledgeAPI(KnowledgeAPI knowledge) {
+    this.knowledgeAPI = knowledge;
     return this;
   }
 

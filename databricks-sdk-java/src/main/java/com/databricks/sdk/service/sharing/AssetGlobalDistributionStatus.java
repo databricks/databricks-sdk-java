@@ -37,7 +37,7 @@ public class AssetGlobalDistributionStatus {
 
   /** Where the asset stands in Global Distribution for the region. */
   @JsonProperty("state")
-  private AssetGlobalDistributionState state;
+  private AssetGlobalDistributionStatusState state;
 
   public AssetGlobalDistributionStatus setDataObjectType(
       SharedDataObjectDataObjectType dataObjectType) {
@@ -76,12 +76,12 @@ public class AssetGlobalDistributionStatus {
     return sharedAs;
   }
 
-  public AssetGlobalDistributionStatus setState(AssetGlobalDistributionState state) {
+  public AssetGlobalDistributionStatus setState(AssetGlobalDistributionStatusState state) {
     this.state = state;
     return this;
   }
 
-  public AssetGlobalDistributionState getState() {
+  public AssetGlobalDistributionStatusState getState() {
     return state;
   }
 

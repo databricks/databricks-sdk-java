@@ -55,7 +55,7 @@ public class WorkspaceAssignmentDetail {
   @JsonProperty("principal_id")
   private Long principalId;
 
-  /** */
+  /** Whether the principal is a user, service principal, or group. */
   @JsonProperty("principal_type")
   private PrincipalType principalType;
 

@@ -29,7 +29,7 @@ public class ProviderShareAssetGlobalDistributionStatus {
 
   /** Where the asset stands in Global Distribution for the caller's region. */
   @JsonProperty("state")
-  private AssetGlobalDistributionState state;
+  private AssetGlobalDistributionStatusState state;
 
   public ProviderShareAssetGlobalDistributionStatus setDataObjectType(
       SharedDataObjectDataObjectType dataObjectType) {
@@ -60,12 +60,13 @@ public class ProviderShareAssetGlobalDistributionStatus {
     return sharedAs;
   }
 
-  public ProviderShareAssetGlobalDistributionStatus setState(AssetGlobalDistributionState state) {
+  public ProviderShareAssetGlobalDistributionStatus setState(
+      AssetGlobalDistributionStatusState state) {
     this.state = state;
     return this;
   }
 
-  public AssetGlobalDistributionState getState() {
+  public AssetGlobalDistributionStatusState getState() {
     return state;
   }
 

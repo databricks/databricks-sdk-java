@@ -43,8 +43,15 @@ public class Schedule {
   private Boolean enabled;
 
   /**
-   * Run when new files arrive at the datasource's location. Only datasource schedules accept this
-   * timing.
+   * Run when new files arrive at the datasource's location. Only Auto Loader datasource schedules
+   * accept this timing. The source must be a Unity Catalog volume or external location. The request
+   * is rejected when Lakewatch finds file events unavailable on that external location. A
+   * successful request doesn't prove that file events are delivered. It cannot be combined with
+   * `autoloader.queue_url` or `autoloader.aws_secret_scope`. If file events stop working later, the
+   * Jobs file arrival trigger lists the folder to decide when to start a run, and Lakewatch raises
+   * an alert on the datasource. Exceeding the folder's listing limit fails the check, so no run
+   * starts until a check succeeds. Auto Loader keeps discovering files as it did when the
+   * datasource was saved, so a run that reads file events can fail until they work again.
    */
   @JsonProperty("file_arrival")
   private FileArrivalSchedule fileArrival;

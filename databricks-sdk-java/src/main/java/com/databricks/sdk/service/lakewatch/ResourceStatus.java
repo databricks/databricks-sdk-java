@@ -11,18 +11,14 @@ import java.util.Objects;
 /**
  * Read-only runtime status of one job or pipeline backing a resource.
  *
- * <p>Shared across resources: a Rule's single job, a Datasource's main / health /
- * historical-ingestion jobs, and a Datasource's ingestion pipeline (the `pipeline_id` field is set
- * only for the pipeline). For a datasource's historical ingestion, the shard count is simply the
- * number of `historical_job_statuses` entries — there is no separate count field.
+ * <p>Shared across resources: a Rule's job or pipeline, a Datasource's ingestion job, health-check
+ * job or ingestion pipeline, and a data model's pipeline and the job that runs it.
  *
- * <p>Two orthogonal axes are modeled separately (v1 conflated them into a single `jobStatus` enum):
- * `lifecycle` (is it configured / does it still exist) and `run_state` (what the most recent or
- * in-flight run did).
+ * <p>Two orthogonal axes are modeled separately: `lifecycle_state` (is it configured / does it
+ * still exist) and `run_state` (what the most recent or in-flight run did).
  *
- * <p>Every field that holds a `ResourceStatus` is OUTPUT_ONLY at its use site (Datasource
- * ingest/health/historical/pipeline statuses, Rule status), so the inner fields don't repeat the
- * annotation.
+ * <p>Every field that holds a `ResourceStatus` is OUTPUT_ONLY at its use site (Datasource, Rule and
+ * data model statuses), so the inner fields don't repeat the annotation.
  */
 @Generated
 public class ResourceStatus {
@@ -30,7 +26,10 @@ public class ResourceStatus {
   @JsonProperty("create_time")
   private Timestamp createTime;
 
-  /** Databricks Jobs API job ID. Unset for a pure ingestion pipeline. */
+  /**
+   * ID of the Databricks Job behind this status. When `pipeline_id` is also set, this is the Job
+   * that starts the pipeline.
+   */
   @JsonProperty("job_id")
   private String jobId;
 
@@ -61,10 +60,7 @@ public class ResourceStatus {
   @JsonProperty("lifecycle_state")
   private ResourceStatusLifecycle lifecycleState;
 
-  /**
-   * DLT ingestion-pipeline ID. Set only when this status represents the datasource's ingestion
-   * pipeline (unset for job statuses).
-   */
+  /** ID of the pipeline behind this status. Unset when only a Job backs it. */
   @JsonProperty("pipeline_id")
   private String pipelineId;
 

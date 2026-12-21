@@ -5,6 +5,7 @@ package com.databricks.sdk.service.apps;
 import com.databricks.sdk.support.Generated;
 import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.protobuf.Timestamp;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -70,6 +71,13 @@ public class AppDeployment {
   private AppDeploymentMode mode;
 
   /**
+   * Whether the scan ran where app code could not tamper with its results: false when the scan ran
+   * in the app's own environment (a classic app's pod), true in the secure sandbox.
+   */
+  @JsonProperty("scan_integrity_protected")
+  private Boolean scanIntegrityProtected;
+
+  /**
    * Whether `scan_omitted_findings_count` is a lower bound rather than an exact count, because the
    * scanner itself stopped counting.
    */
@@ -90,6 +98,21 @@ public class AppDeployment {
    */
   @JsonProperty("scan_status")
   private AppDeploymentScanStatus scanStatus;
+
+  /**
+   * The total number of findings the scan found suppressed inline in the app's source code, counted
+   * before the per-deployment findings cap. It can exceed the number of listed findings with
+   * `suppressed_in_source` set. Unset when suppressed findings aren't reported for the workspace.
+   */
+  @JsonProperty("scan_suppressed_findings_count")
+  private Long scanSuppressedFindingsCount;
+
+  /**
+   * When the vulnerability database the dependency scan used was built. Unset when the scan did not
+   * use one.
+   */
+  @JsonProperty("scan_vulnerability_db_update_time")
+  private Timestamp scanVulnerabilityDbUpdateTime;
 
   /**
    * The workspace file system path of the source code used to create the app deployment. This is
@@ -191,6 +214,15 @@ public class AppDeployment {
     return mode;
   }
 
+  public AppDeployment setScanIntegrityProtected(Boolean scanIntegrityProtected) {
+    this.scanIntegrityProtected = scanIntegrityProtected;
+    return this;
+  }
+
+  public Boolean getScanIntegrityProtected() {
+    return scanIntegrityProtected;
+  }
+
   public AppDeployment setScanOmittedCountIsLowerBound(Boolean scanOmittedCountIsLowerBound) {
     this.scanOmittedCountIsLowerBound = scanOmittedCountIsLowerBound;
     return this;
@@ -216,6 +248,24 @@ public class AppDeployment {
 
   public AppDeploymentScanStatus getScanStatus() {
     return scanStatus;
+  }
+
+  public AppDeployment setScanSuppressedFindingsCount(Long scanSuppressedFindingsCount) {
+    this.scanSuppressedFindingsCount = scanSuppressedFindingsCount;
+    return this;
+  }
+
+  public Long getScanSuppressedFindingsCount() {
+    return scanSuppressedFindingsCount;
+  }
+
+  public AppDeployment setScanVulnerabilityDbUpdateTime(Timestamp scanVulnerabilityDbUpdateTime) {
+    this.scanVulnerabilityDbUpdateTime = scanVulnerabilityDbUpdateTime;
+    return this;
+  }
+
+  public Timestamp getScanVulnerabilityDbUpdateTime() {
+    return scanVulnerabilityDbUpdateTime;
   }
 
   public AppDeployment setSourceCodePath(String sourceCodePath) {
@@ -259,9 +309,12 @@ public class AppDeployment {
         && Objects.equals(gitSource, that.gitSource)
         && Objects.equals(healthCheck, that.healthCheck)
         && Objects.equals(mode, that.mode)
+        && Objects.equals(scanIntegrityProtected, that.scanIntegrityProtected)
         && Objects.equals(scanOmittedCountIsLowerBound, that.scanOmittedCountIsLowerBound)
         && Objects.equals(scanOmittedFindingsCount, that.scanOmittedFindingsCount)
         && Objects.equals(scanStatus, that.scanStatus)
+        && Objects.equals(scanSuppressedFindingsCount, that.scanSuppressedFindingsCount)
+        && Objects.equals(scanVulnerabilityDbUpdateTime, that.scanVulnerabilityDbUpdateTime)
         && Objects.equals(sourceCodePath, that.sourceCodePath)
         && Objects.equals(status, that.status)
         && Objects.equals(updateTime, that.updateTime);
@@ -279,9 +332,12 @@ public class AppDeployment {
         gitSource,
         healthCheck,
         mode,
+        scanIntegrityProtected,
         scanOmittedCountIsLowerBound,
         scanOmittedFindingsCount,
         scanStatus,
+        scanSuppressedFindingsCount,
+        scanVulnerabilityDbUpdateTime,
         sourceCodePath,
         status,
         updateTime);
@@ -299,9 +355,12 @@ public class AppDeployment {
         .add("gitSource", gitSource)
         .add("healthCheck", healthCheck)
         .add("mode", mode)
+        .add("scanIntegrityProtected", scanIntegrityProtected)
         .add("scanOmittedCountIsLowerBound", scanOmittedCountIsLowerBound)
         .add("scanOmittedFindingsCount", scanOmittedFindingsCount)
         .add("scanStatus", scanStatus)
+        .add("scanSuppressedFindingsCount", scanSuppressedFindingsCount)
+        .add("scanVulnerabilityDbUpdateTime", scanVulnerabilityDbUpdateTime)
         .add("sourceCodePath", sourceCodePath)
         .add("status", status)
         .add("updateTime", updateTime)

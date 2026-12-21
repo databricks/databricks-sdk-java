@@ -136,7 +136,10 @@ public class RepairRun {
   @JsonProperty("rerun_tasks")
   private Collection<String> rerunTasks;
 
-  /** The job run ID of the run to repair. The run must not be in progress. */
+  /**
+   * The job run ID of the run to repair. The run must be running or terminated; on a running run,
+   * only finished tasks can be repaired.
+   */
   @JsonProperty("run_id")
   private Long runId;
 

@@ -21,6 +21,21 @@ public class EndpointGuidance {
   private Collection<GuidanceType> applicableTypes;
 
   /**
+   * A higher or starting Target QPS for the endpoint's recent query traffic. Set only when the
+   * request sets `include_target_qps_recommendation`; best effort, so it can be unset even then.
+   */
+  @JsonProperty("target_qps_increase")
+  private TargetQpsIncreaseRecommendation targetQpsIncrease;
+
+  /**
+   * A lower Target QPS that would still serve the endpoint's recent peak query traffic. Set only
+   * when the request sets `include_target_qps_recommendation`; best effort, so it can be unset even
+   * then.
+   */
+  @JsonProperty("target_qps_recommendation")
+  private TargetQpsRecommendation targetQpsRecommendation;
+
+  /**
    * When Target QPS was last changed. Unset when it has never been changed or the time is not
    * available.
    */
@@ -34,6 +49,25 @@ public class EndpointGuidance {
 
   public Collection<GuidanceType> getApplicableTypes() {
     return applicableTypes;
+  }
+
+  public EndpointGuidance setTargetQpsIncrease(TargetQpsIncreaseRecommendation targetQpsIncrease) {
+    this.targetQpsIncrease = targetQpsIncrease;
+    return this;
+  }
+
+  public TargetQpsIncreaseRecommendation getTargetQpsIncrease() {
+    return targetQpsIncrease;
+  }
+
+  public EndpointGuidance setTargetQpsRecommendation(
+      TargetQpsRecommendation targetQpsRecommendation) {
+    this.targetQpsRecommendation = targetQpsRecommendation;
+    return this;
+  }
+
+  public TargetQpsRecommendation getTargetQpsRecommendation() {
+    return targetQpsRecommendation;
   }
 
   public EndpointGuidance setTargetQpsUpdateTime(Timestamp targetQpsUpdateTime) {
@@ -51,18 +85,23 @@ public class EndpointGuidance {
     if (o == null || getClass() != o.getClass()) return false;
     EndpointGuidance that = (EndpointGuidance) o;
     return Objects.equals(applicableTypes, that.applicableTypes)
+        && Objects.equals(targetQpsIncrease, that.targetQpsIncrease)
+        && Objects.equals(targetQpsRecommendation, that.targetQpsRecommendation)
         && Objects.equals(targetQpsUpdateTime, that.targetQpsUpdateTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicableTypes, targetQpsUpdateTime);
+    return Objects.hash(
+        applicableTypes, targetQpsIncrease, targetQpsRecommendation, targetQpsUpdateTime);
   }
 
   @Override
   public String toString() {
     return new ToStringer(EndpointGuidance.class)
         .add("applicableTypes", applicableTypes)
+        .add("targetQpsIncrease", targetQpsIncrease)
+        .add("targetQpsRecommendation", targetQpsRecommendation)
         .add("targetQpsUpdateTime", targetQpsUpdateTime)
         .toString();
   }

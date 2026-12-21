@@ -43,7 +43,7 @@ public class MetricsEndpointRequest {
 
   /**
    * Maximum number of series to return in one page. Must not be negative. Defaults to 100; values
-   * above 1000 are reduced to 1000.
+   * above 10000 are reduced to 10000.
    */
   @JsonProperty("page_size")
   private Long pageSize;
