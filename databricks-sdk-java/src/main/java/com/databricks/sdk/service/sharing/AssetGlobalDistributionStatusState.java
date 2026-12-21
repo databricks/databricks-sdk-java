@@ -6,7 +6,8 @@ import com.databricks.sdk.support.Generated;
 
 /** Where a shared asset stands in Global Distribution for a region. */
 @Generated
-public enum AssetGlobalDistributionState {
+public enum AssetGlobalDistributionStatusState {
   NOTHING_TO_REPLICATE,
+  PENDING,
   REPLICATED,
 }

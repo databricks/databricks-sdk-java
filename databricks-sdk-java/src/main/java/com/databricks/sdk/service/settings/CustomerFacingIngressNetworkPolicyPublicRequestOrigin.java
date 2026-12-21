@@ -21,6 +21,16 @@ public class CustomerFacingIngressNetworkPolicyPublicRequestOrigin {
   @JsonProperty("included_ip_ranges")
   private CustomerFacingIngressNetworkPolicyIpRanges includedIpRanges;
 
+  /**
+   * A Databricks-managed partner platform (e.g., Slack, Power BI), identified by name. OAuth-based
+   * partners (e.g., Slack, Microsoft Teams) are matched by their OAuth application and are
+   * supported in workspace-attached policies only. IP-based partners are matched by their published
+   * ranges and are supported in both workspace-attached policies and the account-policy. Supported
+   * in allow rules only.
+   */
+  @JsonProperty("managed_client_application")
+  private CustomerFacingIngressNetworkPolicyManagedClientApplication managedClientApplication;
+
   public CustomerFacingIngressNetworkPolicyPublicRequestOrigin setAllIpRanges(Boolean allIpRanges) {
     this.allIpRanges = allIpRanges;
     return this;
@@ -50,6 +60,16 @@ public class CustomerFacingIngressNetworkPolicyPublicRequestOrigin {
     return includedIpRanges;
   }
 
+  public CustomerFacingIngressNetworkPolicyPublicRequestOrigin setManagedClientApplication(
+      CustomerFacingIngressNetworkPolicyManagedClientApplication managedClientApplication) {
+    this.managedClientApplication = managedClientApplication;
+    return this;
+  }
+
+  public CustomerFacingIngressNetworkPolicyManagedClientApplication getManagedClientApplication() {
+    return managedClientApplication;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
@@ -58,12 +78,13 @@ public class CustomerFacingIngressNetworkPolicyPublicRequestOrigin {
         (CustomerFacingIngressNetworkPolicyPublicRequestOrigin) o;
     return Objects.equals(allIpRanges, that.allIpRanges)
         && Objects.equals(excludedIpRanges, that.excludedIpRanges)
-        && Objects.equals(includedIpRanges, that.includedIpRanges);
+        && Objects.equals(includedIpRanges, that.includedIpRanges)
+        && Objects.equals(managedClientApplication, that.managedClientApplication);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allIpRanges, excludedIpRanges, includedIpRanges);
+    return Objects.hash(allIpRanges, excludedIpRanges, includedIpRanges, managedClientApplication);
   }
 
   @Override
@@ -72,6 +93,7 @@ public class CustomerFacingIngressNetworkPolicyPublicRequestOrigin {
         .add("allIpRanges", allIpRanges)
         .add("excludedIpRanges", excludedIpRanges)
         .add("includedIpRanges", includedIpRanges)
+        .add("managedClientApplication", managedClientApplication)
         .toString();
   }
 }

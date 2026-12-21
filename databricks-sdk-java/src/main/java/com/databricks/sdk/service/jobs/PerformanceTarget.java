@@ -11,6 +11,7 @@ import com.databricks.sdk.support.Generated;
  */
 @Generated
 public enum PerformanceTarget {
+  COST_OPTIMIZED,
   PERFORMANCE_OPTIMIZED,
   STANDARD,
 }

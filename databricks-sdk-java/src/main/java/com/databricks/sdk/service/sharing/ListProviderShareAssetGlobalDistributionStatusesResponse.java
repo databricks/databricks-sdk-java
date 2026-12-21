@@ -12,10 +12,10 @@ import java.util.Objects;
 @Generated
 public class ListProviderShareAssetGlobalDistributionStatusesResponse {
   /**
-   * One status per table or view in the share that has been copied to the caller's region or has
-   * nothing to copy, ordered by shared_as then data_object_type. Assets not yet copied are omitted,
-   * so a page may be short or empty even with a token. Empty when the share isn't globally
-   * distributed to the region.
+   * One status per table or view in the share that has been copied to the caller's region, has
+   * nothing to copy, or is a table whose first copy is pending, ordered by shared_as then
+   * data_object_type. Other assets are omitted, so a page may be short or empty even with a token.
+   * Empty when the share isn't globally distributed to the region.
    */
   @JsonProperty("asset_global_distribution_statuses")
   private Collection<ProviderShareAssetGlobalDistributionStatus> assetGlobalDistributionStatuses;

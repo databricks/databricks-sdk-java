@@ -95,6 +95,22 @@ public class Datasource {
   private String effectiveDatasourceName;
 
   /**
+   * Whether event recovery is in effect, and the table that retains the records the datasource
+   * cannot parse or match.
+   */
+  @JsonProperty("effective_event_recovery_queue")
+  private EffectiveEventRecoveryQueue effectiveEventRecoveryQueue;
+
+  /**
+   * The health check settings in effect for the datasource: the settings in `health_checks`, with
+   * the default filled in for each value left unset. Returned only while the no-data check is
+   * available in the workspace, and omitted otherwise. A check that is off is still returned, with
+   * `enabled` false.
+   */
+  @JsonProperty("effective_health_checks")
+  private DatasourceEffectiveHealthChecks effectiveHealthChecks;
+
+  /**
    * The identity the datasource runs as: the resolved `run_as_principal`, or the requester's
    * identity if `run_as_principal` was omitted on create or cleared on update. Given as a user
    * email or service principal application ID, or as the numeric principal ID if the identity can
@@ -120,9 +136,27 @@ public class Datasource {
   @JsonProperty("etag")
   private String etag;
 
+  /**
+   * Event recovery settings, returned exactly as supplied, including an omitted or empty stanza.
+   * The settings in effect are reported in `effective_event_recovery_queue`.
+   */
+  @JsonProperty("event_recovery_queue")
+  private EventRecoveryQueue eventRecoveryQueue;
+
   /** */
   @JsonProperty("existing_table")
   private ExistingTable existingTable;
+
+  /**
+   * Health check settings for the datasource, returned exactly as supplied. Only `no_data_check` is
+   * available. A value left unset keeps its default, and `effective_health_checks` reports the
+   * settings in effect. A request that changes `no_data_check` while the no-data check is not
+   * available in the workspace is rejected. When the datasource is managed by Terraform, an apply
+   * whose configuration has no `health_checks` block resets the no-data check to its defaults,
+   * replacing settings made in the UI.
+   */
+  @JsonProperty("health_checks")
+  private DatasourceHealth healthChecks;
 
   /**
    * Resource name of the datasource, in the format `datasources/{datasource_id}`. Unlike the
@@ -316,6 +350,26 @@ public class Datasource {
     return effectiveDatasourceName;
   }
 
+  public Datasource setEffectiveEventRecoveryQueue(
+      EffectiveEventRecoveryQueue effectiveEventRecoveryQueue) {
+    this.effectiveEventRecoveryQueue = effectiveEventRecoveryQueue;
+    return this;
+  }
+
+  public EffectiveEventRecoveryQueue getEffectiveEventRecoveryQueue() {
+    return effectiveEventRecoveryQueue;
+  }
+
+  public Datasource setEffectiveHealthChecks(
+      DatasourceEffectiveHealthChecks effectiveHealthChecks) {
+    this.effectiveHealthChecks = effectiveHealthChecks;
+    return this;
+  }
+
+  public DatasourceEffectiveHealthChecks getEffectiveHealthChecks() {
+    return effectiveHealthChecks;
+  }
+
   public Datasource setEffectiveRunAsPrincipal(String effectiveRunAsPrincipal) {
     this.effectiveRunAsPrincipal = effectiveRunAsPrincipal;
     return this;
@@ -343,6 +397,15 @@ public class Datasource {
     return etag;
   }
 
+  public Datasource setEventRecoveryQueue(EventRecoveryQueue eventRecoveryQueue) {
+    this.eventRecoveryQueue = eventRecoveryQueue;
+    return this;
+  }
+
+  public EventRecoveryQueue getEventRecoveryQueue() {
+    return eventRecoveryQueue;
+  }
+
   public Datasource setExistingTable(ExistingTable existingTable) {
     this.existingTable = existingTable;
     return this;
@@ -350,6 +413,15 @@ public class Datasource {
 
   public ExistingTable getExistingTable() {
     return existingTable;
+  }
+
+  public Datasource setHealthChecks(DatasourceHealth healthChecks) {
+    this.healthChecks = healthChecks;
+    return this;
+  }
+
+  public DatasourceHealth getHealthChecks() {
+    return healthChecks;
   }
 
   public Datasource setName(String name) {
@@ -477,10 +549,14 @@ public class Datasource {
         && Objects.equals(description, that.description)
         && Objects.equals(effectiveCatalogName, that.effectiveCatalogName)
         && Objects.equals(effectiveDatasourceName, that.effectiveDatasourceName)
+        && Objects.equals(effectiveEventRecoveryQueue, that.effectiveEventRecoveryQueue)
+        && Objects.equals(effectiveHealthChecks, that.effectiveHealthChecks)
         && Objects.equals(effectiveRunAsPrincipal, that.effectiveRunAsPrincipal)
         && Objects.equals(effectiveSchemaName, that.effectiveSchemaName)
         && Objects.equals(etag, that.etag)
+        && Objects.equals(eventRecoveryQueue, that.eventRecoveryQueue)
         && Objects.equals(existingTable, that.existingTable)
+        && Objects.equals(healthChecks, that.healthChecks)
         && Objects.equals(name, that.name)
         && Objects.equals(owner, that.owner)
         && Objects.equals(parsers, that.parsers)
@@ -510,10 +586,14 @@ public class Datasource {
         description,
         effectiveCatalogName,
         effectiveDatasourceName,
+        effectiveEventRecoveryQueue,
+        effectiveHealthChecks,
         effectiveRunAsPrincipal,
         effectiveSchemaName,
         etag,
+        eventRecoveryQueue,
         existingTable,
+        healthChecks,
         name,
         owner,
         parsers,
@@ -543,10 +623,14 @@ public class Datasource {
         .add("description", description)
         .add("effectiveCatalogName", effectiveCatalogName)
         .add("effectiveDatasourceName", effectiveDatasourceName)
+        .add("effectiveEventRecoveryQueue", effectiveEventRecoveryQueue)
+        .add("effectiveHealthChecks", effectiveHealthChecks)
         .add("effectiveRunAsPrincipal", effectiveRunAsPrincipal)
         .add("effectiveSchemaName", effectiveSchemaName)
         .add("etag", etag)
+        .add("eventRecoveryQueue", eventRecoveryQueue)
         .add("existingTable", existingTable)
+        .add("healthChecks", healthChecks)
         .add("name", name)
         .add("owner", owner)
         .add("parsers", parsers)

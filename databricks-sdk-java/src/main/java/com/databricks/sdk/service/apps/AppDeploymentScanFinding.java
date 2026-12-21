@@ -5,6 +5,7 @@ package com.databricks.sdk.service.apps;
 import com.databricks.sdk.support.Generated;
 import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Collection;
 import java.util.Objects;
 
 /**
@@ -14,6 +15,28 @@ import java.util.Objects;
  */
 @Generated
 public class AppDeploymentScanFinding {
+  /**
+   * Other IDs of the same vulnerability (for example, the GHSA for a CVE). Set only for dependency
+   * findings.
+   */
+  @JsonProperty("aliases")
+  private Collection<String> aliases;
+
+  /** The category of the finding. Unset when the category is not recognized. */
+  @JsonProperty("category")
+  private ScanFindingCategory category;
+
+  /** The CVSS base score, from 0 to 10. Set only for dependency findings with a known score. */
+  @JsonProperty("cvss_score")
+  private Double cvssScore;
+
+  /**
+   * The CVSS base vector the score was computed from, for example
+   * `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. Set only for dependency findings.
+   */
+  @JsonProperty("cvss_vector")
+  private String cvssVector;
+
   /** The app-relative path of the file the finding was reported in. */
   @JsonProperty("file_path")
   private String filePath;
@@ -25,6 +48,17 @@ public class AppDeploymentScanFinding {
    */
   @JsonProperty("finding_id")
   private String findingId;
+
+  /**
+   * The first version that fixes the vulnerability, when one is known. Set only for dependency
+   * findings.
+   */
+  @JsonProperty("fixed_version")
+  private String fixedVersion;
+
+  /** The version of the package the app locks. Set only for dependency findings. */
+  @JsonProperty("installed_version")
+  private String installedVersion;
 
   /** The line number the finding was reported at. */
   @JsonProperty("line")
@@ -40,6 +74,10 @@ public class AppDeploymentScanFinding {
    */
   @JsonProperty("name")
   private String name;
+
+  /** The package URL of the vulnerable package. Set only for dependency findings. */
+  @JsonProperty("purl")
+  private String purl;
 
   /** The scanner rule that produced the finding. */
   @JsonProperty("rule_id")
@@ -66,6 +104,51 @@ public class AppDeploymentScanFinding {
   @JsonProperty("status")
   private ScanFindingStatus status;
 
+  /**
+   * Whether the app's source code suppresses this finding inline, for example with a `# noscan` or
+   * `# nosemgrep` comment. When suppressed findings are reported for the workspace, they're listed
+   * with this set so that the suppression is visible, and their `status` can still be updated like
+   * any other finding. Otherwise they aren't listed.
+   */
+  @JsonProperty("suppressed_in_source")
+  private Boolean suppressedInSource;
+
+  public AppDeploymentScanFinding setAliases(Collection<String> aliases) {
+    this.aliases = aliases;
+    return this;
+  }
+
+  public Collection<String> getAliases() {
+    return aliases;
+  }
+
+  public AppDeploymentScanFinding setCategory(ScanFindingCategory category) {
+    this.category = category;
+    return this;
+  }
+
+  public ScanFindingCategory getCategory() {
+    return category;
+  }
+
+  public AppDeploymentScanFinding setCvssScore(Double cvssScore) {
+    this.cvssScore = cvssScore;
+    return this;
+  }
+
+  public Double getCvssScore() {
+    return cvssScore;
+  }
+
+  public AppDeploymentScanFinding setCvssVector(String cvssVector) {
+    this.cvssVector = cvssVector;
+    return this;
+  }
+
+  public String getCvssVector() {
+    return cvssVector;
+  }
+
   public AppDeploymentScanFinding setFilePath(String filePath) {
     this.filePath = filePath;
     return this;
@@ -82,6 +165,24 @@ public class AppDeploymentScanFinding {
 
   public String getFindingId() {
     return findingId;
+  }
+
+  public AppDeploymentScanFinding setFixedVersion(String fixedVersion) {
+    this.fixedVersion = fixedVersion;
+    return this;
+  }
+
+  public String getFixedVersion() {
+    return fixedVersion;
+  }
+
+  public AppDeploymentScanFinding setInstalledVersion(String installedVersion) {
+    this.installedVersion = installedVersion;
+    return this;
+  }
+
+  public String getInstalledVersion() {
+    return installedVersion;
   }
 
   public AppDeploymentScanFinding setLine(Long line) {
@@ -109,6 +210,15 @@ public class AppDeploymentScanFinding {
 
   public String getName() {
     return name;
+  }
+
+  public AppDeploymentScanFinding setPurl(String purl) {
+    this.purl = purl;
+    return this;
+  }
+
+  public String getPurl() {
+    return purl;
   }
 
   public AppDeploymentScanFinding setRuleId(String ruleId) {
@@ -147,40 +257,81 @@ public class AppDeploymentScanFinding {
     return status;
   }
 
+  public AppDeploymentScanFinding setSuppressedInSource(Boolean suppressedInSource) {
+    this.suppressedInSource = suppressedInSource;
+    return this;
+  }
+
+  public Boolean getSuppressedInSource() {
+    return suppressedInSource;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
     AppDeploymentScanFinding that = (AppDeploymentScanFinding) o;
-    return Objects.equals(filePath, that.filePath)
+    return Objects.equals(aliases, that.aliases)
+        && Objects.equals(category, that.category)
+        && Objects.equals(cvssScore, that.cvssScore)
+        && Objects.equals(cvssVector, that.cvssVector)
+        && Objects.equals(filePath, that.filePath)
         && Objects.equals(findingId, that.findingId)
+        && Objects.equals(fixedVersion, that.fixedVersion)
+        && Objects.equals(installedVersion, that.installedVersion)
         && Objects.equals(line, that.line)
         && Objects.equals(message, that.message)
         && Objects.equals(name, that.name)
+        && Objects.equals(purl, that.purl)
         && Objects.equals(ruleId, that.ruleId)
         && Objects.equals(scannerType, that.scannerType)
         && Objects.equals(severity, that.severity)
-        && Objects.equals(status, that.status);
+        && Objects.equals(status, that.status)
+        && Objects.equals(suppressedInSource, that.suppressedInSource);
   }
 
   @Override
   public int hashCode() {
     return Objects.hash(
-        filePath, findingId, line, message, name, ruleId, scannerType, severity, status);
+        aliases,
+        category,
+        cvssScore,
+        cvssVector,
+        filePath,
+        findingId,
+        fixedVersion,
+        installedVersion,
+        line,
+        message,
+        name,
+        purl,
+        ruleId,
+        scannerType,
+        severity,
+        status,
+        suppressedInSource);
   }
 
   @Override
   public String toString() {
     return new ToStringer(AppDeploymentScanFinding.class)
+        .add("aliases", aliases)
+        .add("category", category)
+        .add("cvssScore", cvssScore)
+        .add("cvssVector", cvssVector)
         .add("filePath", filePath)
         .add("findingId", findingId)
+        .add("fixedVersion", fixedVersion)
+        .add("installedVersion", installedVersion)
         .add("line", line)
         .add("message", message)
         .add("name", name)
+        .add("purl", purl)
         .add("ruleId", ruleId)
         .add("scannerType", scannerType)
         .add("severity", severity)
         .add("status", status)
+        .add("suppressedInSource", suppressedInSource)
         .toString();
   }
 }

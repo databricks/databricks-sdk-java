@@ -11,7 +11,7 @@ import java.util.Objects;
 /** The details of a principal's access to a workspace. */
 @Generated
 public class WorkspaceAccessDetail {
-  /** */
+  /** Whether access is direct or inherited through a group. */
   @JsonProperty("access_type")
   private WorkspaceAccessDetailAccessType accessType;
 
@@ -36,7 +36,7 @@ public class WorkspaceAccessDetail {
   @JsonProperty("principal_id")
   private Long principalId;
 
-  /** */
+  /** Whether the principal is a user, service principal, or group. */
   @JsonProperty("principal_type")
   private PrincipalType principalType;
 

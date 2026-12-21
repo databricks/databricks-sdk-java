@@ -11,8 +11,9 @@ import java.util.Objects;
 @Generated
 public class GetPublishedDashboardTokenInfoResponse {
   /**
-   * Authorization constraints that restrict the minted token to viewing the published dashboard.
-   * Pass them to the OAuth token endpoint serialized as a JSON array.
+   * Authorization constraints that restrict the minted token to viewing the published dashboard and
+   * querying the serving endpoints listed in `serving_endpoint_ids`. Pass them to the OAuth token
+   * endpoint serialized as a JSON array.
    */
   @JsonProperty("authorization_details")
   private Collection<AuthorizationDetails> authorizationDetails;
