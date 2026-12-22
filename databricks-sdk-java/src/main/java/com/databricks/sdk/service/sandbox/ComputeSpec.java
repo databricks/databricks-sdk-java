@@ -20,8 +20,8 @@ public class ComputeSpec {
 
   /**
    * Idle time after which the sandbox is automatically stopped. Unset or 0 disables inactivity
-   * auto-stop. Negative values are rejected. Can be changed on an existing sandbox with
-   * UpdateSandbox.
+   * auto-stop. Otherwise the minimum is 30s; shorter and negative values are rejected. Can be
+   * changed on an existing sandbox with UpdateSandbox.
    */
   @JsonProperty("inactivity_timeout")
   private Duration inactivityTimeout;

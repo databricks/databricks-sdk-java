@@ -30,11 +30,11 @@ public class ExecuteCommandSyncRequest {
   private Map<String, String> envs;
 
   /**
-   * Maximum execution duration. If omitted, the service default applies. The effective limit is
-   * bounded by the service maximum and the remaining API request budget minus response-processing
-   * headroom. Expiration returns TIMED_OUT and terminates the command. The execution limit is
-   * separate from transport deadlines and cleanup. Zero, negative or invalid durations are rejected
-   * with INVALID_ARGUMENT.
+   * Maximum execution duration. If omitted, the service default applies. The whole request,
+   * including sandbox startup, is limited to 55 seconds. Larger values are not rejected. They are
+   * lowered automatically to fit the time left in that limit. Expiration returns TIMED_OUT and
+   * terminates the command. The execution limit is separate from transport deadlines and cleanup.
+   * Zero, negative or invalid durations are rejected with INVALID_ARGUMENT.
    */
   @JsonProperty("execution_timeout")
   private Duration executionTimeout;

@@ -11,7 +11,6 @@ public enum BatchStatus {
   CANCELLING,
   COMPLETED,
   FAILED,
-  FINALIZING,
   IN_PROGRESS,
   PENDING,
 }

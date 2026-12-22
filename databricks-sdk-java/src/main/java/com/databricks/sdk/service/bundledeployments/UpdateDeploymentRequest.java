@@ -23,8 +23,9 @@ public class UpdateDeploymentRequest {
   @JsonIgnore private String name;
 
   /**
-   * The fields to update; supported paths are `display_name`, `deployment_mode`, `target_name`, and
-   * `workspace_info`. An empty mask or any other path returns INVALID_PARAMETER_VALUE.
+   * The fields to update; supported paths are `display_name`, `deployment_mode`, `target_name`,
+   * `workspace_info`, and `sibling_targets`. An empty mask or any other path returns
+   * INVALID_PARAMETER_VALUE.
    */
   @JsonIgnore
   @QueryParam("update_mask")

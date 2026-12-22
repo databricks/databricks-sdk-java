@@ -17,8 +17,9 @@ public class CreateZeroOpsAgentRequest {
 
   /**
    * Optional client-chosen ID: 1-63 lowercase ASCII letters, digits, or hyphens; for example,
-   * `daily-monitor` produces `agents/daily-monitor`. If omitted, the server generates an ID. An ID
-   * that would produce an existing resource name returns `ALREADY_EXISTS`.
+   * `daily-monitor` produces `agents/daily-monitor`. If you omit the ID, the server generates one.
+   * If the ID is already in use, the API returns either `ALREADY_EXISTS` or
+   * `RESOURCE_ALREADY_EXISTS`.
    */
   @JsonIgnore
   @QueryParam("zero_ops_agent_id")
