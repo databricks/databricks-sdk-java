@@ -17,7 +17,11 @@ import java.util.Objects;
  */
 @Generated
 public class ZeroOpsAgent {
-  /** Configures automatic maintenance. This field must be explicitly set. */
+  /**
+   * Configures automatic maintenance. This field must be explicitly set.
+   *
+   * <p>Automatic maintenance is coming soon. `BASIC_RETRY_ONLY` will not trigger retries yet.
+   */
   @JsonProperty("automatic_maintenance")
   private ZeroOpsAgentAutomaticMaintenance automaticMaintenance;
 

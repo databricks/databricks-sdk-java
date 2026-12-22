@@ -29,7 +29,7 @@ public class IncludeAssetSelector {
   @JsonProperty("owner")
   private OwnerSelector owner;
 
-  /** Selects assets running as this identity. Supports up to 3 run-as selectors per scope list. */
+  /** Selects assets running as this identity. Supports up to 10 run-as selectors per scope list. */
   @JsonProperty("run_as")
   private RunAsSelector runAs;
 

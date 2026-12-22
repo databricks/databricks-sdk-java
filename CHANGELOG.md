@@ -1,5 +1,15 @@
 # Version changelog
 
+## Release v0.197.0 (2026-12-22)
+
+### API Changes
+* Add `computeType` and `effectiveComputeType` fields for `com.databricks.sdk.service.apps.App`.
+* Add `detectDataChangesColumn` and `incrementalRefreshDatetimeColumn` fields for `com.databricks.sdk.service.jobs.PowerBiTable`.
+* Add `incrementalRefreshConfig` field for `com.databricks.sdk.service.jobs.PowerBiTask`.
+* Add `disableDomainCreation` field for `com.databricks.sdk.service.settings.RestrictWorkspaceAdminsMessage`.
+* Add `disableDomainCreation` field for `com.databricks.sdk.service.settingsv2.RestrictWorkspaceAdminsMessage`.
+* [Breaking] Remove `FINALIZING` enum value for `com.databricks.sdk.service.aifunctions.BatchStatus`.
+
 ## Release v0.196.0 (2026-12-21)
 
 ### API Changes

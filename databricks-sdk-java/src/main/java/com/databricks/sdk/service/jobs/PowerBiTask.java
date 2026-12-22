@@ -14,6 +14,13 @@ public class PowerBiTask {
   @JsonProperty("connection_resource_name")
   private String connectionResourceName;
 
+  /**
+   * Incremental refresh policy applied to all IMPORT mode tables in the model. Windows and mode are
+   * shared; partition columns are set per-table on PowerBiTable.
+   */
+  @JsonProperty("incremental_refresh_config")
+  private IncrementalRefreshConfig incrementalRefreshConfig;
+
   /** The semantic model to update */
   @JsonProperty("power_bi_model")
   private PowerBiModel powerBiModel;
@@ -37,6 +44,16 @@ public class PowerBiTask {
 
   public String getConnectionResourceName() {
     return connectionResourceName;
+  }
+
+  public PowerBiTask setIncrementalRefreshConfig(
+      IncrementalRefreshConfig incrementalRefreshConfig) {
+    this.incrementalRefreshConfig = incrementalRefreshConfig;
+    return this;
+  }
+
+  public IncrementalRefreshConfig getIncrementalRefreshConfig() {
+    return incrementalRefreshConfig;
   }
 
   public PowerBiTask setPowerBiModel(PowerBiModel powerBiModel) {
@@ -81,6 +98,7 @@ public class PowerBiTask {
     if (o == null || getClass() != o.getClass()) return false;
     PowerBiTask that = (PowerBiTask) o;
     return Objects.equals(connectionResourceName, that.connectionResourceName)
+        && Objects.equals(incrementalRefreshConfig, that.incrementalRefreshConfig)
         && Objects.equals(powerBiModel, that.powerBiModel)
         && Objects.equals(refreshAfterUpdate, that.refreshAfterUpdate)
         && Objects.equals(tables, that.tables)
@@ -90,13 +108,19 @@ public class PowerBiTask {
   @Override
   public int hashCode() {
     return Objects.hash(
-        connectionResourceName, powerBiModel, refreshAfterUpdate, tables, warehouseId);
+        connectionResourceName,
+        incrementalRefreshConfig,
+        powerBiModel,
+        refreshAfterUpdate,
+        tables,
+        warehouseId);
   }
 
   @Override
   public String toString() {
     return new ToStringer(PowerBiTask.class)
         .add("connectionResourceName", connectionResourceName)
+        .add("incrementalRefreshConfig", incrementalRefreshConfig)
         .add("powerBiModel", powerBiModel)
         .add("refreshAfterUpdate", refreshAfterUpdate)
         .add("tables", tables)

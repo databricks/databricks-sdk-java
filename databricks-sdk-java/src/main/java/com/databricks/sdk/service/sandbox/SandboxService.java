@@ -50,7 +50,9 @@ public interface SandboxService {
    *
    * <p>Captures the first 512 KiB of stdout and stderr independently, measured as raw bytes before
    * UTF-8 conversion. Excess output is discarded and truncated is set without stopping the command.
-   * See execution_timeout for time limits.
+   *
+   * <p>Requests are limited to 55 seconds. Use streaming command execution for longer-running
+   * commands.
    */
   ExecuteCommandSyncResponse executeCommandSync(
       ExecuteCommandSyncRequest executeCommandSyncRequest);

@@ -17,7 +17,9 @@ public interface ZeroOpsService {
    * Creates a ZeroOps Agent with the specified monitoring configuration. The creator receives the
    * `CAN_MANAGE` permission. New agents have no notifications configured.
    *
-   * <p>Requests are not idempotent: retrying a successful request creates duplicate agents.
+   * <p>To make creation idempotent, specify `zero_ops_agent_id` and reuse it on retries. If an
+   * agent with that ID already exists, the request fails and leaves the agent unchanged. If you
+   * omit the ID, a retry can create another agent.
    *
    * <p>The agent must run as the caller or as a service principal on which the caller has the
    * `CAN_USE` permission.
@@ -25,7 +27,7 @@ public interface ZeroOpsService {
   ZeroOpsAgent createZeroOpsAgent(CreateZeroOpsAgentRequest createZeroOpsAgentRequest);
 
   /**
-   * Permanently deletes a ZeroOps Agent and all insights it created. Monitored assets are
+   * Removes a ZeroOps Agent. Its insights will no longer be available. Monitored assets are
    * unaffected.
    *
    * <p>The caller must have the `CAN_MANAGE` permission on the agent to call this API.

@@ -12,8 +12,7 @@ import java.util.Objects;
 
 /**
  * The AI Functions Asynchronous API lets you process large volumes of requests as a batch in a
- * single call. It is in Beta: a workspace admin must turn on the **AI Functions Asynchronous API**
- * preview on the workspace Previews page before you can call it.
+ * single call.
  *
  * <p>For examples, see
  * [`ai_parse_document`](/agents/agent-bricks/document-parsing#asynchronous-api),
@@ -26,14 +25,30 @@ public class Batch {
   @JsonProperty("create_time")
   private Timestamp createTime;
 
-  /** The AI function, for example `ai_parse_document`. */
+  /** The AI function: `ai_classify`, `ai_decide`, `ai_extract`, or `ai_parse_document`. */
   @JsonProperty("endpoint")
   private String endpoint;
 
   /**
-   * Unity Catalog volume path of the JSONL input file. Each line is one request, in the form
-   * `{"custom_id": ..., "body": ...}`. The file can hold up to 50,000 requests and be up to 200
-   * MiB.
+   * Unity Catalog volume path of the JSONL input file (or a volume directory for
+   * `ai_parse_document`). Each line is one request in the form `{"custom_id": ..., "body": ...}`,
+   * up to 50,000 requests and 200 MiB.
+   *
+   * <p>`body` holds per-request arguments under their SQL parameter names (see `params`). Inline
+   * binary and base64 media inputs are not supported; pass Unity Catalog volume paths for
+   * multimodal media (for example, documents for `ai_parse_document` and image files for
+   * `ai_decide`).
+   *
+   * <p>For example, a line for `ai_classify` with per-row `labels`:
+   *
+   * <p>```json {"custom_id": "ticket-1", "body": {"content": "The mug arrived damaged.", "labels":
+   * ["refund", "support"]}} ```
+   *
+   * <p>For example, a line for `ai_decide` with an image in a volume:
+   *
+   * <p>```json {"custom_id": "ticket-1", "body": {"state": [{"type": "text", "text": "The mug
+   * arrived damaged."}, {"type": "image", "file": "/Volumes/main/default/batch/ticket-1.png"}]}}
+   * ```
    */
   @JsonProperty("input_ref")
   private String inputRef;
@@ -52,9 +67,17 @@ public class Batch {
   private String outputRef;
 
   /**
-   * Parameters of the function other than its input, applied to every request in the batch, for
-   * example `schema` for `ai_extract`. Put function options, such as `version`, in a nested
-   * `options` object. For the parameters of each function, see [AI
+   * Parameters applied to every request in the batch, using each function's SQL parameter names.
+   * Put function options, such as `version`, in a nested `options` object.
+   *
+   * <p>Argument placement follows each function's SQL signature:
+   *
+   * <p>- **Constant literal parameters in SQL** (for example, `schema`, `questions`, or `options`):
+   * go in `params` only. - **SQL expression parameters** (for example, `content`, `state`, or
+   * `labels`): go in every request's `body`. Non-input expression parameters (such as `labels`) can
+   * alternatively go in `params` to share one value across the batch, never in both.
+   *
+   * <p>For each function's parameters, see the SQL docs at [AI
    * Functions](/large-language-models/ai-functions).
    */
   @JsonProperty("params")
@@ -75,10 +98,10 @@ public class Batch {
   private BatchRequestCounts requestCounts;
 
   /**
-   * Output only. The status of the batch. A batch starts as `PENDING`, runs as `IN_PROGRESS`, is
-   * `FINALIZING` while the output file is written, and ends as `COMPLETED`. A running batch that is
-   * cancelled is `CANCELLING`, then `CANCELLED`. A `COMPLETED` batch can include requests that
-   * failed, and a `FAILED` batch has no `output_ref`.
+   * Output only. The status of the batch. A batch starts as `PENDING`, runs as `IN_PROGRESS` until
+   * the output file is written, and ends as `COMPLETED`. A running batch that is cancelled is
+   * `CANCELLING`, then `CANCELLED`. A `COMPLETED` batch can include requests that failed, and a
+   * `FAILED` batch has no `output_ref`.
    */
   @JsonProperty("status")
   private BatchStatus status;

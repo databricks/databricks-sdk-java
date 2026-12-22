@@ -13,6 +13,8 @@ public class ZeroOpsAgentAutomaticMaintenance {
   /**
    * Controls which maintenance actions the agent may take automatically. This field must be
    * explicitly set.
+   *
+   * <p>Automatic maintenance is coming soon. `BASIC_RETRY_ONLY` will not trigger retries yet.
    */
   @JsonProperty("mode")
   private ZeroOpsAgentAutomaticMaintenanceMode mode;

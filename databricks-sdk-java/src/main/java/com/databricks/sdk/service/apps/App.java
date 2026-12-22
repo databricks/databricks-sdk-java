@@ -61,6 +61,16 @@ public class App {
   @JsonProperty("compute_status")
   private ComputeStatus computeStatus;
 
+  /**
+   * The kind of compute the app asks for. LIQUID requires a space. PROVISIONED is available outside
+   * a space and is the default there. Omitting this field in a space creates a micro app. The kind
+   * of compute can't change after the app is created. This field returns the last value the client
+   * set and is omitted if the client never set it; effective_compute_type has the kind of compute
+   * the app runs on.
+   */
+  @JsonProperty("compute_type")
+  private AppComputeType computeType;
+
   /** The creation time of the app. Formatted timestamp in ISO 8601. */
   @JsonProperty("create_time")
   private String createTime;
@@ -91,6 +101,10 @@ public class App {
   /** ID of the budget policy in effect for the app, after Databricks applies any defaults. */
   @JsonProperty("effective_budget_policy_id")
   private String effectiveBudgetPolicyId;
+
+  /** The kind of compute the app runs on. Omitted for a micro app created without compute_type. */
+  @JsonProperty("effective_compute_type")
+  private AppComputeType effectiveComputeType;
 
   /**
    * Resources added to the app, plus the resources it inherits from its space. Empty for apps that
@@ -295,6 +309,15 @@ public class App {
     return computeStatus;
   }
 
+  public App setComputeType(AppComputeType computeType) {
+    this.computeType = computeType;
+    return this;
+  }
+
+  public AppComputeType getComputeType() {
+    return computeType;
+  }
+
   public App setCreateTime(String createTime) {
     this.createTime = createTime;
     return this;
@@ -347,6 +370,15 @@ public class App {
 
   public String getEffectiveBudgetPolicyId() {
     return effectiveBudgetPolicyId;
+  }
+
+  public App setEffectiveComputeType(AppComputeType effectiveComputeType) {
+    this.effectiveComputeType = effectiveComputeType;
+    return this;
+  }
+
+  public AppComputeType getEffectiveComputeType() {
+    return effectiveComputeType;
   }
 
   public App setEffectiveResources(Collection<AppResource> effectiveResources) {
@@ -578,12 +610,14 @@ public class App {
         && Objects.equals(computeMinInstances, that.computeMinInstances)
         && Objects.equals(computeSize, that.computeSize)
         && Objects.equals(computeStatus, that.computeStatus)
+        && Objects.equals(computeType, that.computeType)
         && Objects.equals(createTime, that.createTime)
         && Objects.equals(creator, that.creator)
         && Objects.equals(defaultGitSource, that.defaultGitSource)
         && Objects.equals(defaultSourceCodePath, that.defaultSourceCodePath)
         && Objects.equals(description, that.description)
         && Objects.equals(effectiveBudgetPolicyId, that.effectiveBudgetPolicyId)
+        && Objects.equals(effectiveComputeType, that.effectiveComputeType)
         && Objects.equals(effectiveResources, that.effectiveResources)
         && Objects.equals(effectiveUsagePolicyId, that.effectiveUsagePolicyId)
         && Objects.equals(effectiveUserApiScopes, that.effectiveUserApiScopes)
@@ -620,12 +654,14 @@ public class App {
         computeMinInstances,
         computeSize,
         computeStatus,
+        computeType,
         createTime,
         creator,
         defaultGitSource,
         defaultSourceCodePath,
         description,
         effectiveBudgetPolicyId,
+        effectiveComputeType,
         effectiveResources,
         effectiveUsagePolicyId,
         effectiveUserApiScopes,
@@ -662,12 +698,14 @@ public class App {
         .add("computeMinInstances", computeMinInstances)
         .add("computeSize", computeSize)
         .add("computeStatus", computeStatus)
+        .add("computeType", computeType)
         .add("createTime", createTime)
         .add("creator", creator)
         .add("defaultGitSource", defaultGitSource)
         .add("defaultSourceCodePath", defaultSourceCodePath)
         .add("description", description)
         .add("effectiveBudgetPolicyId", effectiveBudgetPolicyId)
+        .add("effectiveComputeType", effectiveComputeType)
         .add("effectiveResources", effectiveResources)
         .add("effectiveUsagePolicyId", effectiveUsagePolicyId)
         .add("effectiveUserApiScopes", effectiveUserApiScopes)
