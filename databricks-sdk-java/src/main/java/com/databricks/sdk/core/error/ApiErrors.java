@@ -20,6 +20,15 @@ import org.apache.commons.io.IOUtils;
 public class ApiErrors {
   private static final ObjectMapper MAPPER = new ObjectMapper();
   private static final Pattern HTML_ERROR_REGEX = Pattern.compile("<pre>(.*)</pre>");
+
+  /**
+   * Matches non-JSON error bodies of the form {@code ERROR_CODE: MESSAGE}, optionally preceded by
+   * whitespace. The error code must start with an uppercase letter and may only contain uppercase
+   * letters, digits and underscores; the message must be non-empty. The rest of the body, including
+   * line breaks, is captured as the message.
+   */
+  private static final Pattern ERROR_CODE_REGEX =
+      Pattern.compile("^\\s*([A-Z][A-Z0-9_]*):\\s*(\\S.*)$", Pattern.DOTALL);
   private static final ErrorMapper ERROR_MAPPER = new ErrorMapper();
   private static final String SCIM_NULL_DETAILS = "null";
 
@@ -123,12 +132,17 @@ public class ApiErrors {
   private static ApiErrorBody parseUnknownError(String body) {
     ApiErrorBody errorBody = new ApiErrorBody();
     errorBody.setErrorCode(""); // non-null to avoid NPE
+    String message = body;
     Matcher messageMatcher = HTML_ERROR_REGEX.matcher(body);
     if (messageMatcher.find()) {
-      errorBody.setMessage(messageMatcher.group(1));
-    } else {
-      errorBody.setMessage(body);
+      message = messageMatcher.group(1);
     }
+    Matcher errorCodeMatcher = ERROR_CODE_REGEX.matcher(message);
+    if (errorCodeMatcher.find()) {
+      errorBody.setErrorCode(errorCodeMatcher.group(1));
+      message = errorCodeMatcher.group(2).trim();
+    }
+    errorBody.setMessage(message);
     return errorBody;
   }
 }
