@@ -15,7 +15,7 @@ public class FeatureBackfillStatus {
    * Status of each output date range, covering each requested range plus one window after its end;
    * adjacent ranges with the same state and phase are merged. Failed ranges appear while the
    * backfill is still running and turn SUCCEEDED if a retry succeeds; empty for column-selection
-   * features.
+   * features and for a feature deleted after the backfill was submitted.
    */
   @JsonProperty("date_statuses")
   private Collection<BackfillDateRangeStatus> dateStatuses;

@@ -77,7 +77,10 @@ public class ConnectorOptions {
   @JsonProperty("smartsheet_options")
   private SmartsheetOptions smartsheetOptions;
 
-  /** */
+  /**
+   * TikTok Ads options for this object, such as the lookback window, sync start date and custom
+   * report definition.
+   */
   @JsonProperty("tiktok_ads_options")
   private TikTokAdsOptions tiktokAdsOptions;
 

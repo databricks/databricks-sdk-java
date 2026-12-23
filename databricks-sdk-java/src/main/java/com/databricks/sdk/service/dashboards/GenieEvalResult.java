@@ -7,14 +7,10 @@ import com.databricks.sdk.support.ToStringer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
-/**
- * Shows summary information for an evaluation result. For detailed information including SQL
- * execution results, actual/expected responses, and assessment scores, use
- * GenieGetEvalResultDetails.
- */
+/** Summary of an evaluation result. Get the result details for its assessment and responses. */
 @Generated
 public class GenieEvalResult {
-  /** Benchmark SQL statement that defines the expected answer, as it was when the run started. */
+  /** The benchmark SQL when the run started. Empty when the benchmark has no SQL answer. */
   @JsonProperty("benchmark_answer")
   private String benchmarkAnswer;
 
@@ -22,14 +18,11 @@ public class GenieEvalResult {
   @JsonProperty("benchmark_question_id")
   private String benchmarkQuestionId;
 
-  /** ID of the user who started the evaluation run. */
+  /** ID of the user who started the run. */
   @JsonProperty("created_by_user")
   private Long createdByUser;
 
-  /**
-   * Text of the benchmark question as it was when the run started. Later edits to the question do
-   * not change it.
-   */
+  /** The benchmark question's text when the run started. */
   @JsonProperty("question")
   private String question;
 
@@ -42,11 +35,10 @@ public class GenieEvalResult {
   private String spaceId;
 
   /**
-   * Current status of this result. NOT_STARTED and RUNNING mean the question has not finished. DONE
-   * means Genie answered and the response was assessed. EVALUATION_FAILED means Genie could not
-   * answer the question or the benchmark SQL could not run. EVALUATION_CANCELLED and
-   * EVALUATION_TIMEOUT mean the run was cancelled or its background job stopped before this
-   * question finished.
+   * Status of this result. NOT_STARTED and RUNNING mean the question has not finished. DONE means
+   * Genie answered and the response was assessed. EVALUATION_FAILED means Genie could not answer or
+   * the benchmark SQL could not run. EVALUATION_CANCELLED and EVALUATION_TIMEOUT mean the run was
+   * cancelled or its background job stopped before this question finished.
    */
   @JsonProperty("status")
   private EvaluationStatusType status;

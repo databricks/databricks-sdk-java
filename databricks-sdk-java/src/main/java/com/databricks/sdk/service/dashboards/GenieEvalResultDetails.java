@@ -8,29 +8,27 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collection;
 import java.util.Objects;
 
-/** Shows detailed information for an evaluation result. */
+/** Details of an evaluation result. */
 @Generated
 public class GenieEvalResultDetails {
   /**
-   * Genie's response to the benchmark question. A SQL entry carries the generated statement and its
-   * execution result, and a TEXT entry carries Genie's text answer. The list is empty when Genie
-   * produced no response.
+   * Genie's response. In chat mode, it contains a SQL entry with the generated statement and its
+   * result and/or a TEXT entry with Genie's text answer. In Agent mode and Flash, it contains a
+   * TEXT entry with Genie's final answer, or the SQL entry when there is no text answer. It is
+   * empty when Genie produced no response.
    */
   @JsonProperty("actual_response")
   private Collection<GenieEvalResponse> actualResponse;
 
   /**
-   * Outcome of comparing Genie's response with the benchmark. GOOD means the results matched, BAD
-   * means they differed, and NEEDS_REVIEW means the comparison was inconclusive and a person should
-   * review the result. The value is only meaningful once the result status is DONE.
+   * Assessment of Genie's response against the expected answer: GOOD, BAD, or NEEDS_REVIEW when a
+   * person should review it. Only meaningful once the status is DONE.
    */
   @JsonProperty("assessment")
   private GenieEvalAssessment assessment;
 
   /**
-   * Reasons for the assessment score.
-   *
-   * <p>Assessment reasons describe why a Genie response was scored as BAD.
+   * Reasons Genie's response may be incorrect.
    *
    * <p>Deterministic values (compared against the ground truth result): - EMPTY_RESULT: Genie's
    * generated SQL results were empty for this benchmark question. - RESULT_MISSING_ROWS: Genie's
@@ -78,23 +76,45 @@ public class GenieEvalResultDetails {
   private String benchmarkQuestionId;
 
   /**
-   * Current status of this evaluation result, not of the whole run. Once the status is DONE, the
-   * response and automatic assessment are complete. A user can still change the assessment
-   * manually.
+   * The conversation Genie answered the question in, for reading the full response: list its
+   * messages in chat mode, or its conversation items in Agent mode and Flash.
+   */
+  @JsonProperty("conversation_id")
+  private String conversationId;
+
+  /**
+   * Status of this result, not of the whole run. Once DONE, the response and automatic assessment
+   * are complete. In chat mode, LLM judge reasons can still be added shortly after, and a user can
+   * change the assessment manually.
    */
   @JsonProperty("eval_run_status")
   private EvaluationStatusType evalRunStatus;
 
   /**
-   * The expected answer from the benchmark question: one SQL entry with the benchmark SQL statement
-   * and its execution result.
+   * The benchmark's guidance for assessing a response, such as what a correct answer contains. Not
+   * set when the benchmark has no evaluation note.
+   */
+  @JsonProperty("evaluation_note")
+  private String evaluationNote;
+
+  /**
+   * The benchmark's expected answer: one SQL entry with the benchmark SQL and its result. Empty
+   * when the benchmark has no SQL answer.
    */
   @JsonProperty("expected_response")
   private Collection<GenieEvalResponse> expectedResponse;
 
   /**
-   * Whether a user set the assessment manually after reviewing the result. A manual assessment
-   * replaces the automatic one and clears `assessment_reasons`.
+   * The LLM judge's explanation of its verdict. In Agent mode and Flash the verdict sets the
+   * assessment. In chat mode it is advisory and does not change the assessment, and it can be added
+   * shortly after the result is DONE. A manual assessment does not change it.
+   */
+  @JsonProperty("llm_judge_reasoning")
+  private String llmJudgeReasoning;
+
+  /**
+   * Whether a user set the assessment manually. A manual assessment replaces the automatic one and
+   * clears `assessment_reasons`.
    */
   @JsonProperty("manual_assessment")
   private Boolean manualAssessment;
@@ -143,6 +163,15 @@ public class GenieEvalResultDetails {
     return benchmarkQuestionId;
   }
 
+  public GenieEvalResultDetails setConversationId(String conversationId) {
+    this.conversationId = conversationId;
+    return this;
+  }
+
+  public String getConversationId() {
+    return conversationId;
+  }
+
   public GenieEvalResultDetails setEvalRunStatus(EvaluationStatusType evalRunStatus) {
     this.evalRunStatus = evalRunStatus;
     return this;
@@ -150,6 +179,15 @@ public class GenieEvalResultDetails {
 
   public EvaluationStatusType getEvalRunStatus() {
     return evalRunStatus;
+  }
+
+  public GenieEvalResultDetails setEvaluationNote(String evaluationNote) {
+    this.evaluationNote = evaluationNote;
+    return this;
+  }
+
+  public String getEvaluationNote() {
+    return evaluationNote;
   }
 
   public GenieEvalResultDetails setExpectedResponse(
@@ -160,6 +198,15 @@ public class GenieEvalResultDetails {
 
   public Collection<GenieEvalResponse> getExpectedResponse() {
     return expectedResponse;
+  }
+
+  public GenieEvalResultDetails setLlmJudgeReasoning(String llmJudgeReasoning) {
+    this.llmJudgeReasoning = llmJudgeReasoning;
+    return this;
+  }
+
+  public String getLlmJudgeReasoning() {
+    return llmJudgeReasoning;
   }
 
   public GenieEvalResultDetails setManualAssessment(Boolean manualAssessment) {
@@ -198,8 +245,11 @@ public class GenieEvalResultDetails {
         && Objects.equals(assessment, that.assessment)
         && Objects.equals(assessmentReasons, that.assessmentReasons)
         && Objects.equals(benchmarkQuestionId, that.benchmarkQuestionId)
+        && Objects.equals(conversationId, that.conversationId)
         && Objects.equals(evalRunStatus, that.evalRunStatus)
+        && Objects.equals(evaluationNote, that.evaluationNote)
         && Objects.equals(expectedResponse, that.expectedResponse)
+        && Objects.equals(llmJudgeReasoning, that.llmJudgeReasoning)
         && Objects.equals(manualAssessment, that.manualAssessment)
         && Objects.equals(resultId, that.resultId)
         && Objects.equals(spaceId, that.spaceId);
@@ -212,8 +262,11 @@ public class GenieEvalResultDetails {
         assessment,
         assessmentReasons,
         benchmarkQuestionId,
+        conversationId,
         evalRunStatus,
+        evaluationNote,
         expectedResponse,
+        llmJudgeReasoning,
         manualAssessment,
         resultId,
         spaceId);
@@ -226,8 +279,11 @@ public class GenieEvalResultDetails {
         .add("assessment", assessment)
         .add("assessmentReasons", assessmentReasons)
         .add("benchmarkQuestionId", benchmarkQuestionId)
+        .add("conversationId", conversationId)
         .add("evalRunStatus", evalRunStatus)
+        .add("evaluationNote", evaluationNote)
         .add("expectedResponse", expectedResponse)
+        .add("llmJudgeReasoning", llmJudgeReasoning)
         .add("manualAssessment", manualAssessment)
         .add("resultId", resultId)
         .add("spaceId", spaceId)

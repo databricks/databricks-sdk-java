@@ -10,7 +10,7 @@ import java.util.Objects;
 
 @Generated
 public class GenieListEvalResultsResponse {
-  /** List of evaluation results for the specified run. */
+  /** The run's evaluation results. */
   @JsonProperty("eval_results")
   private Collection<GenieEvalResult> evalResults;
 

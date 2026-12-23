@@ -217,10 +217,10 @@ public class GenieAPI {
   }
 
   /**
-   * Starts a benchmark evaluation run that asks Genie each selected benchmark question in a Genie
-   * space and compares every response with the benchmark SQL. The run executes asynchronously: the
-   * response is the new run with its current status. If it is still running, poll with the get
-   * method until the status is terminal.
+   * Starts a benchmark evaluation run: Genie answers each selected benchmark question, and each
+   * response is assessed against the benchmark's expected answer. The run executes asynchronously;
+   * poll it with [Get a benchmark evaluation run](:method:genie/geniegetevalrun) until its status
+   * is terminal.
    */
   public GenieEvalRunResponse genieCreateEvalRun(GenieCreateEvalRunRequest request) {
     return impl.genieCreateEvalRun(request);
@@ -236,9 +236,8 @@ public class GenieAPI {
   }
 
   /**
-   * Gets the full result for one benchmark question in an evaluation run: its assessment and the
-   * reasons for it, Genie's response with the SQL execution result, and the expected response from
-   * the benchmark. The result must belong to the given run.
+   * Gets the full result for one benchmark question in an evaluation run: the assessment and its
+   * reasons, Genie's response, and the expected response. The result must belong to the given run.
    */
   public GenieEvalResultDetails genieGetEvalResultDetails(
       GenieGetEvalResultDetailsRequest request) {

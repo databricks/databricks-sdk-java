@@ -13,7 +13,7 @@ public class GenieListEvalResultsRequest {
   /** The unique identifier for the evaluation run. */
   @JsonIgnore private String evalRunId;
 
-  /** Maximum number of eval results to return per page. */
+  /** Maximum number of results to return per page. */
   @JsonIgnore
   @QueryParam("page_size")
   private Long pageSize;
