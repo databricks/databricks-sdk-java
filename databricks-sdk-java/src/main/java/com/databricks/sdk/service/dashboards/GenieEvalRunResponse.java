@@ -8,15 +8,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * A benchmark evaluation run. A run asks Genie each selected benchmark question in a Genie space,
- * compares every response with the benchmark SQL, and records one evaluation result per question.
- * Runs execute asynchronously; poll the run until its status is terminal, then list its results.
- * All evaluation run methods require CAN EDIT permission on the space. The public benchmark API
- * currently evaluates chat-mode responses.
+ * A benchmark evaluation run, which records one evaluation result per benchmark question. Poll the
+ * run until its status is terminal, then list its results. All evaluation run methods require CAN
+ * EDIT permission on the Agent.
  */
 @Generated
 public class GenieEvalRunResponse {
-  /** Timestamp when the evaluation run was created (milliseconds since epoch). */
+  /** Timestamp when the run was created, in milliseconds since the epoch. */
   @JsonProperty("created_timestamp")
   private Long createdTimestamp;
 
@@ -25,18 +23,20 @@ public class GenieEvalRunResponse {
   private String evalRunId;
 
   /**
-   * Current status of the run, derived from the statuses of its results. Unless a result has timed
-   * out or the run has been cancelled, the run is RUNNING while any question has not finished. It
-   * is DONE once every question has finished, whether it was scored or failed. EVALUATION_CANCELLED
-   * means the run was cancelled before all questions finished, and EVALUATION_TIMEOUT means the
-   * background evaluation job stopped before they did. DONE, EVALUATION_CANCELLED and
-   * EVALUATION_TIMEOUT are terminal run statuses. NOT_STARTED and EVALUATION_FAILED appear only on
-   * individual results.
+   * Status of the run, derived from its results. The run is RUNNING while any question has not
+   * finished, and DONE once every question has finished, whether it was assessed or failed.
+   * EVALUATION_CANCELLED means the run was cancelled, and EVALUATION_TIMEOUT means its background
+   * job stopped, before every question finished. DONE, EVALUATION_CANCELLED and EVALUATION_TIMEOUT
+   * are terminal. NOT_STARTED and EVALUATION_FAILED appear only on results.
    */
   @JsonProperty("eval_run_status")
   private EvaluationStatusType evalRunStatus;
 
-  /** Timestamp when the evaluation run was last updated (milliseconds since epoch). */
+  /** The mode Genie used to answer the benchmark questions. */
+  @JsonProperty("execution_mode")
+  private GenieEvalExecutionMode executionMode;
+
+  /** Timestamp when the run was last updated, in milliseconds since the epoch. */
   @JsonProperty("last_updated_timestamp")
   private Long lastUpdatedTimestamp;
 
@@ -45,24 +45,21 @@ public class GenieEvalRunResponse {
   private Long numCorrect;
 
   /**
-   * Number of questions that have finished, either scored (DONE) or failed (EVALUATION_FAILED).
-   * Cancelled and timed-out questions are not counted.
+   * Number of finished questions, whether assessed (DONE) or failed (EVALUATION_FAILED). Cancelled
+   * and timed-out questions are not counted.
    */
   @JsonProperty("num_done")
   private Long numDone;
 
-  /**
-   * Number of finished questions whose result is assessed NEEDS_REVIEW and has not been reviewed
-   * manually yet.
-   */
+  /** Number of finished questions assessed NEEDS_REVIEW and not yet reviewed manually. */
   @JsonProperty("num_needs_review")
   private Long numNeedsReview;
 
-  /** Total number of questions in the evaluation run. */
+  /** Number of questions in the run. */
   @JsonProperty("num_questions")
   private Long numQuestions;
 
-  /** User ID who initiated the evaluation run. */
+  /** ID of the user who started the run. */
   @JsonProperty("run_by_user")
   private Long runByUser;
 
@@ -91,6 +88,15 @@ public class GenieEvalRunResponse {
 
   public EvaluationStatusType getEvalRunStatus() {
     return evalRunStatus;
+  }
+
+  public GenieEvalRunResponse setExecutionMode(GenieEvalExecutionMode executionMode) {
+    this.executionMode = executionMode;
+    return this;
+  }
+
+  public GenieEvalExecutionMode getExecutionMode() {
+    return executionMode;
   }
 
   public GenieEvalRunResponse setLastUpdatedTimestamp(Long lastUpdatedTimestamp) {
@@ -155,6 +161,7 @@ public class GenieEvalRunResponse {
     return Objects.equals(createdTimestamp, that.createdTimestamp)
         && Objects.equals(evalRunId, that.evalRunId)
         && Objects.equals(evalRunStatus, that.evalRunStatus)
+        && Objects.equals(executionMode, that.executionMode)
         && Objects.equals(lastUpdatedTimestamp, that.lastUpdatedTimestamp)
         && Objects.equals(numCorrect, that.numCorrect)
         && Objects.equals(numDone, that.numDone)
@@ -169,6 +176,7 @@ public class GenieEvalRunResponse {
         createdTimestamp,
         evalRunId,
         evalRunStatus,
+        executionMode,
         lastUpdatedTimestamp,
         numCorrect,
         numDone,
@@ -183,6 +191,7 @@ public class GenieEvalRunResponse {
         .add("createdTimestamp", createdTimestamp)
         .add("evalRunId", evalRunId)
         .add("evalRunStatus", evalRunStatus)
+        .add("executionMode", executionMode)
         .add("lastUpdatedTimestamp", lastUpdatedTimestamp)
         .add("numCorrect", numCorrect)
         .add("numDone", numDone)

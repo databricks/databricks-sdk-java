@@ -9,10 +9,7 @@ import java.util.Objects;
 
 @Generated
 public class GenieEvalResponse {
-  /**
-   * The content of this entry is the SQL statement when `response_type` is SQL, or Genie's text
-   * answer when it is TEXT.
-   */
+  /** The SQL statement when `response_type` is SQL, or the text answer when it is TEXT. */
   @JsonProperty("response")
   private String response;
 
@@ -21,8 +18,8 @@ public class GenieEvalResponse {
   private GenieEvalResponseType responseType;
 
   /**
-   * Result of executing the SQL statement, only set when `response_type` is SQL. The value has the
-   * structure of a [Statement Execution API response].
+   * Result of running the SQL statement. Only set when `response_type` is SQL. Has the structure of
+   * a [Statement Execution API response].
    *
    * <p>[Statement Execution API response]:
    * https://docs.databricks.com/api/statement-execution/v1/get-statement-result
