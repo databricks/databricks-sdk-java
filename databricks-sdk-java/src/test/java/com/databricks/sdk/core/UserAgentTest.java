@@ -1,7 +1,9 @@
 package com.databricks.sdk.core;
 
 import com.databricks.sdk.core.utils.Environment;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
@@ -682,5 +684,18 @@ public class UserAgentTest {
     UserAgent.env =
         new Environment(new HashMap<>(), new ArrayList<>(), System.getProperty("os.name"));
     Assertions.assertTrue(UserAgent.asString().contains("meta-harness/omnigent"));
+  }
+
+  @Test
+  public void testEnvFromMissingPathDoesNotThrow() {
+    Environment result = UserAgent.envFrom(new HashMap<>(), null, "Linux");
+    Assertions.assertTrue(result.getPath().isEmpty());
+  }
+
+  @Test
+  public void testEnvFromSplitsPath() {
+    String path = "/usr/bin" + File.pathSeparator + "/bin";
+    Environment result = UserAgent.envFrom(new HashMap<>(), path, "Linux");
+    Assertions.assertEquals(Arrays.asList("/usr/bin", "/bin"), result.getPath());
   }
 }
