@@ -8,10 +8,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * Configuration for Power BI incremental refresh applied to all IMPORT mode tables. When set,
- * IMPORT tables with incremental_refresh_datetime_column will use date-based partitioning for
- * incremental imports instead of full refreshes. The refresh windows and mode are shared across all
- * tables; the partition column is specified per-table on PowerBiTable.
+ * Configuration for Power BI incremental refresh on IMPORT mode tables. When set, IMPORT tables
+ * with incremental_refresh_datetime_column will use date-based partitioning for incremental imports
+ * instead of full refreshes.
  */
 @Generated
 public class IncrementalRefreshConfig {

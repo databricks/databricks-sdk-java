@@ -49,6 +49,9 @@ public class DatabricksConfig {
   @ConfigAttribute(env = "DATABRICKS_GROUP_ID")
   private String groupId;
 
+  // CLI owns environment and saved-profile groups, but cannot honor a group supplied in code.
+  private boolean groupIdFromCode;
+
   @ConfigAttribute(env = "DATABRICKS_TOKEN", auth = "pat", sensitive = true)
   private String token;
 
@@ -367,8 +370,13 @@ public class DatabricksConfig {
     return groupId;
   }
 
+  boolean isGroupIdFromCode() {
+    return groupIdFromCode;
+  }
+
   public DatabricksConfig setGroupId(String groupId) {
     this.groupId = groupId;
+    this.groupIdFromCode = !ConfigLoader.isNullOrEmpty(groupId);
     return this;
   }
 

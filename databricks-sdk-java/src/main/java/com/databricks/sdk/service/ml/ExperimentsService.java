@@ -38,7 +38,10 @@ public interface ExperimentsService {
    */
   CreateExperimentResponse createExperiment(CreateExperiment createExperiment);
 
-  /** Creates an issue in an experiment. */
+  /**
+   * Creates an issue in an experiment. An experiment can have at most 500 Issues, of any status;
+   * creating one more fails with RESOURCE_EXHAUSTED, and deleting Issues makes room.
+   */
   Issue createIssue(CreateIssueRequest createIssueRequest);
 
   /** Create a logged model. */

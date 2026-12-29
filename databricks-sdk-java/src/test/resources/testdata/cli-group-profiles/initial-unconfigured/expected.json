@@ -1,0 +1,8 @@
+{
+  "initial_error": "cannot configure default credentials, please check https://docs.databricks.com/en/dev-tools/auth.html#databricks-client-unified-authentication to configure credentials for your preferred authentication method",
+  "args": [
+    "version --output json",
+    "auth token --profile group-a --force-refresh"
+  ],
+  "group_id": "group-a"
+}

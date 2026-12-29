@@ -1,5 +1,14 @@
 # Version changelog
 
+## Release v0.199.0 (2026-12-29)
+
+### New Features and Improvements
+* Support Databricks CLI profiles with a group ID.
+
+### API Changes
+* Add `TIME` enum value for `com.databricks.sdk.service.sql.ColumnInfoTypeName`.
+* Add `TIME` enum value for `com.databricks.sdk.service.statementexecutionv2.ColumnTypeName`.
+
 ## Release v0.198.0 (2026-12-23)
 
 ### API Changes

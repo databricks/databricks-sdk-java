@@ -58,12 +58,6 @@ class UnsupportedGroupCredentialsProviderTest {
                 .setUsername("user")
                 .setPassword("password")),
         Arguments.of(
-            "databricks-cli",
-            new DatabricksCliCredentialsProvider(),
-            new DatabricksConfig()
-                .setHost("https://workspace.cloud.databricks.com")
-                .setAuthType("databricks-cli")),
-        Arguments.of(
             "runtime",
             new NotebookNativeCredentialsProvider(),
             new DatabricksConfig().setAuthType("runtime")),

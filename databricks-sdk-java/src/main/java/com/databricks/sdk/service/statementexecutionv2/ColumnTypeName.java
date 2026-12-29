@@ -27,6 +27,7 @@ public enum ColumnTypeName {
   SHORT,
   STRING,
   STRUCT,
+  TIME,
   TIMESTAMP,
   USER_DEFINED_TYPE,
 }
