@@ -1,0 +1,7 @@
+{
+  "profile": "automatic",
+  "environment": {
+    "DATABRICKS_AUTH_TYPE": "databricks-cli",
+    "DATABRICKS_GROUP_ID": "group-b"
+  }
+}
