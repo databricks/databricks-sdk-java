@@ -17,6 +17,14 @@ public class GitInfo {
   @JsonProperty("branch")
   private String branch;
 
+  /**
+   * Path of the bundle root (the directory containing databricks.yml) relative to the Git
+   * repository root. Uses forward slashes, with "." for the repository root. Up to 1,024
+   * characters; must not start with `/` or contain `..` segments. Unset when the path is unknown.
+   */
+  @JsonProperty("bundle_root_path")
+  private String bundleRootPath;
+
   /** Commit SHA of the deployed source. */
   @JsonProperty("commit")
   private String commit;
@@ -32,6 +40,15 @@ public class GitInfo {
 
   public String getBranch() {
     return branch;
+  }
+
+  public GitInfo setBundleRootPath(String bundleRootPath) {
+    this.bundleRootPath = bundleRootPath;
+    return this;
+  }
+
+  public String getBundleRootPath() {
+    return bundleRootPath;
   }
 
   public GitInfo setCommit(String commit) {
@@ -58,19 +75,21 @@ public class GitInfo {
     if (o == null || getClass() != o.getClass()) return false;
     GitInfo that = (GitInfo) o;
     return Objects.equals(branch, that.branch)
+        && Objects.equals(bundleRootPath, that.bundleRootPath)
         && Objects.equals(commit, that.commit)
         && Objects.equals(originUrl, that.originUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(branch, commit, originUrl);
+    return Objects.hash(branch, bundleRootPath, commit, originUrl);
   }
 
   @Override
   public String toString() {
     return new ToStringer(GitInfo.class)
         .add("branch", branch)
+        .add("bundleRootPath", bundleRootPath)
         .add("commit", commit)
         .add("originUrl", originUrl)
         .toString();

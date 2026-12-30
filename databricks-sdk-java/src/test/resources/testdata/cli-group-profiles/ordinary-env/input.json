@@ -1,0 +1,6 @@
+{
+  "profile": "ordinary",
+  "environment": {
+    "DATABRICKS_GROUP_ID": "group-b"
+  }
+}

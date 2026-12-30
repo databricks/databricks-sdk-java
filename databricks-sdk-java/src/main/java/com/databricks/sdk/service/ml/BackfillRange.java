@@ -9,11 +9,13 @@ import com.google.protobuf.Timestamp;
 import java.util.Objects;
 
 /**
- * A time range of source data for a backfill. The range is aligned outward to the boundaries at
- * which the feature emits values: every slide_duration for a sliding window or every
- * window_duration for a tumbling window, shifted by offset. Feature values up to one
- * window_duration after the aligned end may change. The backfill stops at the most recent
- * materialized values and leaves later values to materialization.
+ * A time range for a backfill. The range is aligned outward to the boundaries at which the feature
+ * emits values: every slide_duration for a sliding window or every window_duration for a tumbling
+ * window, shifted by offset. By default it is a range of source data, and feature values up to one
+ * window_duration after the aligned end may change. With BackfillFeaturesRequest.range_mode
+ * OUTPUT_RANGE, it is a range of feature value times instead, and only the values inside it change.
+ * The backfill stops at the most recent materialized values and leaves later values to
+ * materialization.
  */
 @Generated
 public class BackfillRange {

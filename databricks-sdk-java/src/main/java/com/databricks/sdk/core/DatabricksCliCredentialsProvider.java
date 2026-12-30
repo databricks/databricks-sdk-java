@@ -84,14 +84,11 @@ public class DatabricksCliCredentialsProvider implements CredentialsProvider {
       return null;
     }
 
-    if (GroupAssumption.isRequested(config)) {
-      // Return null during automatic discovery so the chain can continue. If the user explicitly
-      // requested this provider, throw an actionable error explaining why it cannot be used.
-      if (authType().equals(config.getAuthType())) {
-        throw GroupAssumption.unsupportedAuth(authType());
-      }
-
-      return null;
+    if (config.isGroupIdFromCode()) {
+      throw new DatabricksException(
+          "databricks-cli authentication does not support group assumption with group_id set in code. "
+              + "Configure the group with `databricks auth login --profile <name> --group-id <id>` "
+              + "and select that profile instead.");
     }
 
     try {

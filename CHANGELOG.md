@@ -1,5 +1,20 @@
 # Version changelog
 
+## Release v0.199.0 (2026-12-30)
+
+### New Features and Improvements
+* Support Databricks CLI profiles with a group ID.
+
+### API Changes
+* Add `bundleRootPath` field for `com.databricks.sdk.service.bundledeployments.GitInfo`.
+* Add `rangeMode` field for `com.databricks.sdk.service.ml.BackfillFeaturesRequest`.
+* Add `view` field for `com.databricks.sdk.service.ml.GetMaterializationSetRequest`.
+* Add `view` field for `com.databricks.sdk.service.ml.GetMaterializedFeatureRequest`.
+* Add `activeOperation` and `readiness` fields for `com.databricks.sdk.service.ml.MaterializationSet`.
+* Add `readiness` field for `com.databricks.sdk.service.ml.MaterializedFeature`.
+* Add `TIME` enum value for `com.databricks.sdk.service.sql.ColumnInfoTypeName`.
+* Add `TIME` enum value for `com.databricks.sdk.service.statementexecutionv2.ColumnTypeName`.
+
 ## Release v0.198.0 (2026-12-23)
 
 ### API Changes

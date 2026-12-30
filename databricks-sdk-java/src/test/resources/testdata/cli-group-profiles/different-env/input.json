@@ -1,0 +1,6 @@
+{
+  "profile": "group-a",
+  "environment": {
+    "DATABRICKS_GROUP_ID": "group-b"
+  }
+}

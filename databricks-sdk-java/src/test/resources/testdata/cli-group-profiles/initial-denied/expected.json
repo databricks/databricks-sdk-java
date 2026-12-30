@@ -1,0 +1,8 @@
+{
+  "initial_error": "cannot get access token: group denied",
+  "group_id": "group-a",
+  "args": [
+    "version --output json",
+    "auth token --profile group-a --force-refresh"
+  ]
+}
