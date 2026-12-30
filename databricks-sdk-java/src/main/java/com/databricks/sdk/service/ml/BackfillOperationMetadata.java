@@ -15,7 +15,8 @@ public class BackfillOperationMetadata {
   /**
    * The requested time ranges, each aligned outward to the boundaries at which the features emit
    * values. Ranges that overlap after alignment are combined into one. The backfill stops at the
-   * most recent materialized values, so a range may extend past the values that it recomputed.
+   * most recent materialized values, so a range may extend past the values that it recomputed. With
+   * range_mode OUTPUT_RANGE, these are ranges of feature value times instead of source data.
    */
   @JsonProperty("backfill_ranges")
   private Collection<BackfillRange> backfillRanges;
@@ -67,6 +68,10 @@ public class BackfillOperationMetadata {
    */
   @JsonProperty("phase")
   private BackfillOperationMetadataPhase phase;
+
+  /** How backfill_ranges are read. */
+  @JsonProperty("range_mode")
+  private BackfillRangeMode rangeMode;
 
   /** Current state of the backfill. */
   @JsonProperty("state")
@@ -145,6 +150,15 @@ public class BackfillOperationMetadata {
     return phase;
   }
 
+  public BackfillOperationMetadata setRangeMode(BackfillRangeMode rangeMode) {
+    this.rangeMode = rangeMode;
+    return this;
+  }
+
+  public BackfillRangeMode getRangeMode() {
+    return rangeMode;
+  }
+
   public BackfillOperationMetadata setState(BackfillOperationMetadataState state) {
     this.state = state;
     return this;
@@ -167,6 +181,7 @@ public class BackfillOperationMetadata {
         && Objects.equals(offlineRowsWritten, that.offlineRowsWritten)
         && Objects.equals(percentComplete, that.percentComplete)
         && Objects.equals(phase, that.phase)
+        && Objects.equals(rangeMode, that.rangeMode)
         && Objects.equals(state, that.state);
   }
 
@@ -181,6 +196,7 @@ public class BackfillOperationMetadata {
         offlineRowsWritten,
         percentComplete,
         phase,
+        rangeMode,
         state);
   }
 
@@ -195,6 +211,7 @@ public class BackfillOperationMetadata {
         .add("offlineRowsWritten", offlineRowsWritten)
         .add("percentComplete", percentComplete)
         .add("phase", phase)
+        .add("rangeMode", rangeMode)
         .add("state", state)
         .toString();
   }

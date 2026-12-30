@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "Authorization": "Bearer group-b-initial"
+  },
+  "refreshed": {
+    "Authorization": "Bearer group-b-refreshed"
+  },
+  "args": [
+    "version --output json",
+    "auth token --profile group-b --force-refresh",
+    "auth token --profile group-b --force-refresh"
+  ],
+  "group_id": "group-b",
+  "cached": {
+    "Authorization": "Bearer group-b-initial"
+  }
+}

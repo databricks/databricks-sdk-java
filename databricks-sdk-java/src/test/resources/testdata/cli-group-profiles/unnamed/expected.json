@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "Authorization": "Bearer ordinary-initial"
+  },
+  "cached": {
+    "Authorization": "Bearer ordinary-initial"
+  },
+  "refreshed": {
+    "Authorization": "Bearer ordinary-refreshed"
+  },
+  "group_id": "group-a",
+  "args": [
+    "version --output json",
+    "auth token --host https://shared.test --force-refresh",
+    "auth token --host https://shared.test --force-refresh"
+  ]
+}

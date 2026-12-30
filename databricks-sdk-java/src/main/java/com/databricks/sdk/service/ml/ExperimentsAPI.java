@@ -56,7 +56,10 @@ public class ExperimentsAPI {
     return impl.createExperiment(request);
   }
 
-  /** Creates an issue in an experiment. */
+  /**
+   * Creates an issue in an experiment. An experiment can have at most 500 Issues, of any status;
+   * creating one more fails with RESOURCE_EXHAUSTED, and deleting Issues makes room.
+   */
   public Issue createIssue(CreateIssueRequest request) {
     return impl.createIssue(request);
   }

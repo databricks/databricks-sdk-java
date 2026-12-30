@@ -12,10 +12,11 @@ import java.util.Objects;
 @Generated
 public class FeatureBackfillStatus {
   /**
-   * Status of each output date range, covering each requested range plus one window after its end;
-   * adjacent ranges with the same state and phase are merged. Failed ranges appear while the
-   * backfill is still running and turn SUCCEEDED if a retry succeeds; empty for column-selection
-   * features and for a feature deleted after the backfill was submitted.
+   * Status of each output date range. The statuses cover each requested range plus one window after
+   * its end, or only the requested ranges when range_mode is OUTPUT_RANGE. Adjacent ranges with the
+   * same state and phase are merged. Failed ranges appear while the backfill is still running and
+   * turn SUCCEEDED if a retry succeeds; empty for column-selection features and for a feature
+   * deleted after the backfill was submitted.
    */
   @JsonProperty("date_statuses")
   private Collection<BackfillDateRangeStatus> dateStatuses;

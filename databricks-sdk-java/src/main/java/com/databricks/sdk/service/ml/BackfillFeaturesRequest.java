@@ -11,7 +11,10 @@ import java.util.Objects;
 
 @Generated
 public class BackfillFeaturesRequest {
-  /** Time ranges of source data to backfill. Ranges must not overlap. */
+  /**
+   * Time ranges to backfill: ranges of source data, or of feature value times when range_mode is
+   * OUTPUT_RANGE. Ranges must not overlap.
+   */
   @JsonProperty("backfill_ranges")
   private Collection<BackfillRange> backfillRanges;
 
@@ -29,6 +32,10 @@ public class BackfillFeaturesRequest {
    */
   @JsonProperty("feature_full_names")
   private Collection<String> featureFullNames;
+
+  /** How to read backfill_ranges. Defaults to SOURCE_RANGE. */
+  @JsonProperty("range_mode")
+  private BackfillRangeMode rangeMode;
 
   /** Idempotency token for the request. */
   @JsonProperty("request_id")
@@ -72,6 +79,15 @@ public class BackfillFeaturesRequest {
     return featureFullNames;
   }
 
+  public BackfillFeaturesRequest setRangeMode(BackfillRangeMode rangeMode) {
+    this.rangeMode = rangeMode;
+    return this;
+  }
+
+  public BackfillRangeMode getRangeMode() {
+    return rangeMode;
+  }
+
   public BackfillFeaturesRequest setRequestId(String requestId) {
     this.requestId = requestId;
     return this;
@@ -98,13 +114,15 @@ public class BackfillFeaturesRequest {
     return Objects.equals(backfillRanges, that.backfillRanges)
         && Objects.equals(budgetPolicyId, that.budgetPolicyId)
         && Objects.equals(featureFullNames, that.featureFullNames)
+        && Objects.equals(rangeMode, that.rangeMode)
         && Objects.equals(requestId, that.requestId)
         && Objects.equals(tags, that.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(backfillRanges, budgetPolicyId, featureFullNames, requestId, tags);
+    return Objects.hash(
+        backfillRanges, budgetPolicyId, featureFullNames, rangeMode, requestId, tags);
   }
 
   @Override
@@ -113,6 +131,7 @@ public class BackfillFeaturesRequest {
         .add("backfillRanges", backfillRanges)
         .add("budgetPolicyId", budgetPolicyId)
         .add("featureFullNames", featureFullNames)
+        .add("rangeMode", rangeMode)
         .add("requestId", requestId)
         .add("tags", tags)
         .toString();
