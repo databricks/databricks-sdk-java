@@ -12,7 +12,7 @@ import java.util.Objects;
 public class CancelPendingClusterEnforcementRequest {
   /**
    * If true and no pending enforcement exists, the request will succeed but no action will be
-   * taken.
+   * taken. If false (the default) and no pending enforcement exists, the request fails.
    */
   @JsonProperty("allow_missing")
   private Boolean allowMissing;

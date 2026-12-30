@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "Authorization": "Bearer ordinary-initial"
+  },
+  "refreshed": {
+    "Authorization": "Bearer ordinary-refreshed"
+  },
+  "args": [
+    "version --output json",
+    "auth token --profile ordinary --force-refresh",
+    "auth token --profile ordinary --force-refresh"
+  ],
+  "group_id": null,
+  "cached": {
+    "Authorization": "Bearer ordinary-initial"
+  }
+}

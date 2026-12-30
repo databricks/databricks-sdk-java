@@ -113,6 +113,13 @@ public class MaterializedFeature {
   private MaterializedFeaturePipelineScheduleState pipelineScheduleState;
 
   /**
+   * Whether the materialization job or pipeline of the materialized feature has run.
+   * ListMaterializedFeatures leaves it unset.
+   */
+  @JsonProperty("readiness")
+  private MaterializationReadiness readiness;
+
+  /**
    * The Structured Streaming trigger mode used for materialization. Real-time mode (RTM) targets
    * sub-second latency for operational workloads; micro-batch mode (MBM) favors cost efficiency for
    * ETL and analytics workloads.
@@ -297,6 +304,15 @@ public class MaterializedFeature {
     return pipelineScheduleState;
   }
 
+  public MaterializedFeature setReadiness(MaterializationReadiness readiness) {
+    this.readiness = readiness;
+    return this;
+  }
+
+  public MaterializationReadiness getReadiness() {
+    return readiness;
+  }
+
   public MaterializedFeature setStreamingMode(StreamingMode streamingMode) {
     this.streamingMode = streamingMode;
     return this;
@@ -355,6 +371,7 @@ public class MaterializedFeature {
         && Objects.equals(operations, that.operations)
         && Objects.equals(pipelineId, that.pipelineId)
         && Objects.equals(pipelineScheduleState, that.pipelineScheduleState)
+        && Objects.equals(readiness, that.readiness)
         && Objects.equals(streamingMode, that.streamingMode)
         && Objects.equals(tableName, that.tableName)
         && Objects.equals(tableTrigger, that.tableTrigger)
@@ -381,6 +398,7 @@ public class MaterializedFeature {
         operations,
         pipelineId,
         pipelineScheduleState,
+        readiness,
         streamingMode,
         tableName,
         tableTrigger,
@@ -407,6 +425,7 @@ public class MaterializedFeature {
         .add("operations", operations)
         .add("pipelineId", pipelineId)
         .add("pipelineScheduleState", pipelineScheduleState)
+        .add("readiness", readiness)
         .add("streamingMode", streamingMode)
         .add("tableName", tableName)
         .add("tableTrigger", tableTrigger)
